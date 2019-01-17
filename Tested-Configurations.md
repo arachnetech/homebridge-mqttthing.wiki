@@ -4,12 +4,12 @@
 * Bulbs
 * Plugs
 * Switches
-  * [CE Smart WIFI Smart Dimmer](#-CE-Smart-WIFI-Smart-Dimmer)
+  * [CE Smart Wifi Smart Dimmer](#-CE-Smart-Wifi-Smart-Dimmer)
 
 
 <!-- Please add your device configurations here -->
 
-# CE Smart WIFI Smart Dimmer
+# CE Smart Wifi Smart Dimmer
 
 This are the settings using my CE Smart Wifi Dimmer model WF-500D. I replaced the stock Tuya firmware with Sonoff-Tasmota following the instructions here.  https://github.com/SynAckFin/TuyOTA/wiki/Walkthrough
 
