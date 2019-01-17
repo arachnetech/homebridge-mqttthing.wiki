@@ -1,9 +1,11 @@
 # Tested and Working Configurations
 <!-- This is the table of contents, please add a line for your device -->
+
+* Bulbs
+* Plugs
 * Switches
   * [CE Smart WIFI Smart Dimmer](#-CE-Smart-WIFI-Smart-Dimmer)
-* Plugs
-* Bulbs
+
 
 <!-- Please add your device configurations here -->
 
