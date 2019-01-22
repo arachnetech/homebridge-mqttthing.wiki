@@ -20,16 +20,21 @@ Once I had my device configured, I set the full topic to include the device name
     "accessory": "mqttthing",
     "type": "lightbulb",
     "name": "Beside Stairs",
-    "topics": {
-        "getOn": "stat/sonoff-0685/POWER",
-        "setOn": "cmnd/sonoff-0685/power",
+    "topics":
+    {
+        "getOn":                "stat/sonoff-0685/POWER",
+        "setOn":                "cmnd/sonoff-0685/power",
         "getBrightness": {
-            "topic": "stat/sonoff-0685/RESULT",
-            "apply": "return JSON.parse(message).Dimmer;"
-        },
-        "setBrightness": "cmnd/sonoff-0685/dimmer"
+                "topic":        "stat/sonoff-0685/RESULT",
+                "apply":        "return JSON.parse(message).Dimmer;"
+                },
+        "setBrightness":        "cmnd/sonoff-0685/dimmer"
     },
-    "onValue": "ON",
-    "offValue": "OFF"
+   "onValue": "ON",
+   "offValue": "OFF",
+   "startPub": {
+            "cmnd/sonoff-0685/dimmer": "",
+            "cmnd/sonoff-0685/power": ""
+        }
 }
 ```
