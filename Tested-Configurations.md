@@ -17,7 +17,6 @@ This is an example configuration of the Shelly1 switch https://shelly-api-docs.s
 Insert the name of your device in place "shelly1-259DD6"
 
 
-
       {
       "accessory": "mqttthing",
       "type": "switch",
@@ -33,6 +32,8 @@ Insert the name of your device in place "shelly1-259DD6"
        "onlineValue": "true",
        "logMqtt": true
     },
+
+Thanks to lulek2007
 
 # CE Smart Wifi Smart Dimmer
 
@@ -63,3 +64,6 @@ Once I had my device configured, I set the full topic to include the device name
         }
 }
 ```
+
+Thanks to NorthernMan54
+<!-- Please add your device configurations above here -->
