@@ -5,9 +5,34 @@
 * Plugs
 * Switches
   * [CE Smart Wifi Smart Dimmer](#-CE-Smart-Wifi-Smart-Dimmer)
+  * [Shelly1 Switch](#-Shelly1-Switch)
 
 
-<!-- Please add your device configurations here -->
+<!-- Please add your device configurations below here -->
+
+# Shelly1 Switch
+
+This is an example configuration of the Shelly1 switch https://shelly-api-docs.shelly.cloud/#shelly1
+
+Insert the name of your device in place "shelly1-259DD6"
+
+
+
+      {
+      "accessory": "mqttthing",
+      "type": "switch",
+      "name": "LED lamp",
+      "topics":
+      {
+       "getOn":"shellies/shelly1-259DD6/relay/0",
+       "setOn":"shellies/shelly1-259DD6/relay/0/command",
+       "getOnline":"shellies/shelly1-259DD6/online" 
+      },
+       "onValue": "on",
+       "offValue": "off",
+       "onlineValue": "true",
+       "logMqtt": true
+    },
 
 # CE Smart Wifi Smart Dimmer
 
