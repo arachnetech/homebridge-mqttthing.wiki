@@ -71,13 +71,13 @@ Thanks to NorthernMan54
 
 # Sonoff Tasmota Tmeperature
 
-Example configuration for most Sonoff with Tasmota firmware.
+Example configuration for most Sonoffs with Tasmota firmware.
 
         {
             "accessory": "mqttthing",
             "type": "temperatureSensor",
             "name": "YourName",
-            "url": "mqtt://192.168.88.10",
+            "url": "mqtt://broker's IP",
             "username": "username",
             "password": "password",
             "topics": {
