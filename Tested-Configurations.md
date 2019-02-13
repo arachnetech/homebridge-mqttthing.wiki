@@ -66,4 +66,25 @@ Once I had my device configured, I set the full topic to include the device name
 ```
 
 Thanks to NorthernMan54
+
+# Sonoff Tasmota Tmeperature
+
+Example configuration for most Sonoff with Tasmota firmware.
+
+        {
+            "accessory": "mqttthing",
+            "type": "temperatureSensor",
+            "name": "YourName",
+            "url": "mqtt://192.168.88.10",
+            "username": "username",
+            "password": "password",
+            "topics": {
+                "getCurrentTemperature": {
+                    "topic": "tele/YourName/SENSOR",
+                    "apply": "return JSON.parse(message).DS18B20.Temperature;"
+                }
+            }
+        }
+
+Thanks to bartoszwas
 <!-- Please add your device configurations above here -->
