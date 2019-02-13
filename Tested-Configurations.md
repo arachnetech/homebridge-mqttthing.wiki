@@ -1,6 +1,8 @@
 # Tested and Working Configurations
 <!-- This is the table of contents, please add a line for your device -->
 
+* Temperature Sensor
+  * [Sonoff Tasmota Tmeperature](#Sonoff-Tasmota-Tmeperature)
 * Bulbs
 * Plugs
 * Switches
