@@ -3,7 +3,7 @@
 
 * Temperature Sensor
   * [Sonoff Tasmota Tmeperature](#Sonoff-Tasmota-Tmeperature)
-  * [Shelly HT Humidity Temperature sensor]
+  * [Shelly HT Humidity Temperature sensor] (#ShellyHT)
 * Bulbs
 * Plugs
 * Switches
@@ -133,12 +133,11 @@ Insert the name of your device in place "shellyht-22C5C7"
 ```
 because the sensor sends data to the broker MQTT within a set time or after changing the temperature or humidity, (shell HT is powered by battery and periodically online) set MQTT on shelly HT:
 
-check Clean Session and Retain
+check Clean Session and Retain, 
 Max QoS 1
 
 Will Topic: shellies/shellyht-22C5C7/online
 Will Message: true
-
 
 and in MQTT broker like mosquito in mosquito.conf
 ```
