@@ -119,7 +119,7 @@ Insert the name of your device in place "shellyht-22C5C7"
     {
     "accessory": "mqttthing",
     "type": "humiditySensor",
-    "name": "WHumidity",
+    "name": "Humidity",
     "url": "mqtt://192.168.4.10",
     "username": "admin",
     "password": "12345",
