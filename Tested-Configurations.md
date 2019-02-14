@@ -6,6 +6,8 @@
   * [Shelly HT Humidity Temperature sensor](#-Shelly-HT-Humidity-Temperature-sensor)
 * Bulbs
 * Plugs
+* Bridges
+  * [Sonoff RF Bridge 433 - Tasmota upload firmware](#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)  
 * Switches
   * [CE Smart Wifi Smart Dimmer](#-CE-Smart-Wifi-Smart-Dimmer)
   * [Shelly1 Switch](#-Shelly1-Switch)
@@ -150,5 +152,67 @@ persistence_location /mosquitto/data/path/ etc.
 
 ```
 Thanks to lulek2007
-  
+
+# Sonoff RF Bridge 433 - Tasmota upload firmware 
+
+Configuration for Sonoff RF Bridge 433 and  Tasmota firmware https://www.itead.cc/wiki/Sonoff_RF_Bridge_433 and more specifically for very chip accessors cooperating with the bridge:
+
+
+**SECURI D026**, the smallest overall sensor I have found  https://pl.aliexpress.com/item/Door-Window-Sensor-House-Alarm-433mhz-G90b-Home-Security-Burglar-Sensor-PIR-Door-Magnetic-Wireless-Alarm/32888865480.html?spm=a2g17.10010108.1000016.1.42b06346xpZ08y&isOrigTitle=true 
+two state (open/close) sensor and battery level info: 
+
+```
+{
+    "accessory": "mqttthing",
+    "type": "contactSensor",
+    "name": "Sensor_1",
+    "url": "mqtt://192.168.4.10",
+    "username": "admin",
+    "password": "12345",
+    "caption": "",
+    "topics":
+    {
+        "getContactSensorState": {
+    	    "topic": "tele/DVES_B2AE5C/RESULT",
+            "apply": "return( ( JSON.parse(message).RfReceived.Data == 'open_code' ) ? 1 : null || ( JSON.parse(message).RfReceived.Data == 'close_code' ) ? 0  : null);"
+
+            },
+        "getStatusLowBattery": {
+    	    "topic": "tele/DVES_B2AE5C/RESULT",
+            "apply": "return( ( JSON.parse(message).RfReceived.Data == 'battery_low_code' ) ? 1 : null );"
+    	    }
+    },
+	    "integerValue": true,
+            "logMqtt": false
+    },  
+```
+
+i.e. the open_code, close_code,  is catch from sonoff rf 433 Tasmota firmware console who look like  
+
+```
+22:53:50 MQT: tele/DVES_B2AE5C/RESULT = {"RfReceived":{"Sync":9540,"Low":340,"High":910,"Data":"7CF1EE","RfKey":"None"}}
+22:53:55 MQT: tele/DVES_B2AE5C/RESULT = {"RfReceived":{"Sync":9430,"Low":310,"High":940,"Data":"7CF1E7","RfKey":"None"}}
+```  
+open is 7CF1EE and close 7CF1E7 and DVES_B2AE5C is topic name set in bridge
+
+**DIGOO DG-HOSA HOSA 433 mhz**  https://www.aliexpress.com/i/32828235142.html leak detection sensor 
+
+configuration is similar to above but change sensor type
+```
+"type": "leakSensor",
+"getLeakDetected":
+```
+**DIGOO DG-HOSA HOSA ** https://pl.aliexpress.com/item/DIGOO-DG-HOSA-Wireless-Infrared-PIR-Detector-Sensor-For-433MHz-Home-Security-Alarm-System-Kits/32819986075.html
+
+like above but change sensor type and off after period time (this is one state sensor)
+```
+"type": "motionSensor",
+"getMotionDetected":
+"turnOffAfterms": "6000",
+```
+Notice: I've provided links to products not for advertising, but the things I bought are cheap and work reliably in my home
+
+Thanks to lulek2007
+
+
 <!-- Please add your device configurations above here -->
