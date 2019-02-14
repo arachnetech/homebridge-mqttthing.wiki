@@ -202,12 +202,16 @@ configuration is similar to above but change sensor type
 "type": "leakSensor",
 "getLeakDetected":
 ```
-**DIGOO DG-HOSA HOSA ** https://pl.aliexpress.com/item/DIGOO-DG-HOSA-Wireless-Infrared-PIR-Detector-Sensor-For-433MHz-Home-Security-Alarm-System-Kits/32819986075.html
+**DIGOO DG-HOSA HOSA** https://pl.aliexpress.com/item/DIGOO-DG-HOSA-Wireless-Infrared-PIR-Detector-Sensor-For-433MHz-Home-Security-Alarm-System-Kits/32819986075.html
 
 like above but change sensor type and off after period time (this is one state sensor)
 ```
 "type": "motionSensor",
-"getMotionDetected":
+"getMotionDetected":{
+    	    "topic": "tele/DVES_B2AE5C/RESULT",
+            "apply": "return( ( JSON.parse(message).RfReceived.Data == 'trigger_code' ) ? 1 : null);"
+    	    }
+
 "turnOffAfterms": "6000",
 ```
 Notice: I've provided links to products not for advertising, but the things I bought are cheap and work reliably in my home
