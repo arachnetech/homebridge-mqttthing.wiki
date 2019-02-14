@@ -1,7 +1,7 @@
 # Tested and Working Configurations
 <!-- This is the table of contents, please add a line for your device -->
 
-* Temperature Sensor
+* Temperature & Humidity Sensor
   * [Sonoff Tasmota Tmeperature](#Sonoff-Tasmota-Tmeperature)
   * [Shelly HT Humidity Temperature sensor](#-Shelly-HT-Humidity-Temperature-sensor)
 * Bulbs
