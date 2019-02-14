@@ -3,6 +3,7 @@
 
 * Temperature Sensor
   * [Sonoff Tasmota Tmeperature](#Sonoff-Tasmota-Tmeperature)
+  * [Shelly HT Humidity Temperature sensor]
 * Bulbs
 * Plugs
 * Switches
@@ -89,4 +90,65 @@ Example configuration for most Sonoffs with Tasmota firmware.
         }
 
 Thanks to bartoszwas
+
+# ShellyHT
+
+example of a shelly HT configuration https://shelly-api-docs.shelly.cloud/#shelly-h-amp-t
+Insert the name of your device in place "shellyht-22C5C7"
+```
+ {
+    "accessory": "mqttthing",
+    "type": "temperatureSensor",
+    "name": "Temperature",
+    "url": "mqtt://192.168.4.10",
+    "username": "admin",
+    "password": "12345",
+    "caption": "",
+    "topics":
+    {
+        "getCurrentTemperature": "shellies/shellyht-22C5C7/sensor/temperature",
+	"getOnline": "shellies/shellyht-22C5C7/online",
+        "getBatteryLevel": "shellies/shellyht-22C5C7/sensor/battery",
+        "getChargingState": ""
+    },
+            "logMqtt": false
+    },
+    {
+    "accessory": "mqttthing",
+    "type": "humiditySensor",
+    "name": "WHumidity",
+    "url": "mqtt://192.168.4.10",
+    "username": "admin",
+    "password": "12345",
+    "caption": "",
+    "topics":
+    {
+        "getCurrentRelativeHumidity": "shellies/shellyht-22C5C7/sensor/humidity",
+	"getOnline": "shellies/shellyht-22C5C7/online",
+        "getBatteryLevel": "shellies/shellyht-22C5C7/sensor/battery",
+        "getChargingState": ""
+    },
+                "logMqtt": false
+    }
+```
+because the sensor sends data to the broker MQTT within a set time or after changing the temperature or humidity, (shell HT is powered by battery and periodically online) set MQTT on shelly HT:
+
+check Clean Session and Retain
+Max QoS 1
+
+Will Topic: shellies/shellyht-22C5C7/online
+Will Message: true
+
+
+and in MQTT broker like mosquito in mosquito.conf
+```
+autosave_interval 1800
+autosave_on_changes false
+persistence true
+persistence_file mosquitto.db
+persistence_location /mosquitto/data/path/ etc.
+
+```
+Thanks to lulek2007
+  
 <!-- Please add your device configurations above here -->
