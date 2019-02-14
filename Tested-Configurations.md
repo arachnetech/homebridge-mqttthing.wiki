@@ -158,7 +158,7 @@ Thanks to lulek2007
 
 Sonoff SC environmental station and Tasmota upload firmware https://www.itead.cc/sonoff-sc.html
 
-This station is som difficult to support in mqttthing because light intensity is not im lux, environmental sound level is not supported natively in Home app (but in elegant eve app working), and Air Quality now is not supported.  
+This station is some difficult to support in mqttthing because light intensity is not im lux, environmental sound level is not supported natively in Home app (but in elegant eve app working), and Air Quality now is not supported.  
 but my proposal to temporary workaround. 
 
 ```
