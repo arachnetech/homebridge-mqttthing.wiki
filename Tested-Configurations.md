@@ -4,6 +4,7 @@
 * Temperature & Humidity Sensor
   * [Sonoff Tasmota Tmeperature](#Sonoff-Tasmota-Tmeperature)
   * [Shelly HT Humidity Temperature sensor](#-Shelly-HT-Humidity-Temperature-sensor)
+  * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
 * Bulbs
 * Plugs
 * Bridges
@@ -153,6 +154,98 @@ persistence_location /mosquitto/data/path/ etc.
 ```
 Thanks to lulek2007
 
+# Sonoff SC environmental station
+
+Sonoff SC environmental station and Tasmota upload firmware https://www.itead.cc/sonoff-sc.html
+
+This station is som difficult to support in mqttthing because light intensity is not im lux, environmental sound level is not supported natively in Home app (but in elegant eve app working), and Air Quality now is not supported.  
+but my proposal to temporary workaround. 
+
+```
+  {
+    "accessory": "mqttthing",
+    "type": "temperatureSensor",
+    "name": "Temperatura",
+    "url": "mqtt://192.168.4.10",
+    "username": "admin",
+    "password": "12345",
+    "caption": "",
+    "topics":
+    {
+        "getCurrentTemperature": {
+    	    "topic": "tele/DVES_FD1AFD/SENSOR",
+            "apply": "return JSON.parse(message).SonoffSC.Temperature;",
+            "logMqtt": false
+        }    
+    }
+    },
+    {
+    "accessory": "mqttthing",
+    "type": "humiditySensor",
+    "name": "Wilgotność",
+    "url": "mqtt://192.168.4.10",
+    "username": "admin",
+    "password": "12345",
+    "caption": "",
+    "topics":
+    {
+        "getCurrentRelativeHumidity": {
+    	    "topic": "tele/DVES_FD1AFD/SENSOR",
+            "apply": "return JSON.parse(message).SonoffSC.Humidity;"
+        }
+    }
+    },
+    {
+    "accessory": "mqttthing",
+    "type": "lightSensor",
+    "name": "Oświetlenie",
+    "url": "mqtt://192.168.4.10",
+    "username": "admin",
+    "password": "12345",
+    "caption": "",
+    "topics":
+    {
+        "getCurrentAmbientLightLevel": {
+    	    "topic": "tele/DVES_FD1AFD/SENSOR",
+            "apply": "return Math.round( JSON.parse(message).SonoffSC.Light * 100 );"
+        }
+    }
+    },
+    {
+    "accessory": "mqttthing",
+    "type": "speaker",
+    "name": "Hałas",
+    "url": "mqtt://192.168.4.10",
+    "username": "admin",
+    "password": "12345",
+    "caption": "",
+    "topics":
+    {
+        "getVolume": {
+    	    "topic": "tele/DVES_FD1AFD/SENSOR",
+            "apply": "return JSON.parse(message).SonoffSC.Noise;"
+        }
+    }
+    },
+    {
+    "accessory": "mqttthing",
+    "type": "humiditySensor",
+    "name": "Jakość powietrza",
+    "url": "mqtt://192.168.4.10",
+    "username": "admin",
+    "password": "12345",
+    "caption": "",
+    "topics":
+    {
+        "getCurrentRelativeHumidity": {
+    	    "topic": "tele/DVES_FD1AFD/SENSOR",
+            "apply": "return JSON.parse(message).SonoffSC.AirQuality;"
+        }
+    }
+    },
+```
+
+Thanks to lulek2007
 # Sonoff RF Bridge 433 - Tasmota upload firmware 
 
 Configuration for Sonoff RF Bridge 433 and  Tasmota firmware https://www.itead.cc/wiki/Sonoff_RF_Bridge_433 and more specifically for very chip accessors cooperating with the bridge:
