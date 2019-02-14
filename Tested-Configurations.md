@@ -3,7 +3,7 @@
 
 * Temperature Sensor
   * [Sonoff Tasmota Tmeperature](#Sonoff-Tasmota-Tmeperature)
-  * [Shelly HT Humidity Temperature sensor] (#ShellyHT)
+  * [Shelly HT Humidity Temperature sensor](#-Shelly-HT-Humidity-Temperature-sensor)
 * Bulbs
 * Plugs
 * Switches
@@ -94,6 +94,7 @@ Thanks to bartoszwas
 # Shelly HT Humidity Temperature sensor
 
 example of a shelly HT configuration https://shelly-api-docs.shelly.cloud/#shelly-h-amp-t
+
 Insert the name of your device in place "shellyht-22C5C7"
 ```
  {
