@@ -2,8 +2,8 @@
 <!-- This is the table of contents, please add a line for your device -->
 
 * Temperature & Humidity Sensor
-  * [Sonoff Tasmota Tmeperature](#Sonoff-Tasmota-Tmeperature)
-  * [Shelly HT Humidity Temperature sensor](#-Shelly-HT-Humidity-Temperature-sensor)
+  * [Sonoff Tasmota Temperature](#Sonoff-Tasmota-Temperature)
+  * [Shelly HT Humidity Temperature sensor](#Shelly-HT-Humidity-Temperature-sensor)
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
 * Bulbs
 * Plugs
@@ -73,7 +73,7 @@ Once I had my device configured, I set the full topic to include the device name
 
 Thanks to NorthernMan54
 
-# Sonoff Tasmota Tmeperature
+# Sonoff Tasmota Temperature
 
 Example configuration for most Sonoffs with Tasmota firmware.
 
