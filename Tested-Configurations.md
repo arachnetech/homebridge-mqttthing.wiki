@@ -10,8 +10,8 @@
 * Bridges
   * [Sonoff RF Bridge 433 - Tasmota upload firmware](#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)  
 * Switches
-  * [CE Smart Wifi Smart Dimmer](#-CE-Smart-Wifi-Smart-Dimmer)
-  * [Shelly1 Switch](#-Shelly1-Switch)
+  * [CE Smart Wifi Smart Dimmer](#CE-Smart-Wifi-Smart-Dimmer)
+  * [Shelly1 Switch](#Shelly1-Switch)
 
 
 <!-- Please add your device configurations below here -->
