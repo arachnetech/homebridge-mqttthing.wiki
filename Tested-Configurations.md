@@ -252,7 +252,8 @@ Configuration for Sonoff RF Bridge 433 and  Tasmota firmware https://www.itead.c
 
 
 **SECURI D026**, the smallest overall sensor I have found  https://pl.aliexpress.com/item/Door-Window-Sensor-House-Alarm-433mhz-G90b-Home-Security-Burglar-Sensor-PIR-Door-Magnetic-Wireless-Alarm/32888865480.html?spm=a2g17.10010108.1000016.1.42b06346xpZ08y&isOrigTitle=true 
-two state (open/close) sensor and battery level info: 
+two state (open/close) sensor, low battery and tempered info: 
+
 
 ```
 {
@@ -268,8 +269,11 @@ two state (open/close) sensor and battery level info:
         "getContactSensorState": {
     	    "topic": "tele/DVES_B2AE5C/RESULT",
             "apply": "return( ( JSON.parse(message).RfReceived.Data == 'open_code' ) ? 1 : null || ( JSON.parse(message).RfReceived.Data == 'close_code' ) ? 0  : null);"
-
             },
+"getStatusTampered": {
+    	    "topic": "tele/DVES_B2AE5C/RESULT",
+            "apply": "return( ( JSON.parse(message).RfReceived.Data == 'tempered_code' ) ? 1 : null );"
+    	    },
         "getStatusLowBattery": {
     	    "topic": "tele/DVES_B2AE5C/RESULT",
             "apply": "return( ( JSON.parse(message).RfReceived.Data == 'battery_low_code' ) ? 1 : null );"
