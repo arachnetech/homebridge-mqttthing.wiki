@@ -6,6 +6,7 @@
   * [Shelly HT Humidity Temperature sensor](#Shelly-HT-Humidity-Temperature-sensor)
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
 * Bulbs
+  * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
 * Plugs
 * Bridges
   * [Sonoff RF Bridge 433 - Tasmota upload firmware](#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)  
@@ -246,6 +247,37 @@ but my proposal to temporary workaround.
 ```
 
 Thanks to lulek2007
+# IKEA TRADFRI bulb dimmable
+
+Configuration for IKEA TRADFRI LED bulbs, tested with:
+ - IKEA TRADFRI LED bulb E12/E14/E17 400 lumen, dimmable warm white, chandelier opal
+ - IKEA TRADFRI LED bulb E27 1000 lumen, dimmable, opal white
+
+The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
+```
+{
+			"accessory": "mqttthing",
+			"type": "lightbulb",
+			"name": "Wohnzimer-Stehlampe",
+			"onValue": "ON",
+			"offValue": "OFF",
+			"topics": {
+				"getOn": {
+					"topic": "zigbee2mqtt/0x000d6ffffed3dd42",
+					"apply": "return JSON.parse(message).state"
+				}, 
+				"setOn": "zigbee2mqtt/0x000d6ffffed3dd42/set",
+				"getBrightness": {
+					"topic": "zigbee2mqtt/0x000d6ffffed3dd42",
+					"apply": "return Math.round(JSON.parse(message).brightness / 2.55)"
+				}, 
+				"setBrightness": {
+					"topic": "zigbee2mqtt/0x000d6ffffed3dd42/set",
+					"apply": "return JSON.stringify({brightness: Math.round(message * 2.55)})"
+				}
+			}
+		}
+```
 # Sonoff RF Bridge 433 - Tasmota upload firmware 
 
 Configuration for Sonoff RF Bridge 433 and  Tasmota firmware https://www.itead.cc/wiki/Sonoff_RF_Bridge_433 and more specifically for very chip accessors cooperating with the bridge:
