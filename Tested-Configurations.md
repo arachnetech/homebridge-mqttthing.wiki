@@ -7,7 +7,7 @@
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
 * Bulbs
   * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
-  * [Philips Hue GO bulb HSV color/dimmable](#Philips Hue GO bulb HSV color/dimmable)
+  * [Philips Hue GO bulb HSV color representation](#Philips Hue GO bulb HSV color representation)
 * Plugs
 * Bridges
   * [Sonoff RF Bridge 433 - Tasmota upload firmware](#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)  
@@ -280,7 +280,7 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 		}
 ```
 
-# Philips Hue GO bulb HSV color/dimmable
+# Philips Hue GO bulb HSV color representation
 
 Configuration for Philips Hue GO bulb. 
 
