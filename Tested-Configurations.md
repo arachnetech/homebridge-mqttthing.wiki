@@ -7,6 +7,7 @@
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
 * Bulbs
   * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
+  * [Philips Hue GO bulb HSV color/dimmable]
 * Plugs
 * Bridges
   * [Sonoff RF Bridge 433 - Tasmota upload firmware](#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)  
@@ -278,6 +279,37 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 			}
 		}
 ```
+
+# Philips Hue GO bulb HSV color/dimmable
+
+Configuration for Philips Hue GO bulb. 
+
+The tested configuration uses a javascript conversion of the HSV mqttthing output structure [hue, saturation, brightness] to zigbee2mqtt message structure
+(http://www.zigbee2mqtt.io/information/mqtt_topics_and_message_structure.html)
+
+The bulb were connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
+```
+      {
+        "accessory": "mqttthing",
+        "type": "lightbulb",
+        "name": "HUE Go",
+        "onValue": "ON",
+        "offValue": "OFF",
+        "topics": {
+        "getOn": {
+                "topic": "zigbee2mqtt/<deviceID>",
+                "apply": "return JSON.parse(message).state"
+        }, 
+        "setOn": "zigbee2mqtt/<deviceID>/set", 
+        "setHSV": {
+                "topic": "zigbee2mqtt/<deviceID>/set",
+                "apply": "return JSON.stringify({transition: 2, brightness: Math.round(message.substr(message.lastIndexOf(',')+1,message.length)* 2.55), color: {hue: message.substr(0,message.indexOf(',')), saturation: message.substr(message.indexOf(',')+1,(message.lastIndexOf(',')-message.indexOf(','))-1)}})"
+        }
+      }
+      },
+```
+thanks to alexair777
+
 # Sonoff RF Bridge 433 - Tasmota upload firmware 
 
 Configuration for Sonoff RF Bridge 433 and  Tasmota firmware https://www.itead.cc/wiki/Sonoff_RF_Bridge_433 and more specifically for very chip accessors cooperating with the bridge:
