@@ -284,7 +284,7 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 
 Configuration for Philips Hue GO bulb. 
 
-The tested configuration uses a javascript conversion of the HSV - homebridge mqttthing plugin output structure [hue, saturation, brightness] to transform into appropriate zigbee2mqtt message structure.
+The tested configuration uses a javascript conversion to transform the HSV output structure [hue, saturation, brightness] of the homebridge-mqttthing plugin into the appropriate zigbee2mqtt message structure.
 (http://www.zigbee2mqtt.io/information/mqtt_topics_and_message_structure.html)
 
 The bulb were connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
