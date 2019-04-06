@@ -7,7 +7,7 @@
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
 * Bulbs
   * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
-  * [Philips Hue GO bulb HSV color/dimmable]
+  * [Philips Hue GO bulb HSV color/dimmable](#Philips Hue GO bulb HSV color/dimmable)
 * Plugs
 * Bridges
   * [Sonoff RF Bridge 433 - Tasmota upload firmware](#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)  
