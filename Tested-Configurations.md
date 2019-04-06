@@ -309,7 +309,7 @@ The bulb were connected to an USB Zigbee sniffer (CC2531) and communicate with t
       },
 ```
 
-Replace '<deviceID>' with your paired device ID.
+Replace `<deviceID>` with your paired device ID.
 
 thanks to alexair777
 
