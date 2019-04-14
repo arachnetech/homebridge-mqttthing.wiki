@@ -247,6 +247,8 @@ but my proposal to temporary workaround.
     }
     },
 ```
+Thanks to lulek2007
+
 
 # Philips Hue Motion Sensor
 
@@ -343,9 +345,6 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 			}
 		}
 ```
-
-Thanks to lulek2007
-
 
 # Philips Hue GO bulb HSV color representation
 
