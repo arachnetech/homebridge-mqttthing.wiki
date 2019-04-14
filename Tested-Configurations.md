@@ -256,7 +256,6 @@ The tested configuration uses a javascript function to transform the zigbee2mqtt
 
 The sensor is connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
 ```
-
       {
         "accessory": "mqttthing",
         "type": "occupancySensor",
