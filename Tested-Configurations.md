@@ -254,7 +254,9 @@ Thanks to lulek2007
 
 Configuration for Philips Hue Motion Sensor - Occupancy, Temperature and Light Intensity Sensor.
 
-The tested configuration uses a javascript function to transform the zigbee2mqtt received message structure into the appropriate get message structure of the homebridge-mqttthing plugin. Philips measured light level is transferred through the formula `Math.pow(10, (measured - 1)/10000) -> lux`
+The tested configuration uses a javascript function to transform the zigbee2mqtt received message structure into the appropriate get message structure of the homebridge-mqttthing plugin. Philips measured light level is transferred through the formula: 
+
+`Math.pow(10, (measuredValue - 1)/10000) -> lux`
 
 The sensor is connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
 ```
