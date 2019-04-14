@@ -5,7 +5,7 @@
   * [Sonoff Tasmota Temperature](#Sonoff-Tasmota-Temperature)
   * [Shelly HT Humidity Temperature sensor](#Shelly-HT-Humidity-Temperature-sensor)
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
-  * [Philips Hue Motion Sensor (Occupancy, Temperature, Light Sensor)](#Philips-Hue-Motion-Sensor-(Occupancy,-Temperature,-Light-Sensor))
+  * [Philips Hue Motion Sensor (Occupancy, Temperature, Light Sensor)](#Philips-Hue-Motion-Sensor-(Occupancy, Temperature,-Light-Sensor))
 * Bulbs
   * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
   * [Philips Hue GO bulb HSV color representation](#Philips-Hue-GO-bulb-HSV-color-representation)
@@ -314,7 +314,6 @@ Replace `<deviceID>` with your paired device ID.
 thanks to alexair777
 
 
-Thanks to lulek2007
 # IKEA TRADFRI bulb dimmable
 
 Configuration for IKEA TRADFRI LED bulbs, tested with:
@@ -346,6 +345,9 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 			}
 		}
 ```
+
+Thanks to lulek2007
+
 
 # Philips Hue GO bulb HSV color representation
 
