@@ -5,7 +5,7 @@
   * [Sonoff Tasmota Temperature](#Sonoff-Tasmota-Temperature)
   * [Shelly HT Humidity Temperature sensor](#Shelly-HT-Humidity-Temperature-sensor)
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
-  * [Philips Hue Motion Sensor](#Philips-Hue-Motion-Sensor-(Occupancy,-Temperature,-Light-Sensor))
+  * [Philips Hue Motion Sensor](#Philips-Hue-Motion-Sensor)
 * Bulbs
   * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
   * [Philips Hue GO bulb HSV color representation](#Philips-Hue-GO-bulb-HSV-color-representation)
