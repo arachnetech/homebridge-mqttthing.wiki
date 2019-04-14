@@ -250,7 +250,7 @@ but my proposal to temporary workaround.
 
 # Philips Hue Motion Sensor
 
-Configuration for Philips Hue Motion Sensor. 
+Configuration for Philips Hue Motion Sensor - Occupancy, Temperature and Light Intensity Sensor.
 
 The tested configuration uses a javascript function to transform the zigbee2mqtt received message structure into the appropriate get message structure of the homebridge-mqttthing plugin.
 
