@@ -5,6 +5,7 @@
   * [Sonoff Tasmota Temperature](#Sonoff-Tasmota-Temperature)
   * [Shelly HT Humidity Temperature sensor](#Shelly-HT-Humidity-Temperature-sensor)
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
+  * [Philips Hue Motion Sensor - Occupancy, Temperature, Light Sensor](#Philips Hue Motion Sensor - Occupancy, Temperature, Light Sensor)
 * Bulbs
   * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
   * [Philips Hue GO bulb HSV color representation](#Philips-Hue-GO-bulb-HSV-color-representation)
@@ -247,6 +248,72 @@ but my proposal to temporary workaround.
     },
 ```
 
+# Philips Hue Motion Sensor - Occupancy, Temperature, Light Sensor
+
+Configuration for Philips Hue Motion Sensor. 
+
+The tested configuration uses a javascript function to transform the zigbee2mqtt received message structure into the appropriate get message structure of the homebridge-mqttthing plugin.
+
+The sensor is connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
+```
+    "accessories":
+      [
+      {
+        "accessory": "mqttthing",
+        "type": "occupancySensor",
+        "name": "PHILIPS Occupancy",
+        "topics": {
+        "getOccupancyDetected": {
+		"topic": "zigbee2mqtt/<deviceID>",
+                "apply": "return JSON.parse(message).occupancy;"
+             },
+        "getBatteryLevel": {
+                "topic": "zigbee2mqtt/<deviceID>",
+                "apply": "return JSON.parse(message).battery;"
+             }  
+        }, 
+        "integerValue": true,
+        "logMqtt": true
+      },
+      {
+        "accessory": "mqttthing",
+        "type": "temperatureSensor",
+        "name": "PHILIPS Temperature",
+        "topics": {
+        "getCurrentTemperature": {
+                "topic": "zigbee2mqtt/<deviceID>",
+                "apply": "return JSON.parse(message).temperature;"
+             },
+        "getBatteryLevel": {
+                "topic": "zigbee2mqtt/<deviceID>",
+                "apply": "return JSON.parse(message).battery;"
+             }   
+        }, 
+        "logMqtt": true
+      },
+      {
+        "accessory": "mqttthing",
+        "type": "lightSensor",
+        "name": "PHILIPS Light Intensity",
+        "topics": {
+        "getCurrentAmbientLightLevel": {
+                "topic": "zigbee2mqtt/<deviceID>",
+                "apply": "return JSON.parse(message).illuminance;"
+             } ,
+        "getBatteryLevel": {
+                "topic": "zigbee2mqtt/<deviceID>",
+                "apply": "return JSON.parse(message).battery;"
+             }  
+        }, 
+        "logMqtt": true
+      },
+```
+
+Replace `<deviceID>` with your paired device ID.
+
+thanks to alexair777
+
+
 Thanks to lulek2007
 # IKEA TRADFRI bulb dimmable
 
@@ -287,7 +354,7 @@ Configuration for Philips Hue GO bulb.
 The tested configuration uses a javascript conversion to transform the HSV output structure [hue, saturation, brightness] of the homebridge-mqttthing plugin into the appropriate zigbee2mqtt message structure.
 (http://www.zigbee2mqtt.io/information/mqtt_topics_and_message_structure.html)
 
-The bulb were connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
+The bulb is connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
 ```
       {
         "accessory": "mqttthing",
