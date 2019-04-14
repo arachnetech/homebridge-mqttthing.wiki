@@ -248,7 +248,7 @@ but my proposal to temporary workaround.
     },
 ```
 
-# Philips Hue Motion Sensor (Occupancy, Temperature, Light Sensor)
+# Philips Hue Motion Sensor
 
 Configuration for Philips Hue Motion Sensor. 
 
