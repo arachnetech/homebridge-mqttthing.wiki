@@ -7,6 +7,8 @@
   * [Shelly HT Humidity Temperature sensor](#Shelly-HT-Humidity-Temperature-sensor)
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
   * [Philips Hue Motion Sensor](#Philips-Hue-Motion-Sensor)
+* Carbon Dioxide & Air Quality Sensor
+  * [Sonoff Tasmota CO2 & Air Quality CCS881](#Sonoff-Tasmota-CCS881)
 * Bulbs
   * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
   * [Philips Hue GO bulb HSV color representation](#Philips-Hue-GO-bulb-HSV-color-representation)
@@ -100,7 +102,7 @@ Thanks to bartoszwas
 
 # Sonoff Tasmota BME280
 
-Example configuration for Sonoff-Tasmota with BME280 - Temperature, Humidity & Air Pressure.
+Example configuration for Sonoff-Tasmota with BME280 - Temperature, Humidity & Air Pressure. Edit your in Tasmota configured mqtt topic, my is `wemos-d1-mini-wz`.
 
 ```
 {
@@ -151,7 +153,75 @@ Example configuration for Sonoff-Tasmota with BME280 - Temperature, Humidity & A
 }
 ```
 
-Thanks to nicoh88
+Thanks to @nicoh88
+
+# Sonoff Tasmota CCS881
+
+Example configuration for Sonoff-Tasmota with CCS881. Edit your in Tasmota configured mqtt topic, my is `wemos-d1-mini-wz`.
+
+## Carbon Dioxide
+
+```
+{
+    "accessory": "mqttthing",
+    "type": "carbonDioxideSensor",
+    "name": "CO2 CCS811",
+    "logMqtt": "true",
+    "topics":
+    {
+        "getCarbonDioxideDetected": {
+            "topic": "tele/wemos-d1-mini-wz/SENSOR",
+            "apply": "return (JSON.parse(message).CCS811.eCO2 <= 1100 ? 'NORMAL' : 'ABNORMAL');"
+        },
+        "getCarbonDioxideLevel": {
+            "topic": "tele/wemos-d1-mini-wz/SENSOR",
+            "apply": "return JSON.parse(message).CCS811.eCO2;"
+        }
+    },
+    "carbonDioxideDetectedValues": [ "NORMAL", "ABNORMAL" ]
+}
+```
+
+
+## Air Quality Sensor
+
+```
+{
+    "accessory": "mqttthing",
+    "type": "airQualitySensor",
+    "name": "Luftqualität CCS811",
+    "serviceNames": {
+        "temperature": "Temperatur BME280",
+        "humidity":    "Luftfeuchtigkeit BME280"
+    },
+    "logMqtt": "true",
+    "topics":
+    {
+        "getAirQuality": {
+            "topic": "tele/wemos-d1-mini-wz/SENSOR",
+            "apply": "eco2 = JSON.parse(message).CCS811.eCO2; return (eco2 > 2000 ? 'POOR' : eco2 > 1600 ? 'INFERIOR' : eco2 > 1100 ? 'FAIR' : eco2 > 700 ? 'GOOD' : eco2 <= 700 ? 'EXCELLENT' : 'UNKNOWN');"
+        },
+        "getAirQualityPPM": {
+            "topic": "tele/wemos-d1-mini-wz/SENSOR",
+            "apply": "return JSON.parse(message).CCS811.eCO2;"
+        },
+        "getCurrentTemperature": {
+            "topic": "tele/wemos-d1-mini-wz/SENSOR",
+            "apply": "return JSON.parse(message).BME280.Temperature;"
+        },
+        "getCurrentRelativeHumidity": {
+            "topic": "tele/wemos-d1-mini-wz/SENSOR",
+            "apply": "return JSON.parse(message).BME280.Humidity;"
+        },
+        "getCarbonDioxideLevel": {
+            "topic": "tele/wemos-d1-mini-wz/SENSOR",
+            "apply": "return JSON.parse(message).CCS811.eCO2;"
+        }
+    },
+    "airQualityValues": [ "UNKNOWN", "EXCELLENT", "GOOD", "FAIR", "INFERIOR", "POOR" ],
+    "history": "true"
+}
+```
 
 # Shelly HT Humidity Temperature sensor
 
