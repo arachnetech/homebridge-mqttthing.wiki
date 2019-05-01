@@ -3,6 +3,7 @@
 
 * Temperature & Humidity Sensor
   * [Sonoff Tasmota Temperature](#Sonoff-Tasmota-Temperature)
+  * [Sonoff Tasmota Temperature, Humidity & Air Pressure BME280](#Sonoff-Tasmota-BME280)
   * [Shelly HT Humidity Temperature sensor](#Shelly-HT-Humidity-Temperature-sensor)
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
   * [Philips Hue Motion Sensor](#Philips-Hue-Motion-Sensor)
@@ -96,6 +97,61 @@ Example configuration for most Sonoffs with Tasmota firmware.
         }
 
 Thanks to bartoszwas
+
+# Sonoff Tasmota BME280
+
+Example configuration for Sonoff-Tasmota with BME280 - Temperature, Humidity & Air Pressure.
+
+```
+{
+    "accessory": "mqttthing",
+    "type": "temperatureSensor",
+    "name": "Temperatur BME280",
+    "logMqtt": "true",
+    "topics":
+    {
+        "getCurrentTemperature": {
+            "topic": "tele/wemos-d1-mini-wz/SENSOR",
+            "apply": "return JSON.parse(message).BME280.Temperature;"
+        }
+    },
+    "history": "true"
+}
+```
+```
+{
+    "accessory": "mqttthing",
+    "type": "humiditySensor",
+    "name": "Luftfeuchtigkeit BME280",
+    "logMqtt": "true",
+    "topics":
+    {
+        "getCurrentRelativeHumidity": {
+            "topic": "tele/wemos-d1-mini-wz/SENSOR",
+            "apply": "return JSON.parse(message).BME280.Humidity;"
+        }
+    },
+    "history": "true"
+}
+```
+```
+{
+    "accessory": "mqttthing",
+    "type": "airPressureSensor",
+    "name": "Luftdruck BME280",
+    "logMqtt": "true",
+    "topics":
+    {
+        "getAirPressure": {
+            "topic": "tele/wemos-d1-mini-wz/SENSOR",
+            "apply": "return JSON.parse(message).BME280.Pressure;"
+        }
+    },
+    "history": "true"
+}
+```
+
+Thanks to nicoh88
 
 # Shelly HT Humidity Temperature sensor
 
