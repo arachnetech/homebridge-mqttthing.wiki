@@ -223,6 +223,8 @@ Example configuration for Sonoff-Tasmota with CCS881. Edit your in Tasmota confi
 }
 ```
 
+Thanks to @nicoh88
+
 # Shelly HT Humidity Temperature sensor
 
 example of a shelly HT configuration https://shelly-api-docs.shelly.cloud/#shelly-h-amp-t
