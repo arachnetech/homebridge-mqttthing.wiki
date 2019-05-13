@@ -18,6 +18,8 @@
 * Switches
   * [CE Smart Wifi Smart Dimmer](#CE-Smart-Wifi-Smart-Dimmer)
   * [Shelly1 Switch](#Shelly1-Switch)
+  * [Sonoff Basic Switch](#Sonoff-basic-switch)
+  * [Sonoff Dual Switch](#Sonoff-dual-switch)
 
 
 <!-- Please add your device configurations below here -->
@@ -78,6 +80,96 @@ Once I had my device configured, I set the full topic to include the device name
 ```
 
 Thanks to NorthernMan54
+
+# Sonoff Basic Switch
+
+Example configuration for Sonoff Basic switch, Tasmota firmware and configured topic is "DVES_DFDFE5"  
+
+```
+{
+        "accessory": "mqttthing",
+        "type": "switch",
+    	"name": "Oświetlenie kuchnia reflektorki",
+	"url": "mqtt://localhost",
+	"username": "admin",
+	"password": "123456",
+        "topics": {
+                "setOn": "cmnd/DVES_DFDFE5/power",    
+                "getOn": "stat/DVES_DFDFE5/POWER",    
+		"getOnline": {
+                    "topic": "tele/DVES_DFDFE5/LWT",
+                    "apply": "return message == 'Online' ? 'ON' : 'OFF';"
+            	    }
+            },
+            "integerValue": false,
+            "onValue": "ON",
+            "offValue": "OFF",
+            "startPub": {
+        	"cmnd/DVES_DFDFE5/power": "",
+        	"stat/DVES_DFDFE5/POWER": ""
+    		},
+            "logMqtt": true
+        },
+
+```
+Thanks to lulek 2007
+
+# Sonoff Dual Switch
+
+Example configuration for Sonoff Dual Switch, Tasmota firmware and configured topic is "DVES_86D89F"  
+
+```
+{
+        "accessory": "mqttthing",
+        "type": "outlet",
+    	"name": "Gniazdo 1 kuchnia",
+	"url": "mqtt://localhost",
+	"username": "admin",
+	"password": "123456",
+        "topics": {
+                "setOn": "cmnd/DVES_86D89F/power1",    
+                "getOn": "stat/DVES_86D89F/POWER1",    
+		"getOnline": {
+                    "topic": "tele/DVES_86D89F/LWT",
+                    "apply": "return message == 'Online' ? 'ON' : 'OFF';"
+            	    }
+            },
+            "integerValue": false,
+            "onValue": "ON",
+            "offValue": "OFF",
+            "startPub": {
+        	"cmnd/DVES_86D89F/power1": "",
+        	"stat/DVES_86D89F/POWER1": ""
+    		},
+            "logMqtt": true
+        },
+        {
+        "accessory": "mqttthing",
+        "type": "outlet",
+    	"name": "Gniazdo 2 kuchnia",
+	"url": "mqtt://localhost",
+	"username": "admin",
+	"password": "123456",
+        "topics": {
+                "setOn": "cmnd/DVES_86D89F/power2",    
+                "getOn": "stat/DVES_86D89F/POWER2",    
+		"getOnline": {
+                    "topic": "tele/DVES_86D89F/LWT",
+                    "apply": "return message == 'Online' ? 'ON' : 'OFF';"
+            	    }
+            },
+            "integerValue": false,
+            "onValue": "ON",
+            "offValue": "OFF",
+            "startPub": {
+        	"cmnd/DVES_86D89F/power2": "",
+        	"stat/DVES_86D89F/POWER2": ""
+    		},
+            "logMqtt": true
+        },
+
+```
+Thanks to lulek 2007
 
 # Sonoff Tasmota Temperature
 
