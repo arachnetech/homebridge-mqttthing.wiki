@@ -632,4 +632,6 @@ SetOption55 1
 </service-group>
 ```
 
+5 - In my homebridge/config.json
+
 <!-- Please add your device configurations above here -->
