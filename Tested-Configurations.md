@@ -13,8 +13,6 @@
   * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
   * [Philips Hue GO bulb HSV color representation](#Philips-Hue-GO-bulb-HSV-color-representation)
 * Plugs
-* Relays
-  * [4 CHANNEL 5V 10A DC RELAY MODULE](#4-CHANNEL-5V-10A-DC-RELAY-MODULE)
 * Bridges
   * [Sonoff RF Bridge 433 - Tasmota upload firmware](#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)  
 * Switches
