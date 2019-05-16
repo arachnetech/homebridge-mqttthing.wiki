@@ -20,6 +20,7 @@
   * [Shelly1 Switch](#Shelly1-Switch)
   * [Sonoff Basic Switch](#Sonoff-basic-switch)
   * [Sonoff Dual Switch](#Sonoff-dual-switch)
+  * [Sonoff POW Switch](#Sonoff-pow-switch)
 
 
 <!-- Please add your device configurations below here -->
@@ -170,6 +171,54 @@ Example configuration for Sonoff Dual Switch, Tasmota firmware and configured to
 
 ```
 Thanks to lulek 2007
+
+# Sonoff POW Switch
+
+Example configuration for Sonoff POW with Tasmota firmware working with EVE APP
+
+```
+        {
+            "accessory": "mqttthing",
+            "type": "outlet",
+            "name": "Main Lights",
+            "url": "mqtt://localhost",
+            "mqttOptions": {
+                "keepalive": 30
+            },
+            "mqttPubOptions": {
+                "retain": true
+            },
+            "topics": {
+                "getOn": "stat/sonoff-0456/POWER",
+                "setOn": "cmnd/sonoff-0456/power",
+                "getOnline": "tele/sonoff-0456/LWT",
+                "getWatts": {
+                    "topic": "tele/sonoff-0456/SENSOR",
+                    "apply": "return JSON.parse(message).ENERGY.Power;"
+                },
+                "getVolts": {
+                    "topic": "tele/sonoff-0456/SENSOR",
+                    "apply": "return JSON.parse(message).ENERGY.Voltage;"
+                },
+                "getAmperes": {
+                    "topic": "tele/sonoff-0456/SENSOR",
+                    "apply": "return JSON.parse(message).ENERGY.Current;"
+                }
+            },
+            "history": "true",
+            "logMqtt": true,
+            "onValue": "ON",
+            "offValue": "OFF",
+            "onlineValue": "Online",
+            "startPub": {
+                "cmnd/sonoff-0456/power": ""
+            },
+            "manufacturer": "ITEAD",
+            "model": "Sonoff POW",
+            "serialNumber": "XXXXXXXX"
+        },
+```
+Thanks to deon-wentzel
 
 # Sonoff Tasmota Temperature
 
