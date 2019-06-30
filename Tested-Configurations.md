@@ -651,7 +651,7 @@ Replace `<deviceID>` with your paired device ID.
 
 thanks to alexair777
 
-#Mirabella Genio LED Blub Dimmable Colour Changing Temp
+# Mirabella Genio LED Blub Dimmable Colour Changing Temp
 Configuration for Mirabella Genio Colour Changing LED Bulb.
 Flashed with Tasmota and loaded with the following template:
 {"NAME":"GenioBulbWCD","GPIO":[0,0,0,0,37,40,0,0,38,41,39,0,0],"FLAG":0,"BASE":18}
