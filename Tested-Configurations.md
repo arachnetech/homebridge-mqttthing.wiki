@@ -12,6 +12,7 @@
 * Bulbs
   * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
   * [Philips Hue GO bulb HSV color representation](#Philips-Hue-GO-bulb-HSV-color-representation)
+  * [Mirabella Genio LED Blub Dimmable Colour Changing Temp](#Mirabella-Genio-LED-Blub-Dimmable-Colour-Changing-Temp)
 * Plugs
 * Bridges
   * [Sonoff RF Bridge 433 - Tasmota upload firmware](#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)  
@@ -649,6 +650,42 @@ The bulb is connected to an USB Zigbee sniffer (CC2531) and communicate with the
 Replace `<deviceID>` with your paired device ID.
 
 thanks to alexair777
+
+#Mirabella-Genio-LED-Blub-Dimmable-Colour-Changing-Temp
+Configuration for Mirabella Genio Colour Changing LED Bulb.
+Flashed with Tasmota and loaded with the following template:
+{"NAME":"GenioBulbWCD","GPIO":[0,0,0,0,37,40,0,0,38,41,39,0,0],"FLAG":0,"BASE":18}
+
+```
+{
+		"accessory": "mqttthing",
+		"type": "lightbulb",
+		"name": "LEDLight",
+		"url": "mqtt://mqttbroker",
+		"username": "DVES_USER",
+		"password": "123456",
+		"topics": {
+			"setOn": "cmnd/DVES_8FC32E_fb/power",
+			"getOn": "stat/DVES_8FC32E_fb/POWER",
+			"getOnline": {
+				"topic": "tele/sonoff/LWT",
+				"apply": "return message == 'Online' ? 'ON' : 'OFF';"
+			},"getBrightness": "nodered/DVES_8FC32E_fb/dimmer/get",
+        "setBrightness": "cmnd/DVES_8FC32E_fb/Dimmer",
+        "getColorTemperature": "nodered/DVES_8FC32E_fb/colortemp/get",
+        "setColorTemperature": "cmnd/DVES_8FC32E_fb/CT"
+		},
+		"integerValue": false,
+		"onValue": "ON",
+		"offValue": "OFF",
+		"startPub": {
+			"cmnd/DVES_8FC32E_fb/power": "",
+			"stat/DVES_8FC32E_fb/POWER": ""
+		},
+		"logMqtt": true
+	}
+```
+Thanks Jamie Collins
 
 # Sonoff RF Bridge 433 - Tasmota upload firmware 
 
