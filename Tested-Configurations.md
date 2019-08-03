@@ -13,6 +13,7 @@
   * [IKEA TRADFRI LED bulb dimmable](#IKEA-TRADFRI-bulb-dimmable)
   * [Philips Hue GO bulb HSV color representation](#Philips-Hue-GO-bulb-HSV-color-representation)
   * [Mirabella Genio LED Blub Dimmable Colour Changing Temp](#Mirabella-Genio-LED-Blub-Dimmable-Colour-Changing-Temp)
+  * [OSRAM LIGHTIFY LED Classic B40 tunable white](#OSRAM-LIGHTIFY-LED-Classic-B40-tunable-white)
 * Plugs
 * Bridges
   * [Sonoff RF Bridge 433 - Tasmota upload firmware](#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)  
@@ -617,6 +618,7 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 			}
 		}
 ```
+Thanks to dylexrocks
 
 # Philips Hue GO bulb HSV color representation
 
@@ -687,6 +689,45 @@ Flashed with Tasmota and loaded with the following template:
 	}
 ```
 Thanks Jamie Collins
+
+# OSRAM LIGHTIFY LED Classic B40 tunable white
+Configuration for OSRAM LIGHTIFY LED Classic B40 tunable white.
+
+The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
+
+```
+{
+            "accessory": "mqttthing",
+            "type": "lightbulb",
+            "name": "Schlafzimmer-links",
+            "topics": {
+                "getOn": {
+                    "topic": "zigbee2mqtt/bulb/ct/0x7cb03eaa00ae1fd7",
+                    "apply": "return JSON.parse(message).state;"
+                },
+                "setOn": "zigbee2mqtt/bulb/ct/0x7cb03eaa00ae1fd7/set",
+                "getBrightness": {
+                    "topic": "zigbee2mqtt/bulb/ct/0x7cb03eaa00ae1fd7",
+                    "apply": "return Math.round(JSON.parse(message).brightness / 2.54)"
+                },
+                "setBrightness": {
+                    "topic": "zigbee2mqtt/bulb/ct/0x7cb03eaa00ae1fd7/set",
+                    "apply": "return JSON.stringify({brightness: Math.round(message * 2.54)})"
+                },
+                "getColorTemperature": {
+                    "topic": "zigbee2mqtt/bulb/ct/0x7cb03eaa00ae1fd7",
+                    "apply": "return Math.round(140 + (JSON.parse(message).color_temp - 153) * 360 / 217)"
+                },
+                "setColorTemperature": {
+                    "topic": "zigbee2mqtt/bulb/ct/0x7cb03eaa00ae1fd7/set",
+                    "apply": "return JSON.stringify({color_temp: Math.round(153 + (message - 140) * 217 / 360)})"
+                }
+            },
+            "onValue": "ON",
+            "offValue": "OFF"
+        }
+```
+Thanks to dylexrocks
 
 # Sonoff RF Bridge 433 - Tasmota upload firmware 
 
