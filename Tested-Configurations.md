@@ -23,6 +23,7 @@
   * [Sonoff Basic Switch](#Sonoff-basic-switch)
   * [Sonoff Dual Switch](#Sonoff-dual-switch)
   * [Sonoff POW Switch](#Sonoff-pow-switch)
+  * [Fibaro Walli Dimmer](Fibaro-Walli-Dimmer)
 
 
 <!-- Please add your device configurations below here -->
@@ -798,4 +799,32 @@ Notice: I've provided links to products not for advertising, but the things I bo
 
 Thanks to lulek2007
 
+# Fibaro Walli Dimmer
+
+* Z-Wave model FGWDEU-111
+* tested with Open-ZWave version 1.6-880, open-zwave-mqtt 2.02, homebridge-mqttthing 1.0.45
+* replace occurrences of "node6" with your own Z-Wave node number
+
+
+
+        {
+            "accessory": "mqttthing",
+            "type": "lightbulb",
+            "name": "Strahler",
+            "topics": {
+                "getOn": {
+                    "topic": "node6/switch_multilevel/1/target_value",
+                    "apply": "return message > 0 ? '255' : '0';"
+                },
+                "setOn": "node6/switch_multilevel/1/level/set",
+                "setBrightness": {
+                    "topic": "node6/switch_multilevel/1/level/set",
+                    "apply": "return message == '100' ? '255' : message;"
+                },
+                "getBrightness": "node6/switch_multilevel/1/target_value"
+            },
+            "onValue": "255",
+            "offValue": "0"
+        }
+ 
 <!-- Please add your device configurations above here -->
