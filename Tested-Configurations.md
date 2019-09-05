@@ -7,6 +7,8 @@
   * [Shelly HT Humidity Temperature sensor](#Shelly-HT-Humidity-Temperature-sensor)
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
   * [Philips Hue Motion Sensor](#Philips-Hue-Motion-Sensor)
+  * [Sonoff Tasmota Temperature and Humidity SI7021](#Sonoff-Tasmota-SI7021)
+
 * Carbon Dioxide & Air Quality Sensor
   * [Sonoff Tasmota CO2 & Air Quality CCS881](#Sonoff-Tasmota-CCS881)
 * Bulbs
@@ -827,4 +829,57 @@ Thanks to lulek2007
             "offValue": "0"
         }
  
+# Sonoff Tasmota SI7021
+
+Example configuration for Sonoff-Tasmota with SI7021 - Temperature and Humidity. Edit your in Tasmota configured mqtt topic, my is `Sonoff Basic with Tasmota`.
+
+```
+        {
+            "accessory": "mqttthing",
+       	    "type": "temperatureSensor",
+            "name": "TEST-TEMP-EXT",
+            "url": "mqtt://Your IP address server",
+            "username": "",
+            "password": "",
+            "topic": "tele/Spot_Erable/SENSOR",
+            "caption": "",
+            "sensorPropertyName": "SI7021",
+            "topics": {
+                "getCurrentTemperature": {
+                    "topic": "tele/Spot_Erable/SENSOR",
+                	"apply": "return JSON.parse(message)[\"SI7021\"].Temperature;"  
+                		},
+                "getStatusFault": "",
+                "getStatusTampered": "",
+                "getStatusLowBattery": ""
+            		},
+            "history": ""
+        }
+```
+```
+        {
+            "accessory": "mqttthing",
+            "type": "humiditySensor",
+            "name": "TEST-Humidity_EXT",
+            "url": "mqtt://Your IP address server",
+            "username": "",
+            "password": "",
+            "topic": "tele/Spot_Erable/SENSOR",
+            "caption": "",
+            "sensorPropertyName": "SI7021",
+            "topics": {
+                "getCurrentRelativeHumidity": {
+                    "topic": "tele/Spot_Erable/SENSOR",
+                	"apply": "return JSON.parse(message)[\"SI7021\"].Humidity;"  
+                		},
+                "getStatusFault": "",
+                "getStatusTampered": "",
+                "getStatusLowBattery": ""
+            		},
+            "history": ""
+        }
+```
+```
+
+
 <!-- Please add your device configurations above here -->
