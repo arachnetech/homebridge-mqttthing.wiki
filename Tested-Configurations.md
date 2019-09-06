@@ -8,7 +8,7 @@
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
   * [Philips Hue Motion Sensor](#Philips-Hue-Motion-Sensor)
   * [Sonoff Tasmota Temperature and Humidity SI7021](#Sonoff-Tasmota-SI7021)
-
+  * [Sonoff Tasmota Temperature with 2x DS18B20](#Sonoff-Tasmota-2xDS18B20)
 * Carbon Dioxide & Air Quality Sensor
   * [Sonoff Tasmota CO2 & Air Quality CCS881](#Sonoff-Tasmota-CCS881)
 * Bulbs
@@ -879,7 +879,42 @@ Example configuration for Sonoff-Tasmota with SI7021 - Temperature and Humidity.
             "history": ""
         }
 ```
-```
 
+# Sonoff Tasmota 2xDS18B20
+
+Example configuration for Sonoff TH16 with Tasmota firmware and two DS18B20 Temperature.
+
+```
+        {
+        	"accessory": "mqttthing",
+       	 	"type": "temperatureSensor",
+        	"name": "TEST-THP-IN",
+        	"url": "Your IP address server",
+       	 	"username": "username",
+        	"password": "password",
+        	"topics": {
+            	"getCurrentTemperature": {
+                	"topic": "tele/thermopompe/SENSOR",
+                	"apply": "return JSON.parse(message)[\"DS18B20-1\"].Temperature;"                	
+            			}
+       			 	}
+    	},             
+        {
+        	"accessory": "mqttthing",
+       	 	"type": "temperatureSensor",
+        	"name": "TEST-THP-OUT",
+        	"url": "Your IP address server",
+       	 	"username": "username",
+        	"password": "password",
+        	"topics": {
+            	"getCurrentTemperature": {
+                	"topic": "tele/thermopompe/SENSOR",
+                	"apply": "return JSON.parse(message)[\"DS18B20-2\"].Temperature;"            	
+            			}
+       				 }
+    	},     
+
+```
+```
 
 <!-- Please add your device configurations above here -->
