@@ -1,4 +1,4 @@
-{
+`{
         "accessory": "mqttthing",
         "type": "motionSensor",
         "name": "Doorbell",
@@ -15,4 +15,4 @@
         },
         "integerValue": true,
         "turnOffAfterms": "6000"
-    },
+    },`
