@@ -9,6 +9,7 @@
   * [Philips Hue Motion Sensor](#Philips-Hue-Motion-Sensor)
   * [Sonoff Tasmota Temperature and Humidity SI7021](#Sonoff-Tasmota-SI7021)
   * [Sonoff Tasmota Temperature with 2x DS18B20](#Sonoff-Tasmota-2xDS18B20)
+  * [Xiaomi Temperature & Humidity sensor](#Xiaomi-temperature--humidity-sensor)
 * Carbon Dioxide & Air Quality Sensor
   * [Sonoff Tasmota CO2 & Air Quality CCS881](#Sonoff-Tasmota-CCS881)
 * Bulbs
@@ -25,8 +26,10 @@
   * [Sonoff Basic Switch](#Sonoff-basic-switch)
   * [Sonoff Dual Switch](#Sonoff-dual-switch)
   * [Sonoff POW Switch](#Sonoff-pow-switch)
-  * [Fibaro Walli Dimmer](Fibaro-Walli-Dimmer)
+  * [Fibaro Walli Dimmer](#Fibaro-Walli-Dimmer)
   * [Zigbee OnOff Controller](#Zigbee-onoff-controller)
+* Contact sensor
+  * [Xiaomi Contact sensor](#Xiaomi-contact-sensor)
 
 
 <!-- Please add your device configurations below here -->
@@ -305,6 +308,43 @@ Thanks to @nicoh88
 # Sonoff Tasmota CCS881
 
 Example configuration for Sonoff-Tasmota with CCS881. Edit your in Tasmota configured mqtt topic, my is `wemos-d1-mini-wz`.
+
+# Xiaomi Temperature & Humidity sensor
+
+This is for the Mijia sensor (the round one), but I suspect it'll work for the Aqara as well. You'll need to configure one accessory for temperature and one for humidity.
+
+```
+        {
+            "accessory": "mqttthing",
+            "type": "humiditySensor",
+            "name": "Xiaomi humidity sensor",
+            "topics": {
+                "getCurrentRelativeHumidity": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return parseFloat(JSON.parse(message).humidity);"
+                },
+                "getStatusLowBattery": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "if (JSON.parse(message).battery < 20) return 1; else return 0;"
+                }
+            }
+        },
+        {
+            "accessory": "mqttthing",
+            "type": "temperatureSensor",
+            "name": "Xiaomi temperature sensor",
+            "topics": {
+                "getCurrentTemperature": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return parseFloat(JSON.parse(message).temperature);"
+                },
+                "getStatusLowBattery": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "if (JSON.parse(message).battery < 20) return 1; else return 0;"
+                }
+            }
+        }
+```
 
 ## Carbon Dioxide
 
@@ -938,4 +978,31 @@ Example configuration for the Zigbee OnOff Controller (In/Out: AC 85–265V, Max
         },
 ```
 
+# Xiaomi Contact sensor
+
+This is for the original version (Mijia), but it will probably work with the Aqara version as well.
+
+```
+        {
+            "accessory": "mqttthing",
+            "type": "contactSensor",
+            "history": true,
+            "name": "Door sensor",
+            "topics": {
+                "getContactSensorState": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return !(JSON.parse(message).contact);"
+                },
+                "getStatusLowBattery": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "if (JSON.parse(message).battery < 20) return 1; else return 0;"
+                },
+                "getBatteryLevel": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return JSON.parse(message).battery;"
+                }
+            },
+            "integerValue": true
+        }
+```
 <!-- Please add your device configurations above here -->
