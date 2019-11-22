@@ -26,6 +26,7 @@
   * [Sonoff Dual Switch](#Sonoff-dual-switch)
   * [Sonoff POW Switch](#Sonoff-pow-switch)
   * [Fibaro Walli Dimmer](Fibaro-Walli-Dimmer)
+  * [Zigbee OnOff Controller](#Zigbee-onoff-controller)
 
 
 <!-- Please add your device configurations below here -->
@@ -915,6 +916,27 @@ Example configuration for Sonoff TH16 with Tasmota firmware and two DS18B20 Temp
     	},     
 
 ```
+```
+
+# Zigbee OnOff Controller
+
+Example configuration for the Zigbee OnOff Controller (In/Out: AC 85–265V, Maxload: 250V/10A).
+
+```
+        {
+            "accessory": "mqttthing",
+            "type": "switch",
+            "name": "OnOffController",
+            "onValue": "ON",
+            "offValue": "OFF",
+            "topics": {
+                "getOn": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return JSON.parse(message).state"
+                },
+                "setOn": "zigbee2mqtt/ID/set"
+            }
+        },
 ```
 
 <!-- Please add your device configurations above here -->
