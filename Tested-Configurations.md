@@ -916,7 +916,6 @@ Example configuration for Sonoff TH16 with Tasmota firmware and two DS18B20 Temp
     	},     
 
 ```
-```
 
 # Zigbee OnOff Controller
 
