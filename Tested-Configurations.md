@@ -7,6 +7,7 @@
   * [Shelly HT Humidity Temperature sensor](#Shelly-HT-Humidity-Temperature-sensor)
   * [Sonoff SC environmental station](#Sonoff-SC-environmental-station)
   * [Philips Hue Motion Sensor](#Philips-Hue-Motion-Sensor)
+  * [IKEA TRADFRI Motion Sensor](#IKEA-TRADFRI-Motion-Sensor)
   * [Sonoff Tasmota Temperature and Humidity SI7021](#Sonoff-Tasmota-SI7021)
   * [Sonoff Tasmota Temperature with 2x DS18B20](#Sonoff-Tasmota-2xDS18B20)
   * [Xiaomi Temperature & Humidity sensor](#Xiaomi-temperature--humidity-sensor)
@@ -630,6 +631,34 @@ Replace `<deviceID>` with your paired device ID.
 
 thanks to alexair777
 
+# IKEA TRADFRI Motion Sensor
+
+Configuration for IKEA TRADFRI Motion Sensor - Occupancy.
+
+The sensor is connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
+```
+        {
+            "accessory": "mqttthing",
+            "type": "occupancySensor",
+            "name": "IKEA motion sensor",
+            "topics": {
+                "getOccupancyDetected": {
+                    "topic": "zigbee2mqtt/<deviceID>",
+                    "apply": "return JSON.parse(message).occupancy;"
+                },
+                "getBatteryLevel": {
+                    "topic": "zigbee2mqtt/<deviceID>",
+                    "apply": "return JSON.parse(message).battery;"
+                }
+            },
+            "integerValue": true,
+            "logMqtt": true
+        }
+```
+
+Replace `<deviceID>` with your paired device ID.
+
+thanks to danielmarcinkowski, based on alexair777's intergration with Philips Hue Motion Sensor
 
 # IKEA TRADFRI bulb dimmable
 
