@@ -19,6 +19,7 @@
   * [Mirabella Genio LED Blub Dimmable Colour Changing Temp](#Mirabella-Genio-LED-Blub-Dimmable-Colour-Changing-Temp)
   * [OSRAM LIGHTIFY LED Classic B40 tunable white](#OSRAM-LIGHTIFY-LED-Classic-B40-tunable-white)
 * Plugs
+  * [Innr SmartPlug SP 120](#Innr-SmartPlug-SP-120)
 * Bridges
   * [Sonoff RF Bridge 433 - Tasmota upload firmware](#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)  
 * Switches
@@ -801,6 +802,53 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
         }
 ```
 Thanks to dylexrocks
+
+# Innr SmartPlug SP 120
+
+Configuration for Innr SmartPlug SP 120.
+
+```
+{
+            "accessory": "mqttthing",
+            "type": "outlet",
+            "name": "Lichterkette",
+            "topics": {
+                "getOn": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return JSON.parse(message).state"
+                },
+                "setOn": "zigbee2mqtt/ID/set",
+                "getInUse": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return JSON.parse(message).state"
+                },
+                "getWatts": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return JSON.parse(message).power"
+                },
+                "getVolts": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return JSON.parse(message).voltage"
+                },
+                "getAmperes": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return JSON.parse(message).current"
+                }
+            },
+            "onValue": "ON",
+            "offValue": "OFF",
+            "history": "true"
+        }
+```
+
+This configuration sets the "outlet in use" property to true, if the outlet is on and to false if the outlet is off. To set the "outlet in use" property based on energy consumption, replace `getInUse` in the configuration with the following value. This snipped sets "outlet in use" to true if the energy consumption is greater then 10 Watt. You can replace the "10" with your own value.
+
+```
+"getInUse": {
+    "topic": "zigbee2mqtt/ID",
+    "apply": "return (JSON.parse(message).power > 10) ? 'ON' : 'OFF'"
+},
+```
 
 # Sonoff RF Bridge 433 - Tasmota upload firmware 
 
