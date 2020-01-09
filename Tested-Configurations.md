@@ -805,7 +805,7 @@ Thanks to dylexrocks
 
 # Innr SmartPlug SP 120
 
-Configuration for Innr SmartPlug SP 120.
+Configuration for Innr SmartPlug SP 120. Tested with zigbee2mqtt as bridge.
 
 ```
 {
