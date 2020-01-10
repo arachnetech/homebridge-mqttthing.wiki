@@ -1,5 +1,5 @@
 **Bridges**<br>
-* [Sonoff RF Bridge 433 - Tasmota upload firmware](/Tested-Configurations#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)
+* [Sonoff RF Bridge 433 - Tasmota upload firmware](./Tested-Configurations#Sonoff-RF-Bridge-433---Tasmota-upload-firmware)
 
 **Bulbs**
 * [IKEA TRADFRI LED bulb dimmable](/Tested-Configurations#IKEA-TRADFRI-bulb-dimmable)
