@@ -3,9 +3,9 @@
 
 **Bulbs**
 * [IKEA TRADFRI LED bulb dimmable](./Tested-Configurations#IKEA-TRADFRI-bulb-dimmable)
-* [Philips Hue GO bulb HSV color representation](./Tested-Configurations#Philips-Hue-GO-bulb-HSV-color-representation)
 * [Mirabella Genio LED Blub Dimmable Colour Changing Temp](./Tested-Configurations#Mirabella-Genio-LED-Blub-Dimmable-Colour-Changing-Temp)
 * [OSRAM LIGHTIFY LED Classic B40 tunable white](./Tested-Configurations#OSRAM-LIGHTIFY-LED-Classic-B40-tunable-white)
+* [Philips Hue GO bulb HSV color representation](./Tested-Configurations#Philips-Hue-GO-bulb-HSV-color-representation)
 
 **Carbon Dioxide & Air Quality Sensors**
 * [Sonoff Tasmota CO2 & Air Quality CCS881](./Tested-Configurations#Sonoff-Tasmota-CCS881)
