@@ -1,14 +1,22 @@
 <!-- Please add major device categories here, sorted alphabetically -->
 Please click one of the following links to quickly jump to the top of any device category.
-### **[Bridges](#Bridges)**
-### **[Bulbs and Lights](#Bulbs-and-Lights)**
-### **[Dimmers and Switches](#Dimmers-and-Switches)**
-### **[Outlets and Plugs](#Outlets-and-Plugs)**
-### **[Sensors: Air Quality and Carbon Dioxide](#Sensors-Air-Quality-and-Carbon-Dioxide)**
-### **[Sensors: Contact and Motion](#Sensors=Contact-and-Motion)**
-### **[Sensors: Humidity and Temperature ](#Sensors-Temperature-and-Humidity)**
+
+**[Bridges](#Bridges)**
+
+**[Bulbs and Lights](#Bulbs-and-Lights)**
+
+**[Dimmers and Switches](#Dimmers-and-Switches)**
+
+**[Outlets and Plugs](#Outlets-and-Plugs)**
+
+**[Sensors: Air Quality and Carbon Dioxide](#Sensors-Air-Quality-and-Carbon-Dioxide)**
+
+**[Sensors: Contact and Motion](#Sensors-Contact-and-Motion)**
+
+**[Sensors: Humidity and Temperature ](#Sensors-Humidity-and-Temperature)**
 
  
+
 <!-- Before adding your device configuration below, add it to the list in the sidebar first -->
 <!-- Please add your device configurations below here -->
 
