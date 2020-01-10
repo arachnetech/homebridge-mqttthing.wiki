@@ -18,8 +18,8 @@
 
 **Switches & Dimmers**
 
-* [CE Smart Wifi Smart Dimmer](#CE-Smart-Wifi-Smart-Dimmer)
-* [Feit Smart Wi-fi Dimmer](#Feit-Smart-Wifi-Dimmer)
+* [CE Smart WiFi Smart Dimmer](#CE-Smart-Wifi-Smart-Dimmer)
+* [Feit Smart Wi-Fi Dimmer](#Feit-Smart-Wifi-Dimmer)
 * [Fibaro Walli Dimmer](#Fibaro-Walli-Dimmer)
 * [Shelly1 Switch](#Shelly1-Switch)
 * [Sonoff Basic Switch](#Sonoff-basic-switch)
