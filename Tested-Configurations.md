@@ -1,12 +1,12 @@
 <!-- Please add major device categories here, sorted alphabetically -->
 Please click one of the following links to quickly jump to the top of any device category.
 ### **[Bridges](#Bridges)**
-### **[Bulbs & Lights](#Bulbs-Lights)**
-### **[Dimmers & Switches](#Dimmers-Switches)**
-### **[Outlets & Plugs](#Outlets-Plugs)**
-### **[Sensors: Air Quality & Carbon Dioxide](#Air-Quality-Carbon-Dioxide-Sensors)**
-### **[Sensors: Contact & Motion](#Contact-Motion-Sensors)**
-### **[Sensors: Humidity & Temperature ](#Temperature-Humidity-Sensors)**
+### **[Bulbs and Lights](#Bulbs-and-Lights)**
+### **[Dimmers and Switches](#Dimmers-and-Switches)**
+### **[Outlets and Plugs](#Outlets-and-Plugs)**
+### **[Sensors: Air Quality and Carbon Dioxide](#Sensors-Air-Quality-and-Carbon-Dioxide)**
+### **[Sensors: Contact and Motion](#Sensors=Contact-and-Motion)**
+### **[Sensors: Humidity and Temperature ](#Sensors-Temperature-and-Humidity)**
 
  
 <!-- Before adding your device configuration below, add it to the list in the sidebar first -->
@@ -88,14 +88,10 @@ Notice: I've provided links to products not for advertising, but the things I bo
 Thanks to lulek2007
 
 
-#
-
-
 
 <!-- Section -->
-# BULBS & LIGHTS
+# BULBS AND LIGHTS
 <!-- Section -->
-
 
 
 
@@ -131,9 +127,6 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 		}
 ```
 Thanks to dylexrocks
-
-
-#
 
 
 ## Mirabella Genio LED Bulb Dimmable Colour Changing Temp
@@ -173,9 +166,6 @@ Flashed with Tasmota and loaded with the following template:
 	}
 ```
 Thanks Jamie Collins
-
-
-#
 
 
 ## OSRAM LIGHTIFY LED Classic B40 Tunable White
@@ -219,9 +209,6 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 Thanks to dylexrocks
 
 
-#
-
-
 ## Philips Hue GO Bulb HSV Color Representation
 
 The tested configuration uses a javascript conversion to transform the HSV output structure [hue, saturation, brightness] of the homebridge-mqttthing plugin into the appropriate zigbee2mqtt message structure.
@@ -254,12 +241,9 @@ Replace `<deviceID>` with your paired device ID.
 thanks to alexair777
 
 
-#
-
-
 
 <!-- Section -->
-# DIMMERS & SWITCHES
+# DIMMERS AND SWITCHES
 <!-- Section -->
 
 
@@ -294,9 +278,6 @@ Once I had my device configured, I set the full topic to include the device name
 ```
 
 Thanks to NorthernMan54
-
-
-#
 
 
 ## Feit Smart WiFi Dimmer
@@ -390,9 +371,6 @@ Once device is flashed/configured, add the following MQTTthing config to your ho
 ```
 
 
-#
-
-
 ## Fibaro Walli Dimmer
 
 * Z-Wave model FGWDEU-111
@@ -422,9 +400,6 @@ Once device is flashed/configured, add the following MQTTthing config to your ho
 ```
 
 
-#
-
-
 ## Shelly1 Switch
 
 This is an example configuration of the Shelly1 switch https://shelly-api-docs.shelly.cloud/#shelly1
@@ -449,9 +424,6 @@ Insert the name of your device in place "shelly1-259DD6"
 ```
 
 Thanks to lulek2007
-
-
-#
 
 
 ## Sonoff Basic Switch
@@ -487,9 +459,6 @@ Example configuration for Sonoff Basic switch, Tasmota firmware and configured t
 ```
 
 Thanks to lulek 2007
-
-
-#
 
 
 ## Sonoff Dual Switch
@@ -551,9 +520,6 @@ Example configuration for Sonoff Dual Switch, Tasmota firmware and configured to
 Thanks to lulek 2007
 
 
-#
-
-
 ## Sonoff POW Switch
 
 Example configuration for Sonoff POW with Tasmota firmware working with EVE APP
@@ -604,9 +570,6 @@ Example configuration for Sonoff POW with Tasmota firmware working with EVE APP
 Thanks to deon-wentzel
 
 
-#
-
-
 ## Zigbee OnOff Controller
 
 Example configuration for the Zigbee OnOff Controller (In/Out: AC 85–265V, Maxload: 250V/10A).
@@ -629,12 +592,9 @@ Example configuration for the Zigbee OnOff Controller (In/Out: AC 85–265V, Max
 ```
 
 
-#
-
-
 
 <!-- Section -->
-# OUTLETS & PLUGS
+# OUTLETS AND PLUGS
 <!-- Section -->
 
 
@@ -687,12 +647,9 @@ This configuration sets the "outlet in use" property to true, if the outlet is o
 ```
 
 
-#
-
-
 
 <!-- Section -->
-# SENSORS: AIR QUALITY & CARBON DIOXIDE
+# SENSORS: AIR QUALITY AND CARBON DIOXIDE
 <!-- Section -->
 
 
@@ -765,12 +722,9 @@ Sonoff-Tasmota CO2 & Air Quality Sensor with CCS881. Edit your in Tasmota config
 Thanks to @nicoh88
 
 
-#
-
-
 
 <!-- Section -->
-# SENSORS: CONTACT & MOTION
+# SENSORS: CONTACT AND MOTION
 <!-- Section -->
 
 
@@ -803,9 +757,6 @@ The sensor is connected to an USB Zigbee sniffer (CC2531) and communicate with t
 Replace `<deviceID>` with your paired device ID.
 
 thanks to danielmarcinkowski, based on alexair777's intergration with Philips Hue Motion Sensor
-
-
-#
 
 
 ## Philips Hue Motion Sensor
@@ -874,9 +825,6 @@ Replace `<deviceID>` with your paired device ID.
 thanks to alexair777
 
 
-#
-
-
 ## Xiaomi Contact Sensor
 
 This is for the original version (Mijia), but it will probably work with the Aqara version as well.
@@ -906,12 +854,9 @@ This is for the original version (Mijia), but it will probably work with the Aqa
 ```
 
 
-#
-
-
 
 <!-- Section -->
-# SENSORS: HUMIDITY & TEMPERATURE
+# SENSORS: HUMIDITY AND TEMPERATURE
 <!-- Section -->
 
 
@@ -976,9 +921,6 @@ persistence_location /mosquitto/data/path/ etc.
 ```
 
 Thanks to lulek2007
-
-
-#
 
 
 ## Sonoff SC Environmental Station
@@ -1070,9 +1012,6 @@ but my proposal to temporary workaround.
 Thanks to lulek2007
 
 
-#
-
-
 ## Sonoff Tasmota Temperature
 
 Example configuration for most Sonoffs with Tasmota firmware.
@@ -1095,9 +1034,6 @@ Example configuration for most Sonoffs with Tasmota firmware.
 ```
 
 Thanks to bartoszwas
-
-
-#
 
 
 ## Sonoff Tasmota SI7021
@@ -1150,9 +1086,6 @@ Example configuration for Sonoff-Tasmota with SI7021 - Temperature and Humidity.
 ```
 
 
-#
-
-
 ## Sonoff Tasmota BME280
 
 Example configuration for Sonoff-Tasmota with BME280 - Temperature, Humidity & Air Pressure. Edit your in Tasmota configured mqtt topic, my is `wemos-d1-mini-wz`.
@@ -1202,9 +1135,6 @@ Example configuration for Sonoff-Tasmota with BME280 - Temperature, Humidity & A
 Thanks to @nicoh88
 
 
-#
-
-
 ## Sonoff Tasmota 2xDS18B20
 
 Example configuration for Sonoff TH16 with Tasmota firmware and two DS18B20 Temperature.
@@ -1240,9 +1170,6 @@ Example configuration for Sonoff TH16 with Tasmota firmware and two DS18B20 Temp
 }     
 
 ```
-
-
-#
 
 
 ## Xiaomi Temperature & Humidity sensor
