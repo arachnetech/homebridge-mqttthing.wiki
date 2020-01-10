@@ -2,7 +2,7 @@
 * [Sonoff RF Bridge 433](./Tested-Configurations#Sonoff-RF-Bridge-433)
 
 **Bulbs & Lights**
-* [IKEA TRADFRI LED Bulb Dimmable](./Tested-Configurations#IKEA-TRADFRI-Bulb-Dimmable)
+* [IKEA TRADFRI LED Bulb Dimmable](./Tested-Configurations#IKEA-TRADFRI-LED-Bulb-Dimmable)
 * [Mirabella Genio LED Bulb Dimmable Colour Changing Temp](./Tested-Configurations#Mirabella-Genio-LED-Bulb-Dimmable-Colour-Changing-Temp)
 * [OSRAM LIGHTIFY LED Classic B40 Tunable White](./Tested-Configurations#OSRAM-LIGHTIFY-LED-Classic-B40-Tunable-White)
 * [Philips Hue GO Bulb HSV Color Representation](./Tested-Configurations#Philips-Hue-GO-bulb-HSV-Color-Representation)
