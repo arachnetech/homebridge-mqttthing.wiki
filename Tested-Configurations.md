@@ -599,10 +599,11 @@ Example configuration for the Zigbee OnOff Controller (In/Out: AC 85–265V, Max
 }
 ```
 
-##Konke Multi Function Button
-  Model: 2AJZ4KPKEY (Single, Double and Long Click)
+## Konke Multi Function Button
+  
+Model: 2AJZ4KPKEY (Single, Double and Long Click)
 
-...
+```
 
 {
             "accessory": "mqttthing",
@@ -630,7 +631,7 @@ Example configuration for the Zigbee OnOff Controller (In/Out: AC 85–265V, Max
 Thanks to Jacob Nite!
 Posted by Noppie
 
-...
+```
 
 <!-- Section -->
 # OUTLETS AND PLUGS
