@@ -599,7 +599,34 @@ Example configuration for the Zigbee OnOff Controller (In/Out: AC 85–265V, Max
 }
 ```
 
+Konke Multi Function Button
+Model: 2AJZ4KPKEY (Single, Double and Long Click)
 
+{
+            "accessory": "mqttthing",
+            "type": "statelessProgrammableSwitch",
+            "name": "Konke Switch",
+            "url": "mgtt://127.0.0.1",
+            "logMqtt": true,
+            "topics": {
+                "getSwitch": {
+                    "topic": "zigbee2mqtt/DeviceID",
+                    "apply": "return JSON.parse(message).click"
+                },
+                "getBatteryLevel": {
+                    "topic": "zigbee2mqtt/DeviceID",
+                    "apply": "return JSON.parse(message).battery"
+                }
+            },
+            "switchValues": [
+                "single",
+                "double",
+                "long"
+            ]
+        }
+
+Thanks to Jacob Nite!
+Posted by Noppie
 
 <!-- Section -->
 # OUTLETS AND PLUGS
