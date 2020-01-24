@@ -17,7 +17,7 @@
 * [Sonoff Dual Switch](./Tested-Configurations#Sonoff-dual-switch)
 * [Sonoff POW Switch](./Tested-Configurations#Sonoff-pow-switch)
 * [Zigbee OnOff Controller](./Tested-Configurations#Zigbee-onoff-controller)
-* [Konke Multi Function Button] (./Tested-Configurations#)
+* [Konke Multi Function Button] (./Tested-Configurations#Konke Multi Function Button)
 
 **Outlets & Plugs**
 * [Innr SmartPlug SP 120](./Tested-Configurations#Innr-SmartPlug-SP-120)
