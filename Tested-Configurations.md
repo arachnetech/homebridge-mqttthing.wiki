@@ -433,6 +433,36 @@ Insert the name of your device in place "shelly1-259DD6"
 
 Thanks to lulek2007
 
+## Shellydimmer/SL
+
+This is an example configuration of the Shellydimmer https://shelly-api-docs.shelly.cloud/#shelly-dimmer-sl-overview
+
+Insert the name of your device in place "shellydimmer-XXXXXX"
+
+```
+{
+    "accessory": "mqttthing",
+    "username": "USERNAME",
+    "password": "PASSWORD",
+    "type": "lightbulb",
+    "name": "Fancy Name",
+    "url": "mqtt://192.168.188.30:1883",
+    "topics": {
+        "getOn": "shellies/shellydimmer-XXXXXX/light/0",
+        "setOn": "shellies/shellydimmer-XXXXXX/light/0/command",
+        "getBrightness": {
+            "topic": "shellies/shellydimmer-XXXXXX/light/0/status",
+            "apply": "return JSON.parse(message).brightness;"
+        },
+        "setBrightness": {
+            "topic": "shellies/shellydimmer-XXXXXX/light/0/set",
+            "apply": "return JSON.stringify({ turn:"on", brightness: parseInt(message)})"
+        }
+    },
+    "onValue": "on",
+    "offValue": "off"
+}
+```
 
 ## Sonoff Basic Switch
 
