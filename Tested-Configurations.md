@@ -248,8 +248,53 @@ Replace `<deviceID>` with your paired device ID.
 
 thanks to alexair777
 
+## Globe 34207 800lm RGBCCT Bulb
 
+For Tasmota devices, ensure to use [the template from here](https://templates.blakadder.com/globe-34207.html).  These are typically sold at Costco in a 3-pack, and are easily flashable using Tuya Convert (start_flash.sh).
 
+```
+        {
+            "accessory": "mqttthing",
+            "type": "lightbulb",
+            "name": "Bulb",
+            "caption": "Bulb",
+            "topics": {
+                "getOn": "stat/<deviceID>/POWER",
+                "setOn": "cmnd/<deviceID>/power",
+                "getHSV": {
+                    "topic": "stat/<deviceID>/RESULT",
+                    "apply": "return JSON.parse(message).HSBColor;"
+                },
+                "setHSV": "cmnd/<deviceID>/HSBColor",
+                "getRGBWW": {
+                    "topic": "stat/<deviceID>/RESULT",
+                    "apply": "return JSON.parse(message).Channel;"
+                },
+                "setRGBWW": "cmnd/<deviceID>/channel",
+                "getWhite": {
+                    "topic": "stat/<deviceID>/RESULT",
+                    "apply": "return JSON.parse(message).White;"
+                },
+                "setWhite": "cmnd/<deviceID>/white",
+                "getColorTemperature": {
+                    "topic": "stat/<deviceID>/RESULT",
+                    "apply": "return JSON.parse(message).CT;"
+                },
+                "setColorTemperature": "cmnd/<deviceID>/CT"
+            },
+            "startPub": {
+                "cmnd/<deviceID>/dimmer": "",
+                "cmnd/<deviceID>/power": ""
+            },
+            "integerValue": "false",
+            "onValue": "ON",
+            "offValue": "OFF",
+            "logMqtt": true,
+            "manufacturer": "Globe",
+            "model": "34207",
+            "serialNumber": "XXXXXXX1"
+        },
+```
 <!-- Section -->
 # DIMMERS AND SWITCHES
 <!-- Section -->
