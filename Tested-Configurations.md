@@ -639,7 +639,7 @@ Model: 2AJZ4KPKEY (Single, Double and Long Click)
             "accessory": "mqttthing",
             "type": "statelessProgrammableSwitch",
             "name": "Konke Switch",
-            "url": "mgtt://127.0.0.1",
+            "url": "mqtt://127.0.0.1",
             "logMqtt": true,
             "topics": {
                 "getSwitch": {
