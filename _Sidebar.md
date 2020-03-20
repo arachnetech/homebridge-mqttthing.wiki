@@ -29,6 +29,7 @@
 * [IKEA TRADFRI Motion Sensor](./Tested-Configurations#IKEA-TRADFRI-Motion-Sensor)
 * [Philips Hue Motion Sensor](./Tested-Configurations#Philips-Hue-Motion-Sensor)
 * [Xiaomi Contact Sensor](./Tested-Configurations#Xiaomi-contact-sensor)
+* [LSC Smart Connect Movement Sensor](./Tested-Configurations#lsc-smart-connect-movement-sensor)
 
 **Sensors: Humidity & Temperature**
 * [Shelly HT Humidity Temperature Sensor](./Tested-Configurations#Shelly-HT-Humidity-Temperature-sensor)
