@@ -992,7 +992,7 @@ Rule3 1
 
 mqttthing configuration:
 ```
-{
+        {
             "accessory": "mqttthing",
             "type": "motionSensor",
             "name": "lsc pir sensor",
