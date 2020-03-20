@@ -969,6 +969,51 @@ This is for the original version (Mijia), but it will probably work with the Aqa
 ```
 
 
+## LSC Smart Connect Movement Sensor
+
+Cheap battery-powered PIR sensor ([Tuya based](https://www.tuya.com)) from [Action](http://action.com/).
+
+Device reflashed with [Tasmota](https://github.com/arendst/Tasmota) (v8.1.0) with configured WiFi, MQTT and setted configuration: 
+```
+module 54
+
+backlog TuyaMcu 11,1; TuyaMcu 51,51; TuyaMcu 12,3
+
+rule1 ON Wifi#Connected DO backlog serialsend5 55 AA 00 01 00 00 00; delay 10; serialsend5 55 AA 00 02 00 01 04 06; delay 3; serialsend5 55 AA 00 05 00 01 00 05; ENDON
+
+rule2 ON TuyaReceived#Data=55aa000200000155aa0005000501040001000f DO POWER ON; delay 1; DO POWER OFF ENDON
+
+restart 1
+
+Rule3 ON TuyaReceived#Data=55AA00050005030400010213 DO publish2 stat/%topic%/BATT high ENDON ON TuyaReceived#Data=55AA00050005030400010114 DO publish2 stat/%topic%/BATT medium ENDON ON TuyaReceived#Data=55AA00050005030400010015 DO publish2 stat/%topic%/BATT low ENDON
+
+Rule3 1
+```
+
+mqttthing configuration:
+```
+{
+            "accessory": "mqttthing",
+            "type": "motionSensor",
+            "name": "lsc pir sensor",
+            "url": "http://IP_ADDRESS",
+            "username": "USER_NAME",
+            "password": "PASSWORD",
+            "caption": "lsc pir sensor",
+            "topics": {
+                "getMotionDetected": "stat/tasmota/POWER2"
+            },
+            "integerValue": false,
+            "onValue": "ON",
+            "offValue": "OFF",
+            "turnOffAfterms": "90000",
+            "history": false
+        }
+```
+
+TurnOffAfterms is set to 90000 because device is controlled by MCU's timmer.
+
+
 
 <!-- Section -->
 # SENSORS: HUMIDITY AND TEMPERATURE
