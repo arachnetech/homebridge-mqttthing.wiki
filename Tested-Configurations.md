@@ -1011,6 +1011,8 @@ mqttthing configuration:
         }
 ```
 
+Remember to update the above configuration with your values for: IP_ADDRESS, USER_NAME, PASSWORD and DEVICE_NAME.
+
 TurnOffAfterms is set to 90000 because device is controlled by MCU's timmer.
 
 
