@@ -35,7 +35,7 @@ Configuration for Sonoff RF Bridge 433 with Tasmota firmware https://www.itead.c
 **SECURI D026**, the smallest overall sensor I have found  https://pl.aliexpress.com/item/Door-Window-Sensor-House-Alarm-433mhz-G90b-Home-Security-Burglar-Sensor-PIR-Door-Magnetic-Wireless-Alarm/32888865480.html?spm=a2g17.10010108.1000016.1.42b06346xpZ08y&isOrigTitle=true 
 two state (open/close) sensor, low battery and tempered info: 
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "contactSensor",
@@ -110,7 +110,7 @@ Configuration for IKEA TRADFRI LED bulbs, tested with:
  - IKEA TRADFRI LED bulb E27 1000 lumen, dimmable, opal white
 
 The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
-```
+```json
 {
 			"accessory": "mqttthing",
 			"type": "lightbulb",
@@ -141,10 +141,10 @@ Thanks to dylexrocks
 
 Configuration for Mirabella Genio Colour Changing LED Bulb.
 Flashed with Tasmota and loaded with the following template:
-```
+```json
 {"NAME":"GenioBulbWCD","GPIO":[0,0,0,0,37,40,0,0,38,41,39,0,0],"FLAG":0,"BASE":18}
 ```
-```
+```json
 {
 		"accessory": "mqttthing",
 		"type": "lightbulb",
@@ -182,7 +182,7 @@ Configuration for OSRAM LIGHTIFY LED Classic B40 tunable white.
 
 The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
 
-```
+```json
 {
             "accessory": "mqttthing",
             "type": "lightbulb",
@@ -223,7 +223,7 @@ The tested configuration uses a javascript conversion to transform the HSV outpu
 (http://www.zigbee2mqtt.io/information/mqtt_topics_and_message_structure.html)
 
 The bulb is connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
-```
+```json
       {
         "accessory": "mqttthing",
         "type": "lightbulb",
@@ -252,7 +252,7 @@ thanks to alexair777
 
 For Tasmota devices, ensure to use [the template from here](https://templates.blakadder.com/globe-34207.html).  These are typically sold at Costco in a 3-pack, and are easily flashable using Tuya Convert (start_flash.sh).
 
-```
+```json
         {
             "accessory": "mqttthing",
             "type": "lightbulb",
@@ -307,7 +307,7 @@ This are the settings using my CE Smart Wifi Dimmer model WF-500D. I replaced th
 
 Once I had my device configured, I set the full topic to include the device name as part of the topic, ie `%prefix%/%topic%-0685/`.
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "lightbulb",
@@ -341,7 +341,7 @@ Replace the stock Tuya firmware with compiled ESPHome firmware – Tasmota is un
 
 Configuree the ESPHome yaml file with the following before compiling and uploading firmware:
 
-```
+```yaml
 esphome:
   name: esphome_dimmer_1
   platform: ESP8266
@@ -395,7 +395,7 @@ light:
 
 Once device is flashed/configured, add the following MQTTthing config to your homebridge config:
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "lightbulb",
@@ -404,6 +404,14 @@ Once device is flashed/configured, add the following MQTTthing config to your ho
     "model": "WiFi Switch",
     "firmwareRevision": "ESPHome 1.14.3",
     "topics": {
+        "getOn": {
+            "topic": "esphome_dimmer_1/light/esphome_dimmer_1/state",
+            "apply": "return JSON.parse(message).state;"
+        },
+        "setOn": {
+            "topic": "esphome_dimmer_1/light/esphome_dimmer_1/command",
+            "apply": "return JSON.stringify({state: message});"
+        },
         "getBrightness": {
             "topic": "esphome_dimmer_1/light/esphome_dimmer_1/state",
             "apply": "return Math.round(JSON.parse(message).brightness / 2.55);"
@@ -411,15 +419,10 @@ Once device is flashed/configured, add the following MQTTthing config to your ho
         "setBrightness": {
             "topic": "esphome_dimmer_1/light/esphome_dimmer_1/command",
             "apply": "return JSON.stringify({brightness: Math.round(message * 2.55)});"
-        },
-        "getOn": {
-            "topic": "esphome_dimmer_1/light/esphome_dimmer_1/state",
-            "apply": "return JSON.parse(message).state;"
-        },
-        "setOn": "esphome_dimmer_1/light/esphome_dimmer_1/command"
+        }
     },
-    "onValue": "{\"state\":\"ON\"}",
-    "offValue": "{\"state\":\"OFF\"}"
+    "onValue": "ON",
+    "offValue": "OFF"
 }
 ```
 
@@ -430,7 +433,7 @@ Once device is flashed/configured, add the following MQTTthing config to your ho
 * tested with Open-ZWave version 1.6-880, open-zwave-mqtt 2.02, homebridge-mqttthing 1.0.45
 * replace occurrences of "node6" with your own Z-Wave node number
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "lightbulb",
@@ -459,7 +462,7 @@ This is an example configuration of the Shelly1 switch https://shelly-api-docs.s
 
 Insert the name of your device in place "shelly1-259DD6"
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "switch",
@@ -484,7 +487,7 @@ This is an example configuration of the Shellydimmer https://shelly-api-docs.she
 
 Insert the name of your device in place "shellydimmer-XXXXXX"
 
-```
+```json
 {
     "accessory": "mqttthing",
     "username": "USERNAME",
@@ -513,7 +516,7 @@ Insert the name of your device in place "shellydimmer-XXXXXX"
 
 Example configuration for Sonoff Basic switch, Tasmota firmware and configured topic is "DVES_DFDFE5"  
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "switch",
@@ -548,7 +551,7 @@ Thanks to lulek 2007
 
 Example configuration for Sonoff Dual Switch, Tasmota firmware and configured topic is "DVES_86D89F"  
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "outlet",
@@ -607,7 +610,7 @@ Thanks to lulek 2007
 
 Example configuration for Sonoff POW with Tasmota firmware working with EVE APP
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "outlet",
@@ -657,7 +660,7 @@ Thanks to deon-wentzel
 
 Example configuration for the Zigbee OnOff Controller (In/Out: AC 85–265V, Maxload: 250V/10A).
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "switch",
@@ -678,8 +681,7 @@ Example configuration for the Zigbee OnOff Controller (In/Out: AC 85–265V, Max
   
 Model: 2AJZ4KPKEY (Single, Double and Long Click)
 
-```
-
+```json
 {
             "accessory": "mqttthing",
             "type": "statelessProgrammableSwitch",
@@ -702,11 +704,10 @@ Model: 2AJZ4KPKEY (Single, Double and Long Click)
                 "long"
             ]
         }
+```
 
 Thanks to Jacob Nite!
 Posted by Noppie
-
-```
 
 <!-- Section -->
 # OUTLETS AND PLUGS
@@ -718,7 +719,7 @@ Posted by Noppie
 
 Configuration for Innr SmartPlug SP 120. Tested with zigbee2mqtt as bridge.
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "outlet",
@@ -775,7 +776,7 @@ Sonoff-Tasmota CO2 & Air Quality Sensor with CCS881. Edit your in Tasmota config
 
 ### Carbon Dioxide
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "carbonDioxideSensor",
@@ -797,7 +798,7 @@ Sonoff-Tasmota CO2 & Air Quality Sensor with CCS881. Edit your in Tasmota config
 
 ### Air Quality Sensor
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "airQualitySensor",
@@ -849,7 +850,7 @@ Thanks to @nicoh88
 Configuration for IKEA TRADFRI Motion Sensor - Occupancy.
 
 The sensor is connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "occupancySensor",
@@ -883,7 +884,7 @@ The tested configuration uses a javascript function to transform the zigbee2mqtt
 `Math.pow(10, (measuredValue - 1)/10000) -> lux`
 
 The sensor is connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "occupancySensor",
@@ -944,7 +945,7 @@ thanks to alexair777
 
 This is for the original version (Mijia), but it will probably work with the Aqara version as well.
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "contactSensor",
@@ -991,7 +992,7 @@ Rule3 1
 ```
 
 mqttthing configuration:
-```
+```json
         {
             "accessory": "mqttthing",
             "type": "motionSensor",
@@ -1028,7 +1029,7 @@ TurnOffAfterms is set to 90000 because device is controlled by MCU's timmer.
 example of a shelly HT configuration https://shelly-api-docs.shelly.cloud/#shelly-h-amp-t
 
 Insert the name of your device in place "shellyht-22C5C7"
-```
+```json
  {
     "accessory": "mqttthing",
     "type": "temperatureSensor",
@@ -1079,7 +1080,6 @@ autosave_on_changes false
 persistence true
 persistence_file mosquitto.db
 persistence_location /mosquitto/data/path/ etc.
-
 ```
 
 Thanks to lulek2007
@@ -1092,7 +1092,7 @@ Sonoff SC environmental station and Tasmota upload firmware https://www.itead.cc
 This station is some difficult to support in mqttthing because light intensity is not in lux, environmental sound level is not supported natively in Home app (but in elegato eve app working), and Air Quality now is not supported.  
 but my proposal to temporary workaround. 
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "temperatureSensor",
@@ -1178,7 +1178,7 @@ Thanks to lulek2007
 
 Example configuration for most Sonoffs with Tasmota firmware.
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "temperatureSensor",
@@ -1202,7 +1202,7 @@ Thanks to bartoszwas
 
 Example configuration for Sonoff-Tasmota with SI7021 - Temperature and Humidity. Edit your in Tasmota configured mqtt topic, my is `Sonoff Basic with Tasmota`.
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "temperatureSensor",
@@ -1252,7 +1252,7 @@ Example configuration for Sonoff-Tasmota with SI7021 - Temperature and Humidity.
 
 Example configuration for Sonoff-Tasmota with BME280 - Temperature, Humidity & Air Pressure. Edit your in Tasmota configured mqtt topic, my is `wemos-d1-mini-wz`.
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "temperatureSensor",
@@ -1301,7 +1301,7 @@ Thanks to @nicoh88
 
 Example configuration for Sonoff TH16 with Tasmota firmware and two DS18B20 Temperature.
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "temperatureSensor",
@@ -1338,7 +1338,7 @@ Example configuration for Sonoff TH16 with Tasmota firmware and two DS18B20 Temp
 
 This is for the Mijia sensor (the round one), but I suspect it'll work for the Aqara as well. You'll need to configure one accessory for temperature and one for humidity.
 
-```
+```json
 {
     "accessory": "mqttthing",
     "type": "humiditySensor",
