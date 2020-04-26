@@ -136,6 +136,63 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 ```
 Thanks to dylexrocks
 
+## IKEA Trådfri bulbs with custom codec
+
+Tested with:
+
+- LED1624G9 (color)
+- LED1649C5 (white, brightness)
+- LED1623G12 (white, brightness)
+
+The bulb is connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via zigbee2mqtt.
+Download the codec from [dnknth/tradfri-mqttthing](https://github.com/dnknth/tradfri-mqttthing) to your HomeBridge directory.
+
+Accessory section for white lightbulbs in `config.json`:
+
+```json
+        {
+            "accessory": "mqttthing",
+            "type": "lightbulb",
+            "name": "WhiteBulb",
+            "codec": "tradfri-codec.js",
+            "topics": {
+                "getOn": {
+                    "topic": "zigbee2mqtt/WhiteBulb"
+                },
+                "setOn": {
+                    "topic": "zigbee2mqtt/WhiteBulb/set"
+                },
+                "getBrightness": {
+                    "topic": "zigbee2mqtt/WhiteBulb"
+                },
+                "setBrightness": {
+                    "topic": "zigbee2mqtt/WhiteBulb/set"
+                }
+            }
+        }
+```
+
+For color-capable bulbs:
+
+```json
+        {
+            "accessory": "mqttthing",
+            "type": "lightbulb",
+            "name": "ColorBulb",
+            "codec": "tradfri-codec.js",
+            "topics": {
+                "getOn": {
+                    "topic": "zigbee2mqtt/ColorBulb"
+                },
+                "setOn": {
+                    "topic": "zigbee2mqtt/ColorBulb/set"
+                },
+                "setRGB": {
+                    "topic": "zigbee2mqtt/ColorBulb/set"
+                }
+            }
+        },
+```
 
 ## Mirabella Genio LED Bulb Dimmable Colour Changing Temp
 
