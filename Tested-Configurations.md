@@ -136,7 +136,7 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 ```
 Thanks to dylexrocks
 
-## IKEA Trådfri bulbs with custom codec
+## IKEA Trådfri color bulbs with custom codec
 
 Tested with:
 
@@ -193,6 +193,8 @@ For color-capable bulbs:
             }
         },
 ```
+
+Thanks to my wife for requesting color support.
 
 ## Mirabella Genio LED Bulb Dimmable Colour Changing Temp
 
