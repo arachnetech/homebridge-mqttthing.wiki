@@ -96,7 +96,7 @@ Notice: I've provided links to products not for advertising, but the things I bo
 Thanks to lulek2007
 
 For the Sonoff Motion Sensor, with Sonoss RF Bridge (flashed to Tasmota):
-`
+```json
 "accessories": [
         {
             "accessory": "mqttthing",
@@ -116,7 +116,7 @@ For the Sonoff Motion Sensor, with Sonoss RF Bridge (flashed to Tasmota):
             "turnOffAfterms": "6000"
         }
     ],
-`
+```
 
 Replace the 123456 with the code you can find in the "Data" part of the MQTT message:
 {"Time":"2020-04-29T15:33:19","RfReceived":{"Sync":12530,"Low":440,"High":1250,"Data":"**123456**","RfKey":"None"}}
