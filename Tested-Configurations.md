@@ -740,6 +740,74 @@ Model: 2AJZ4KPKEY (Single, Double and Long Click)
 Thanks to Jacob Nite!
 Posted by Noppie
 
+## Sonoff Basic Switch (espEasy firmware, configured for openHAB syntax MQTT)
+
+in espEasy, section "Controllers", openHAB MQTT
+```
+Controller Subscribe: %sysname%/#
+Controller Publish: %sysname%/%tskname%/%valname%
+```
+
+in espEasy, section "Rules"
+```
+ on button#switch do
+  if [button#switch]=1
+   gpio,12,1
+   delay 500
+   gpio,12,0
+  else
+   gpio,12,0
+  endif
+ endon
+
+ on relay#switch do
+  if [relay#switch]=1 //change this [relay#switch]=0 for LED off when relay is closed
+   gpio,13,0 //or pwm,13,700
+  else
+   gpio,13,1 //or pwm,13,10
+  endif
+ endon 
+
+on MQTT#Disconnected do
+delay 6000
+Reboot
+endon 
+```
+
+When turned "On", then after 2000 ms goes "Off"
+
+configuration at Homebridge
+```json
+    "accessories": [
+        {
+            "type": "switch",
+            "name": "Gate opener",
+            "url": "http://192.168.10.20:1883",
+            "username": "user",
+            "password": "123456",
+            "logMqtt": true,
+            "topics": {
+                "getOnline": "twESP21/status/LWT",
+                "getOn": "twESP21/Relay/Switch",
+                "setOn": "twESP21/GPIO/12"
+            },
+            "startPub": [
+                {
+                    "topic": "twESP21/homebridge",
+                    "message": "Starting_up"
+                }
+            ],
+            "onlineValue": "Connected",
+            "integerValue": true,
+            "onValue": "1",
+            "offValue": "0",
+            "turnOffAfterms": 2000,
+            "accessory": "mqttthing"
+        }
+    ],
+```
+posted by tymotim
+
 <!-- Section -->
 # OUTLETS AND PLUGS
 <!-- Section -->
