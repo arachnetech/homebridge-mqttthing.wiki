@@ -104,14 +104,14 @@ For the Sonoff Motion Sensor, with Sonoss RF Bridge (flashed to Tasmota):
             "accessory": "mqttthing",
             "type": "motionSensor",
             "name": "mBerging",
-            "url": "**mqtt://0.0.0.0:1883**",
+            "url": "mqtt://0.0.0.0:1883",
             "username": "",
             "password": "",
             "caption": "",
             "topics": {
                 "getMotionDetected": {
-                    "topic": "tele/tasmota_**XXXXX**/RESULT",
-                    "apply": "return( ( JSON.parse(message).RfReceived.Data == '**123456**' ) ? 1 : 0);"
+                    "topic": "tele/tasmota_XXXXX/RESULT",
+                    "apply": "return( ( JSON.parse(message).RfReceived.Data == '123456' ) ? 1 : 0);"
                 }
             },
             "integerValue": "true",
@@ -119,9 +119,11 @@ For the Sonoff Motion Sensor, with Sonoss RF Bridge (flashed to Tasmota):
         }
     ],
 ```
-
-Replace the 123456 with the code you can find in the "Data" part of the MQTT message:
-{"Time":"2020-04-29T15:33:19","RfReceived":{"Sync":12530,"Low":440,"High":1250,"Data":"**123456**","RfKey":"None"}}
+* Change the URL in your MQTT broker's IP address
+* Change the tasmota_XXXXX in your TasmatoID
+* Change the 123456 with the code you can find in the "Data" part of the MQTT message:
+```json
+{"Time":"2020-04-29T15:33:19","RfReceived"{"Sync":12530,"Low":440,"High":1250,"Data":"**123456**","RfKey":"None"}} ```
 
 
 
