@@ -95,6 +95,8 @@ Notice: I've provided links to products not for advertising, but the things I bo
 
 Thanks to lulek2007
 
+***
+
 For the Sonoff Motion Sensor, with Sonoss RF Bridge (flashed to Tasmota):
 ```json
 "accessories": [
@@ -102,14 +104,14 @@ For the Sonoff Motion Sensor, with Sonoss RF Bridge (flashed to Tasmota):
             "accessory": "mqttthing",
             "type": "motionSensor",
             "name": "mBerging",
-            "url": "_mqtt://0.0.0.0:1883_",
+            "url": "**mqtt://0.0.0.0:1883**",
             "username": "",
             "password": "",
             "caption": "",
             "topics": {
                 "getMotionDetected": {
-                    "topic": "tele/tasmota__XXXXX_/RESULT",
-                    "apply": "return( ( JSON.parse(message).RfReceived.Data == '_123456_' ) ? 1 : 0);"
+                    "topic": "tele/tasmota_**XXXXX**/RESULT",
+                    "apply": "return( ( JSON.parse(message).RfReceived.Data == '**123456**' ) ? 1 : 0);"
                 }
             },
             "integerValue": "true",
