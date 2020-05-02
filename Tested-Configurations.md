@@ -1478,9 +1478,8 @@ This is for the Mijia sensor (the round one), but I suspect it'll work for the A
 
 ## Sinope TH1124ZB
 
-example of a shelly HT configuration https://shelly-api-docs.shelly.cloud/#shelly-h-amp-t
+Insert the name and the ID of your device in place of `YOUR_THERMOSTAT_NAME` and `YOUR_THERMOSTAT_ID`
 
-Insert the name of your device in place "shellyht-22C5C7"
 ```json
 {
   "accessory": "mqttthing",
