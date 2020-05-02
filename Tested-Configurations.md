@@ -15,6 +15,8 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Sensors: Humidity and Temperature ](#Sensors-Humidity-and-Temperature)**
 
+**[Thermostats ](#Thermostats)**
+
  
 
 <!-- Before adding your device configuration below, add it to the list in the sidebar first -->
@@ -1467,6 +1469,58 @@ This is for the Mijia sensor (the round one), but I suspect it'll work for the A
             "apply": "if (JSON.parse(message).battery < 20) return 1; else return 0;"
         }
     }
+}
+```
+
+<!-- Bridges Section -->
+# THERMOSTATS
+<!-- Bridges Section -->
+
+## Sinope TH1124ZB
+
+example of a shelly HT configuration https://shelly-api-docs.shelly.cloud/#shelly-h-amp-t
+
+Insert the name of your device in place "shellyht-22C5C7"
+```json
+{
+  "accessory": "mqttthing",
+  "type": "thermostat",
+  "name": "YOUR_THERMOSTAT_NAME",
+  "url": "http://localhost:1883",
+  "topics": {
+      "getCurrentTemperature": {
+        "topic": "zigbee2mqtt/YOUR_THERMOSTAT_ID",
+        "apply": "return JSON.parse(message).local_temperature"
+      },
+      "getTargetTemperature": {
+        "topic": "zigbee2mqtt/YOUR_THERMOSTAT_ID",
+        "apply": "return JSON.parse(message).occupied_heating_setpoint"
+      },
+      "getTargetHeatingCoolingState": {
+        "topic": "zigbee2mqtt/YOUR_THERMOSTAT_ID",
+        "apply": "return JSON.parse(message).system_mode == 'idle' ? 'OFF' : 'HEAT'"
+      },
+      "getHeatingThresholdTemperature": {
+        "topic": "zigbee2mqtt/YOUR_THERMOSTAT_ID",
+        "apply": "return JSON.parse(message).local_temperature"
+      },
+      "setTargetHeatingCoolingState": {
+        "topic": "zigbee2mqtt/YOUR_THERMOSTAT_ID/set",
+        "apply": "return JSON.stringify({'system_mode': message == 'OFF' ? 'idle' : 'heat'})"
+      },
+      "setTargetTemperature": {
+        "topic": "zigbee2mqtt/YOUR_THERMOSTAT_ID/set",
+        "apply": "return JSON.stringify({'occupied_heating_setpoint': message })"
+      }
+  },
+  "heatingCoolingStateValues": ["OFF", "HEAT"],
+  "restrictHeatingCoolingState": [0, 1],
+  "temperatureDisplayUnitsValues": "CELSIUS",
+  "minTemperature": 4,
+  "maxTemperature": 38,
+  "startPub": [
+    { "topic": "zigbee2mqtt/YOUR_THERMOSTAT_ID" }
+  ]
 }
 ```
 
