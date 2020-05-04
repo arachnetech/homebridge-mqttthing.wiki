@@ -815,6 +815,60 @@ posted by tymotim
 <!-- Section -->
 
 
+## GOSUND SP111 V1.1 / Blitzwolf BW-SHP2
+
+Configuration for GOSUND SP111 plug. 
+
+```json
+ {
+            "type": "outlet",
+            "name": "stecki3",
+            "username": "home",
+            "password": "000",
+            "mqttPubOptions": {
+                "retain": true
+            },
+            "topics": {
+                "getInUse": "tele/stecki3/STATE",
+                "getOn": "stat/stecki3/POWER",
+                "setOn": "cmnd/stecki3/POWER",
+                "getWatts": {
+                    "topic": "tele/stecki3/SENSOR",
+                    "apply": "return JSON.parse(message).ENERGY.Power;"
+                },
+                "getVolts": {
+                    "topic": "tele/stecki3/SENSOR",
+                    "apply": "return JSON.parse(message).ENERGY.Voltage;"
+                },
+                "getAmperes": {
+                    "topic": "tele/stecki3/SENSOR",
+                    "apply": "return JSON.parse(message).ENERGY.Current;"
+                }
+            },
+            "history": "true",
+            "onValue": "ON",
+            "offValue": "OFF",
+            "startPub": [
+                {
+                    "topic": "cmnd/stecki3/POWER",
+                    "message": "ON"
+                },
+                {
+                    "topic": "stat/stecki3/POWER",
+                    "message": ""
+                }
+            ],
+            "mqttOptions": {
+                "keepalive": 30
+            },
+            "logMqtt": true,
+            "onlineValue": "Online",
+            "manufacturer": "Gosund",
+            "model": "SP111 1.1",
+            "serialNumber": "192.168.178.40",
+            "accessory": "mqttthing"
+        }
+```
 
 ## Innr SmartPlug SP 120
 
