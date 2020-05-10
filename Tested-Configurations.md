@@ -1171,6 +1171,30 @@ Remember to update the above configuration with your values for: IP_ADDRESS, USE
 
 TurnOffAfterms is set to 90000 because device is controlled by MCU's timmer.
 
+## Wyze Contact Sensor
+
+The sensor is connected to the USB dongle Wyze includes in their sensor kit to a device running [ha-gosesne app](https://github.com/dariopb/ha-gosenseapp). Once ha-gosenseapp is installed, you can use hostname.local:8080/sensors to find the device ID.
+
+```json
+{
+	"accessory": "mqttthing",
+	"type": "contactSensor",
+	"name": "Window Sensor",
+	"url": "192.168.1.10:1883",
+	"username": "admin",
+	"password": "asdf1234",
+	"logMqtt": true,
+	"topics": {
+	    "getContactSensorState": {
+	        "topic": "gosense/<deviceID>",
+	        "apply": "return JSON.parse( message ).properties.state;"
+	    }
+	},
+	"integerValue": true,
+	"onValue": "1",
+	"offValue": "0"
+}
+```
 
 
 <!-- Section -->
