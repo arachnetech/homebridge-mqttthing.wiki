@@ -514,9 +514,9 @@ Insert the name of your device in place "shelly1-259DD6"
 
 Thanks to lulek2007
 
-## Shellydimmer/SL
+## Shelly Dimmer/SL
 
-This is an example configuration of the Shellydimmer https://shelly-api-docs.shelly.cloud/#shelly-dimmer-sl-overview
+This is an example configuration of the Shelly Dimmer https://shelly-api-docs.shelly.cloud/#shelly-dimmer-sl-overview
 
 Insert the name of your device in place "shellydimmer-XXXXXX"
 
