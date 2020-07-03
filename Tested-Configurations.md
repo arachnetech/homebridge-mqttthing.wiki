@@ -365,6 +365,42 @@ Once I had my device configured, I set the full topic to include the device name
 
 Thanks to NorthernMan54
 
+## Deta 1-Gang WiFi Switch
+
+Purchase [these](https://www.bunnings.com.au/deta-grid-connect-smart-single-gang-touch-light-switch_p0098811) at [Bunnings Warehouse](https://www.bunnings.com.au/) in Australia.  
+
+To Configure:
+- Replace the stock Tuya firmware (it's branded as "GridConnect") by flashing using Tasmota v8.3.1
+- Configure the switch using the 1-Gang template [here](https://templates.blakadder.com/deta_6911HA.html)
+- Set the MQTT details such as username/password, topic, and client id.
+
+Once the switch is configured, add the following MQTTthing config to your HomeBridge config:
+
+```json
+{
+    "type": "switch",
+    "name": "Main Light Switch",
+    "url": "http://<homebridge IP or FQDN>:1883",
+    "username": "<username>",
+    "password": "<password>",
+    "topics": {
+        "getOnline": {
+            "topic": "tele/<topic>/LWT",
+            "apply": "return message == 'Online' ? 'ON' : 'OFF';"
+        },
+        "getOn": "stat/<topic>/POWER",
+        "setOn": "cmnd/<topic>/POWER"
+    },
+    "integerValue": false,
+    "onValue": "ON",
+    "offValue": "OFF",
+    "startPub": {
+        "cmnd/<topic>/POWER": "",
+        "stat/<topic>/POWER": ""
+    },
+    "accessory": "mqttthing"
+}
+```
 
 ## Feit Smart WiFi Dimmer
 
