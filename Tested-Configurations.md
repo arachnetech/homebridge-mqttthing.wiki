@@ -1232,7 +1232,11 @@ The sensor is connected to the USB dongle Wyze includes in their sensor kit to a
 }
 ```
 
-### Xiaomi Aqara human body movement and illuminance sensor (occupancy and illuminance) (Xiaomi RTCGQ11LM)
+### Xiaomi Aqara  (occupancy and illuminance) (Xiaomi RTCGQ11LM)
+
+Pairing #
+Press and hold the reset button on the device for +- 5 seconds (until the blue light starts blinking). After this the device will automatically join. If this doesn’t work, try with a single short button press.
+
 
 ```json
 {
