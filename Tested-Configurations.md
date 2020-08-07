@@ -1232,7 +1232,32 @@ The sensor is connected to the USB dongle Wyze includes in their sensor kit to a
 }
 ```
 
+### Xiaomi Aqara human body movement and illuminance sensor (occupancy and illuminance) (Xiaomi RTCGQ11LM)
 
+```json
+{
+            "type": "occupancySensor",
+            "name": "Sensor occupancy1",
+            "url": "mqtt://IP_mqtt:1883",
+            "accessory": "mqttthing",
+            "logMqtt": true,
+            "topics": {
+                "getOccupancyDetected": {
+                    "topic": "zigbee2mqtt/<ID>",
+                    "apply": "return JSON.parse(message).occupancy;"
+                },
+                "getStatusLowBattery": {
+                    "topic": "zigbee2mqtt/<ID>",
+                    "apply": "if (JSON.parse(message).battery < 20) return 1; else return 0;"
+                },
+                "getBatteryLevel": {
+                    "topic": "zigbee2mqtt/<ID>",
+                    "apply": "return JSON.parse(message).battery;"
+                }
+            },
+            "integerValue": true
+        }
+```
 <!-- Section -->
 # SENSORS: HUMIDITY AND TEMPERATURE
 <!-- Section -->
