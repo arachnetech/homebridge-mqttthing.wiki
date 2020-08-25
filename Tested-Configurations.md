@@ -571,12 +571,13 @@ Insert the name of your device in place "shellybutton1-A4CF12F45331"
 
     "getSwitch": {
     "topic": "shellies/shellybutton1-A4CF12F45331/input_event/0",
-            "apply": "if (JSON.parse(message).event == 'S') return 1; if (JSON.parse(message).event == 'SS') return 2; if (JSON.parse(message).event == 'L') return 3;
+            "apply": "if (JSON.parse(message).event == 'S') return 1; if (JSON.parse(message).event == 'SS') return 2; 
+                      if (JSON.parse(message).event == 'L') return 3;
 
     }
     },
-            "switchValues": "1,2,3",
-            "logMqtt": true
+     "switchValues": "1,2,3",
+     "logMqtt": true
     },
 ```
 
