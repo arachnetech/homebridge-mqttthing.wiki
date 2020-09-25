@@ -912,6 +912,8 @@ Test the correct behaviour with an MQTT client like Mqttbox. This is to validate
 Copy the below and replace where instructed. logMqtt and history can be set to false; model/manufacturer/serial/firmware can be omitted.
 The apply functions will prevent Siri or HomeKit from opening an already opened door or closing and already closed door.
 
+WARNING: the apply function in `getCurrentDoorState` is being reviewed.
+
         {
             "type": "garageDoorOpener",
             "name": "Garage Door",
