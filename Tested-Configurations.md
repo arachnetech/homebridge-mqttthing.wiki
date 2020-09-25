@@ -910,9 +910,9 @@ Test the correct behaviour with an MQTT client like Mqttbox. This is to validate
 * Configuring the mqtthing accessory
 
 Copy the below and replace where instructed. logMqtt and history can be set to false; model/manufacturer/serial/firmware can be omitted.
-The apply functions will prevent Siri or HomeKit from opening an already opened door or closing and already closed door.
 
-WARNING: the apply function in `getCurrentDoorState` is being reviewed.
+The apply function of `setTargetDoorState` will prevent Siri or HomeKit from opening an already opened door or closing and already closed door. In the example, when nothing is to be done, it will send an 'OFF' Mqtt message this can be replaced by undefined.
+
 
         {
             "type": "garageDoorOpener",
@@ -925,7 +925,7 @@ WARNING: the apply function in `getCurrentDoorState` is being reviewed.
                 "getTargetDoorState": "stat/garagedoor/target",
                 "getCurrentDoorState": {
                     "topic": "stat/garagedoor/current",
-                    "apply": "if(message=='C'||'O') state.global.doorPosition=message; return message;"
+                    "apply": "if(message=='C' || message=='O') state.global.doorPosition=message; return message;"
                 },
                 "setTargetDoorState": {
                     "topic": "cmnd/garagerelay/POWER",
@@ -942,7 +942,7 @@ WARNING: the apply function in `getCurrentDoorState` is being reviewed.
 
 When everything is working backup the tasmota configuration!
 
-Posted by ceraz68
+Posted by ceraz68, special thanks to jdtsmith
 
 <!-- Section -->
 # OUTLETS AND PLUGS
