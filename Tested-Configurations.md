@@ -923,11 +923,11 @@ The apply functions will prevent Siri or HomeKit from opening an already opened 
                 "getTargetDoorState": "stat/garagedoor/target",
                 "getCurrentDoorState": {
                     "topic": "stat/garagedoor/current",
-                    "apply": "if(message=='C'||'O') doorPosition=message; return message;"
+                    "apply": "if(message=='C'||'O') state.global.doorPosition=message; return message;"
                 },
                 "setTargetDoorState": {
                     "topic": "cmnd/garagerelay/POWER",
-                    "apply": "if (doorPosition==message) return 'OFF'; return 'ON'"
+                    "apply": "if (state.global.doorPosition==message) return 'OFF'; return 'ON'"
                 }
             },
             "history": true,
