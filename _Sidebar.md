@@ -21,7 +21,8 @@
 * [Konke Multi Function Button](./Tested-Configurations#Konke-Multi-Function-Button)
 
 **Garage Door Openers**
-* [Sonoff SV](./Tested-Configurations#SONOFF-SV-running-tasmota-with-reed-switches)
+* [Sonoff SV (example1)](./Tested-Configurations#SONOFF-SV-running-tasmota-with-2-reed-switches-2-topics)
+* [Sonoff SV (example2)](./Tested-Configurations#SONOFF-SV-running-tasmota-with-2-reed-switches-1-topic)
 
 **Outlets & Plugs**
 * [Innr SmartPlug SP 120](./Tested-Configurations#Innr-SmartPlug-SP-120)
