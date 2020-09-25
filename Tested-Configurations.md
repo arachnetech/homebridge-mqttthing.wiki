@@ -900,12 +900,17 @@ It supports HomeKit and manual actions and the five states (open, closed, openin
 
 Follow youtube videos on configuring tasmota and reed switches. Assign Switch2 to the reed for the closed state and Switch3 to the reed for the opened state, make sure switchtopic is not configured or the rules won't trigger `SwitchTopic 0`, configure a topic for the relay `garagerelay`. Check your switch modes `Switchmode2 2` and `Switchmode3 2`. Set a plusetime so the Sonoff relay emulates a push-button `Pulsetime 12` (which means 1.2 seconds).
 
-Create two rules, the var1 and var2 topics are used to report the current and target states to Mqttthing accessory:
+Tasmota switch transitions are compared to internal values [1,0] not [on,off] reported by console. The basic logic is:
+
+When Switch#2 switches to 1, the door is closed, we can publish 'C' as current and 'C' as target. When Switch#2 switches to 0, the door is opening, we can publish 'o' as current and 'O' as target. When Switch#3 switches to 1, the door is fully open, we can publish 'O' as current and 'O' as target. When Switch#3 switches to 0, the door is closing, we can publish 'c' as current and 'C' as target. When Switch#2 and Switch#3 remain in 0 for too long, the door has stopped, we can publish 'S' as current and 'C' as target.
+
+Create two rules to implement the logic, the var1 and var2 topics are used to report the current and target states to Mqttthing accessory:
+
 `Rule1 on System#Boot do backlog var1 stat/garagedoor/current; var2 stat/garagedoor/target endon on switch2#state=1 do backlog ruletimer1 0; publish2 %var2% C; publish2 %var1% C endon on switch3#state=1 do backlog ruletimer1 0; publish2 %var2% O; publish2 %var1% O endon`
 
 `Rule2 on switch2#state=0 do backlog ruletimer1 20; publish2 %var2% O; publish2 %var1% o endon on switch3#state=0 do backlog ruletimer1 20; publish2 %var2% C; publish2 %var1% c endon on Rules#timer=1 do backlog publish2 %var2% C; publish2 %var1% S endon`
 
-In the rules, timer1 is there to detect a stopped status and publish2 is used to send retained messages to the broker (otherwise Mqttthing will be lost on homebridge restart). Enable the rules `rule1 1` and `rule2 1` and reboot so the topics are stored in memory after system reboot.
+Notes: In the rules, timer1 is there to detect a stopped status and publish2 is used to send retained messages to the broker (otherwise Mqttthing will be lost on homebridge restart). On timer1 expiration, rule2 publishes 'C' as target state, changing this to 'O' will change the behaviour of the home app icon. Enable the rules `rule1 1` and `rule2 1` and reboot so the topics are stored in memory after system reboot.
 
 Test the correct behaviour with an MQTT client like Mqttbox. This is to validate the correct publication to the topics before homebridge integration.
 
@@ -947,6 +952,77 @@ The apply function of `setTargetDoorState` will prevent Siri or HomeKit from ope
 When everything is working backup the tasmota configuration!
 
 Posted by ceraz68, special thanks to jdtsmith
+
+## SONOFF SV running tasmota with 2 reed switches 1 topic
+
+* Overview
+
+This is a configuration example for the Sonoff SV running tasmota with 2 reed switches on GPIOs. It is based on the use of a single topic reporting the current state.
+
+It supports HomeKit and manual actions and the five states (open, closed, opening, closing, stopped).  It is based on a garage door motor operated by a pulse button and/or RF remote. For these motors, multiple presses of the button between fully open or closed states will cycle between ...up/stop/down/stop/up/.... If you have a different motor this example may not work. For these motors a Sonoff Relay is connected to the garage motor terminals to trigger operation, the reed switches are placed to detect the door OPEN and CLOSED position.
+
+* Configuring sonoff with tasmota
+
+Follow youtube videos on configuring tasmota and reed switches. Assign Switch2 to the reed for the closed state and Switch3 to the reed for the opened state, make sure switchtopic is not configured or the rules won't trigger `SwitchTopic 0`, configure a topic for the relay `garagerelay`. Check your switch modes `Switchmode2 2` and `Switchmode3 2`. Set a plusetime so the Sonoff relay emulates a push-button `Pulsetime 12` (which means 1.2 seconds).
+
+Tasmota switch transitions are compared to internal values [1,0] not [on,off] reported by console. The basic logic is:
+
+When Switch#2 switches to 1, the door is closed, we can publish 'C'. When Switch#2 switches to 0, the door is opening, we can publish 'o'. When Switch#3 switches to 1, the door is fully open, we can publish 'O'. When Switch#3 switches to 0, the door is closing, we can publish 'c'. When Switch#2 and Switch#3 remain in 0 for too long, the door has stopped, we can publish 'S'.
+
+Create two rules to implement the logic, the var1 topic is used to report the current state to Mqttthing accessory:
+
+`Rule1 on System#Boot do var1 stat/garagedoor/current endon on switch2#state=1 do backlog ruletimer1 0; publish2 %var1% C endon on switch3#state=1 do backlog ruletimer1 0; publish2 %var1% O endon`
+
+`Rule2 on switch2#state=0 do backlog ruletimer1 20; publish2 %var1% o endon on switch3#state=0 do backlog ruletimer1 20; publish2 %var1% c endon on Rules#timer=1 do publish2 %var1% S endon`
+
+Notes: In the rules, timer1 is there to detect a stopped status and publish2 is used to send retained messages to the broker (otherwise Mqttthing will be lost on homebridge restart). Enable the rules `rule1 1` and `rule2 1` and reboot so the topic is stored in memory after system reboot.
+
+Test the correct behaviour with an MQTT client like Mqttbox. This is to validate the correct publication to the topics before homebridge integration.
+
+* Configuring the mqtthing accessory
+
+Copy the below and replace where instructed. logMqtt and history can be set to false; model/manufacturer/serial/firmware can be omitted.
+
+It is recommended to leave `logMqtt` to `true` and monitor the homebridge console to check everything is working. 
+
+The apply function of `setTargetDoorState` will prevent Siri or HomeKit from opening an already opened door or closing and already closed door. In the example, when nothing is to be done, nothing will be sent `return undefined`. By replacing `return undefined` by `return 'OFF'` will tell Mqttthing send an Mqtt message that will have no effect; might be useful for debugging.
+
+An apply function needs to be configured to convert values [o, c, S] for `getTargetDoorState` as it only understands ['O', 'C']. Converting 'S' to 'O' will change the icon on the home app.
+
+        {
+            "type": "garageDoorOpener",
+            "name": "Garage Door",
+            "url": "192.168.0.2:1883",
+            "username": "mqtt",
+            "password": "1234",
+            "logMqtt": true,
+            "topics": {
+                "getTargetDoorState": {
+                    "topic": "stat/garagedoor/current",
+                    "apply": "if(message=='o') message='O'; if(message=='c' || message=='S') message='C'; return message;"
+                },
+                "getCurrentDoorState": {
+                    "topic": "stat/garagedoor/current",
+                    "apply": "if(message=='C' || message=='O') state.global.doorPosition=message; return message;"
+                },
+                "setTargetDoorState": {
+                    "topic": "cmnd/garagerelay/POWER",
+                    "apply": "if (state.global.doorPosition==message) return undefined; return 'ON'"
+                }
+            },
+            "history": true,
+            "manufacturer": "Sonoff",
+            "model": "Sonoff SV",
+            "serialNumber": "mac_address_or_reference",
+            "firmwareRevision": "8.5.0",
+            "accessory": "mqttthing"
+        },
+
+
+When everything is working backup the tasmota configuration!
+
+Posted by ceraz68, special thanks to jdtsmith
+
 
 <!-- Section -->
 # OUTLETS AND PLUGS
