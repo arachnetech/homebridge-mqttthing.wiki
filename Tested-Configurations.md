@@ -888,11 +888,11 @@ posted by tymotim
 # GARAGE DOOR OPENERS
 <!-- Section -->
 
-## SONOFF SV running tasmota with two reed switches on its GPIOs
+## SONOFF SV running tasmota with reed switches
 
 * Overview
 
-This is a configuration example for the Sonoff SV running tasmota. It supports HomeKit and manual actions and the five states (open, closed, opening, closing, stopped).  It is based on a garage door motor operated by a pulse button and/or RF remote. For these motors, multiple presses of the button between fully open or closed states will cycle between ...up/stop/down/stop/up/.... If you have a different motor this example may not work. For these motors a Sonoff Relay is connected to the garage motor terminals to trigger operation, the reed switches are placed to detect the door OPEN and CLOSED position.
+This is a configuration example for the Sonoff SV running tasmota with 2 reed switches on GPIOs. It supports HomeKit and manual actions and the five states (open, closed, opening, closing, stopped).  It is based on a garage door motor operated by a pulse button and/or RF remote. For these motors, multiple presses of the button between fully open or closed states will cycle between ...up/stop/down/stop/up/.... If you have a different motor this example may not work. For these motors a Sonoff Relay is connected to the garage motor terminals to trigger operation, the reed switches are placed to detect the door OPEN and CLOSED position.
 
 * Configuring sonoff with tasmota
 
