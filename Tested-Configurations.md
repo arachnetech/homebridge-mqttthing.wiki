@@ -911,7 +911,9 @@ Test the correct behaviour with an MQTT client like Mqttbox. This is to validate
 
 Copy the below and replace where instructed. logMqtt and history can be set to false; model/manufacturer/serial/firmware can be omitted.
 
-The apply function of `setTargetDoorState` will prevent Siri or HomeKit from opening an already opened door or closing and already closed door. In the example, when nothing is to be done, it will send an 'OFF' Mqtt message this can be replaced by undefined.
+It is recommended to leave `logMqtt` to `true` and monitor the homebridge console to check everything is working. 
+
+The apply function of `setTargetDoorState` will prevent Siri or HomeKit from opening an already opened door or closing and already closed door. In the example, when nothing is to be done, nothing will be sent `return undefined`. By replacing `return undefined` by `return 'OFF'` will tell Mqttthing send an Mqtt message that will have no effect; might be useful for debugging.
 
 
         {
@@ -929,7 +931,7 @@ The apply function of `setTargetDoorState` will prevent Siri or HomeKit from ope
                 },
                 "setTargetDoorState": {
                     "topic": "cmnd/garagerelay/POWER",
-                    "apply": "if (state.global.doorPosition==message) return 'OFF'; return 'ON'"
+                    "apply": "if (state.global.doorPosition==message) return undefined; return 'ON'"
                 }
             },
             "history": true,
