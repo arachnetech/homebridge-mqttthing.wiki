@@ -7,6 +7,8 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Dimmers and Switches](#Dimmers-and-Switches)**
 
+**[Garage Door Openers](#Garage-Door-Openers)**
+
 **[Outlets and Plugs](#Outlets-and-Plugs)**
 
 **[Sensors: Air Quality and Carbon Dioxide](#Sensors-Air-Quality-and-Carbon-Dioxide)**
@@ -881,6 +883,64 @@ configuration at Homebridge
     ],
 ```
 posted by tymotim
+
+<!-- Section -->
+# GARAGE DOOR OPENERS
+<!-- Section -->
+
+## SONOFF SV running tasmota with two reed switches on its GPIOs
+
+* Overview
+
+This is a configuration example for the Sonoff SV running tasmota. It supports HomeKit and manual actions and the five states (open, closed, opening, closing, stopped).  It is based on a garage door motor operated by a pulse button and/or RF remote. For these motors, multiple presses of the button between fully open or closed states will cycle between ...up/stop/down/stop/up/.... If you have a different motor this example may not work. For these motors a Sonoff Relay is connected to the garage motor terminals to trigger operation, the reed switches are placed to detect the door OPEN and CLOSED position.
+
+* Configuring sonoff with tasmota
+
+Follow youtube videos on configuring tasmota and reed switches. Assign Switch2 to the reed for the closed state and Switch3 to the reed for the opened state, make sure switchtopic is not configured or the rules won't trigger `SwitchTopic 0`, configure a topic for the relay `garagerelay`. Check your switch modes `Switchmode2 2` and `Switchmode3 2`. Set a plusetime so the Sonoff relay emulates a push-button `Pulsetime 12` (which means 1.2 seconds).
+
+Create two rules, the var1 and var2 topics are used to report the current and target states to Mqttthing accessory:
+`Rule1 on System#Boot do backlog var1 stat/garagedoor/current; var2 stat/garagedoor/target endon on switch2#state=1 do backlog ruletimer1 0; publish2 %var2% C; publish2 %var1% C endon on switch3#state=1 do backlog ruletimer1 0; publish2 %var2% O; publish2 %var1% O endon`
+
+`Rule2 on switch2#state=0 do backlog ruletimer1 20; publish2 %var2% O; publish2 %var1% o endon on switch3#state=0 do backlog ruletimer1 20; publish2 %var2% C; publish2 %var1% c endon on Rules#timer=1 do backlog publish2 %var2% C; publish2 %var1% S endon`
+
+In the rules, timer1 is there to detect a stopped status and publish2 is used to send retained messages to the broker (otherwise Mqttthing will be lost on homebridge restart). Enable the rules `rule1 1` and `rule2 1` and reboot so the topics are stored in memory after system reboot.
+
+Test the correct behaviour with an MQTT client like Mqttbox. This is to validate the correct publication to the topics before homebridge integration.
+
+* Configuring the mqtthing accessory
+
+Copy the below and replace where instructed. logMqtt and history can be set to false; model/manufacturer/serial/firmware can be omitted.
+The apply functions will prevent Siri or HomeKit from opening an already opened door or closing and already closed door.
+
+        {
+            "type": "garageDoorOpener",
+            "name": "Garage Door",
+            "url": "192.168.0.2:1883",
+            "username": "mqtt",
+            "password": "1234",
+            "logMqtt": true,
+            "topics": {
+                "getTargetDoorState": "stat/garagedoor/target",
+                "getCurrentDoorState": {
+                    "topic": "stat/garagedoor/current",
+                    "apply": "if(message=='C'||'O') doorPosition=message; return message;"
+                },
+                "setTargetDoorState": {
+                    "topic": "cmnd/garagerelay/POWER",
+                    "apply": "if (doorPosition==message) return 'OFF'; return 'ON'"
+                }
+            },
+            "history": true,
+            "manufacturer": "Sonoff",
+            "model": "Sonoff SV",
+            "serialNumber": "mac_address_or_reference",
+            "firmwareRevision": "8.5.0",
+            "accessory": "mqttthing"
+        },
+
+When everything is working backup the tasmota configuration!
+
+Posted by ceraz68
 
 <!-- Section -->
 # OUTLETS AND PLUGS
