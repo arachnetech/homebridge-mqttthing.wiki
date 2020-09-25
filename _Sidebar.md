@@ -20,6 +20,9 @@
 * [Zigbee OnOff Controller](./Tested-Configurations#Zigbee-onoff-controller)
 * [Konke Multi Function Button](./Tested-Configurations#Konke-Multi-Function-Button)
 
+**Garage Door Openers**
+* [Sonoff SV](./Tested-Configurations#)
+
 **Outlets & Plugs**
 * [Innr SmartPlug SP 120](./Tested-Configurations#Innr-SmartPlug-SP-120)
 
