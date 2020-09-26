@@ -892,13 +892,13 @@ posted by tymotim
 
 * Overview
 
-This is a configuration example for the Sonoff SV running tasmota with 2 reed switches on GPIOs. It is based on the use of two topics one reporting the current state (required by mqttthing getCurrentDoorState) and the target state (required by mqttthing getTargetDoorState).
+This is a configuration example for the Sonoff SV running tasmota with 2 reed switches on its GPIOs. It is based on the use of two topics one reporting the current state (required by mqttthing getCurrentDoorState) and the target state (required by mqttthing getTargetDoorState).
 
 It supports HomeKit and manual actions and the five states (open, closed, opening, closing, stopped).  It is based on a garage door motor operated by a pulse button and/or RF remote. For these motors, multiple presses of the button between fully open or closed states will cycle between ...up/stop/down/stop/up/.... If you have a different motor this example may not work. For these motors a Sonoff Relay is connected to the garage motor terminals to trigger operation, the reed switches are placed to detect the door OPEN and CLOSED position.
 
 * Configuring sonoff with tasmota
 
-Follow youtube videos on configuring tasmota and reed switches. Assign Switch2 to the reed for the closed state and Switch3 to the reed for the opened state, make sure switchtopic is not configured or the rules won't trigger `SwitchTopic 0`, configure a topic for the relay `garagerelay`. Check your switch modes `Switchmode2 2` and `Switchmode3 2`. Set a plusetime so the Sonoff relay emulates a push-button `Pulsetime 12` (which means 1.2 seconds).
+Follow youtube videos on configuring tasmota and reed switches. Assign Switch2 to the GPIO of the reed switch for the closed state and Switch3 to the GPIO of the reed switch for the opened state. Make sure switchtopic is not configured or the rules won't trigger `SwitchTopic 0`, configure a topic for the relay `garagerelay`. Check your switch modes `Switchmode2 2` and `Switchmode3 2`. Set a plusetime so the Sonoff relay emulates a push-button `Pulsetime 12` (which means 1.2 seconds).
 
 Tasmota switch transitions are compared to internal values [1,0] not [on,off] reported by console. The basic logic is:
 
@@ -926,9 +926,9 @@ The apply function of `setTargetDoorState` will prevent Siri or HomeKit from ope
         {
             "type": "garageDoorOpener",
             "name": "Garage Door",
-            "url": "192.168.0.2:1883",
-            "username": "mqtt",
-            "password": "1234",
+            "url": "broker_ip_address:1883",
+            "username": "your_mqtt-username",
+            "password": "your_password",
             "logMqtt": true,
             "topics": {
                 "getTargetDoorState": "stat/garagedoor/target",
@@ -957,13 +957,13 @@ Posted by ceraz68, special thanks to jdtsmith
 
 * Overview
 
-This is a configuration example for the Sonoff SV running tasmota with 2 reed switches on GPIOs. It is based on the use of a single topic reporting the current state.
+This is a configuration example for the Sonoff SV running tasmota with 2 reed switches on its GPIOs. It is based on the use of a single topic reporting the current state.
 
 It supports HomeKit and manual actions and the five states (open, closed, opening, closing, stopped).  It is based on a garage door motor operated by a pulse button and/or RF remote. For these motors, multiple presses of the button between fully open or closed states will cycle between ...up/stop/down/stop/up/.... If you have a different motor this example may not work. For these motors a Sonoff Relay is connected to the garage motor terminals to trigger operation, the reed switches are placed to detect the door OPEN and CLOSED position.
 
 * Configuring sonoff with tasmota
 
-Follow youtube videos on configuring tasmota and reed switches. Assign Switch2 to the reed for the closed state and Switch3 to the reed for the opened state, make sure switchtopic is not configured or the rules won't trigger `SwitchTopic 0`, configure a topic for the relay `garagerelay`. Check your switch modes `Switchmode2 2` and `Switchmode3 2`. Set a plusetime so the Sonoff relay emulates a push-button `Pulsetime 12` (which means 1.2 seconds).
+Follow youtube videos on configuring tasmota and reed switches. Assign Switch2 to the GPIO of the reed switch for the closed state and Switch3 to the GPIO of the reed switch for the opened state. Make sure switchtopic is not configured or the rules won't trigger `SwitchTopic 0`, configure a topic for the relay `garagerelay`. Check your switch modes `Switchmode2 2` and `Switchmode3 2`. Set a plusetime so the Sonoff relay emulates a push-button `Pulsetime 12` (which means 1.2 seconds).
 
 Tasmota switch transitions are compared to internal values [1,0] not [on,off] reported by console. The basic logic is:
 
@@ -992,9 +992,9 @@ An apply function needs to be configured to convert values [o, c, S] for `getTar
         {
             "type": "garageDoorOpener",
             "name": "Garage Door",
-            "url": "192.168.0.2:1883",
-            "username": "mqtt",
-            "password": "1234",
+            "url": "broker_ip_address:1883",
+            "username": "your_mqtt_username",
+            "password": "your_password",
             "logMqtt": true,
             "topics": {
                 "getTargetDoorState": {
