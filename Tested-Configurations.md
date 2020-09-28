@@ -1799,9 +1799,47 @@ This is for the Mijia sensor (the round one), but I suspect it'll work for the A
 # SENSORS: SMOKE
 <!-- Section -->
 
-## Wemos ESP Smoke Alarm
+## Wemos ESP-01S Smoke Alarm
 
-Wemos
+A smoke alarm is a safety product, at your own risk.
+
+This configuration is based on a standard smoke alarm (6€ - 12€) in which the small Wemos [ESP-01S](https://www.aliexpress.com/item/33042915992.html?spm=a2g0s.9042311.0.0.27424c4d5AC577) is installed.
+
+Note: the parts are cheap but time isn't, ESPs are known to be 'fragile' so buy a pair, wear ear protection for testing!
+
+Major issue to address with such a project is POWER. Firstly, the typical 9V battery is inadequate for the ESP-01S; secondly, power drain if the Wemos is constantly powered. A voltage regulator to step-down to 3.3V is required and then one that triggers 3.3V to the wemos when smoke is detected.
+
+Great product but you need to be equipped for soldering (really) tiny parts : [SPX3819M5-L-3-3](https://www.aliexpress.com/item/32838320953.html?spm=a2g0s.9042311.0.0.27424c4d5AC577) which is [3mm](https://www.maxlinear.com/ds/spx3819.pdf) wide. SPX3819 enable pin to the alarm on-board pin 7 usually labelled "TP4", GND pin to the 9V -, Vin to the 9V +, Vout to ESP 3.3V pin and finally ESP GND pin to the 9V-. When using SPX3819 connect the enable pin and Vin to 9V+ to check soldering.
+
+If you have enough space you can consider largers parts like in this [link](https://blog.flo.cx/2018/08/ikea-diy-smart-smoke-detector/). 
+
+When the alarm triggers power will be fed to the ESP and will connect to the broker. 
+
+We're not certain the power will be available for a long-time so we're going to listen the to the telemetry message on tasmota system boot which will report its `Online` status (in example topic is configured in tasmota to 'smoke-alarm'). Configure the wemos with a fixed IP address to avoid wasting time and issues with DHCP (`ipaddress1`, `ipaddress2`, `ipaddress3`, `ipaddress4`). Once the power is lost to the wemos, the mqtt connection to the broker is lost who will announce `Offline `and the Homekit smoke sensor will deactivate.
+
+
+```        {
+            "type": "smokeSensor",
+            "name": "Smoke Alarm",
+            "url": "http://your_broker_ip_address:1883",`
+            "username": "your_username",
+            "password": "your_password",
+            "topics": {
+                "getSmokeDetected": "tele/smoke-alarm/LWT"
+            },
+            "onValue": "Online",
+            "offValue": "Offline",
+            "history": true,
+            "manufacturer": "Your_alarm_brand",
+            "model": "ESP-01S",
+            "serialNumber": "your_serial_number",
+            "firmwareRevision": "8.5",
+            "accessory": "mqttthing"
+        },
+```
+When your done, before ceiling mounting make sure your smoke alarm still operates eg a bit of burning paper!
+
+Posted by ceraz68
 
 <!-- Bridges Section -->
 # THERMOSTATS
