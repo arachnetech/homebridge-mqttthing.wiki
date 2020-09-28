@@ -46,4 +46,4 @@
 * [Xiaomi Temperature & Humidity Sensor](./Tested-Configurations#Xiaomi-temperature--humidity-sensor)
 
 **Sensors: Smoke**
-* [Wemos ESP-01S](./Tested-Configurations#ESP-smoke-alarm)
+* [Wemos ESP-01S](./Tested-Configurations#Wemos-ESP-smoke-alarm)
