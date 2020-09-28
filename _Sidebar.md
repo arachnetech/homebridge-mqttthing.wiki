@@ -44,3 +44,6 @@
 * [Sonoff Tasmota Temperature, Humidity & Air Pressure BME280](./Tested-Configurations#Sonoff-Tasmota-BME280)
 * [Sonoff Tasmota Temperature with 2x DS18B20](./Tested-Configurations#Sonoff-Tasmota-2xDS18B20)
 * [Xiaomi Temperature & Humidity Sensor](./Tested-Configurations#Xiaomi-temperature--humidity-sensor)
+
+**Sensors: Smoke Sensor & Alarms**
+* [Wemos ESP-01S](./Tested-Configurations#ESP-smoke-alarm)
