@@ -17,7 +17,7 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Sensors: Humidity and Temperature ](#Sensors-Humidity-and-Temperature)**
 
-**[Sensors: Smoke Sensors](#Smoke-Sensors)**
+**[Sensors: Smoke](#Smoke-Sensors)**
 
 **[Thermostats ](#Thermostats)**
 
