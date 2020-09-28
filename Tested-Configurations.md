@@ -17,6 +17,8 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Sensors: Humidity and Temperature ](#Sensors-Humidity-and-Temperature)**
 
+**[Sensors: Smoke Sensors](#Smoke-Sensors)**
+
 **[Thermostats ](#Thermostats)**
 
  
@@ -1797,9 +1799,9 @@ This is for the Mijia sensor (the round one), but I suspect it'll work for the A
 # SENSORS: SMOKE SENSORS
 <!-- Section -->
 
-
-
 ## Wemos ESP01-S
+
+Wemos
 
 <!-- Bridges Section -->
 # THERMOSTATS
