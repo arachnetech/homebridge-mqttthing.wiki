@@ -1799,7 +1799,7 @@ This is for the Mijia sensor (the round one), but I suspect it'll work for the A
 # SENSORS: SMOKE
 <!-- Section -->
 
-## Wemos ESP01-S
+## ESP01 Smoke Alarm
 
 Wemos
 
