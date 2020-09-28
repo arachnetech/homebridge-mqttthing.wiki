@@ -1793,6 +1793,14 @@ This is for the Mijia sensor (the round one), but I suspect it'll work for the A
 }
 ```
 
+<!-- Section -->
+# SENSORS: SMOKE SENSORS
+<!-- Section -->
+
+
+
+## Wemos ESP01-S
+
 <!-- Bridges Section -->
 # THERMOSTATS
 <!-- Bridges Section -->
