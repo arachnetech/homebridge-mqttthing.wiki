@@ -1132,8 +1132,52 @@ This configuration sets the "outlet in use" property to true, if the outlet is o
     "apply": "return (JSON.parse(message).power > 10) ? 'ON' : 'OFF'"
 },
 ```
-
-
+## TGWF115APM TOPGREENER energy monitoring plug
+```json
+  "accessories": [
+        {
+            "type": "outlet",
+            "name": "TGWF115APM",
+            "logMqtt": true,
+            "history": "true",
+            "onValue": "ON",
+            "offValue": "OFF",
+            "startCmd": "cmnd/TGWF115APM/POWER1",
+            "startParameter": "",
+            "integerValue": "false",
+            "mqttOptions": {
+                "keepalive": 30
+            },
+            "mqttPubOptions": {
+                "retain": false
+            },
+            "topics": {
+                "getWatts": {
+                    "topic": "tele/TGWF115APM/SENSOR",
+                    "apply": "return JSON.parse(message).ENERGY.Power;"
+                },
+                "getVolts": {
+                    "topic": "tele/TGWF115APM/SENSOR",
+                    "apply": "return JSON.parse(message).ENERGY.Voltage;"
+                },
+                "getAmperes": {
+                    "topic": "tele/TGWF115APM/SENSOR",
+                    "apply": "return JSON.parse(message).ENERGY.Current;"
+                },
+                "getTotalConsumption": {
+                    "topic": "tele/TGWF115APM/SENSOR",
+                    "apply": "return JSON.parse(message).ENERGY.Total;"
+                },
+                "getInUse": {
+                    "topic": "tele/TGWF115APM/SENSOR",
+                    "apply": "return (JSON.parse(message).ENERGY.Power > 2) ? 'ON' : 'OFF'"
+                },
+                "getOn": "stat/TGWF115APM/POWER",
+                "setOn": "cmnd/TGWF115APM/POWER"
+            },
+            "accessory": "mqttthing"
+```
+Everything working in Eve app on Tasmota 8.50 for this TOPGREENER energy monitoring plug
 
 <!-- Section -->
 # SENSORS: AIR QUALITY AND CARBON DIOXIDE
