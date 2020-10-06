@@ -129,7 +129,7 @@ For the Sonoff Motion Sensor, with Sonoss RF Bridge (flashed to Tasmota):
 * Change the tasmota_XXXXX in your TasmatoID
 * Change the 123456 with the code you can find in the "Data" part of the MQTT message:
 ```json
-{"Time":"2020-04-29T15:33:19","RfReceived"
+{"Time":"2020-04-29T15:33:19","RfReceived":
    {"Sync":12530,"Low":440,"High":1250,"Data":"**123456**","RfKey":"None"}
 } 
 ```
@@ -149,30 +149,72 @@ Configuration for IKEA TRADFRI LED bulbs, tested with:
 
 The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io/).
 ```json
-{
-			"accessory": "mqttthing",
-			"type": "lightbulb",
-			"name": "Wohnzimer-Stehlampe",
-			"onValue": "ON",
-			"offValue": "OFF",
-			"topics": {
-				"getOn": {
-					"topic": "zigbee2mqtt/0x000d6ffffed3dd42",
-					"apply": "return JSON.parse(message).state"
-				}, 
-				"setOn": "zigbee2mqtt/0x000d6ffffed3dd42/set",
-				"getBrightness": {
-					"topic": "zigbee2mqtt/0x000d6ffffed3dd42",
-					"apply": "return Math.round(JSON.parse(message).brightness / 2.55)"
-				}, 
-				"setBrightness": {
-					"topic": "zigbee2mqtt/0x000d6ffffed3dd42/set",
-					"apply": "return JSON.stringify({brightness: Math.round(message * 2.55)})"
-				}
+    {
+		"accessory": "mqttthing",
+		"type": "lightbulb",
+		"name": "Wohnzimer-Stehlampe",
+		"onValue": "ON",
+		"offValue": "OFF",
+		"topics": {
+			"getOn": {
+				"topic": "zigbee2mqtt/0x000d6ffffed3dd42",
+				"apply": "return JSON.parse(message).state"
+			}, 
+			"setOn": "zigbee2mqtt/0x000d6ffffed3dd42/set",
+			"getBrightness": {
+				"topic": "zigbee2mqtt/0x000d6ffffed3dd42",
+				"apply": "return Math.round(JSON.parse(message).brightness / 2.55)"
+			}, 
+			"setBrightness": {
+				"topic": "zigbee2mqtt/0x000d6ffffed3dd42/set",
+				"apply": "return JSON.stringify({brightness: Math.round(message * 2.55)})"
 			}
 		}
+	}
 ```
 Thanks to dylexrocks
+
+## IKEA TRADFI LED Bulb Dimmable with Colour Temperature Adjustment
+
+https://www.ikea.com/gb/en/p/tradfri-led-bulb-e27-806-lumen-wireless-dimmable-white-spectrum-white-spectrum-globe-clear-30408470/
+
+```json
+    {
+        "type": "lightbulb-ColTemp",
+        "name": "ColTemp",
+        "topics": {
+            "getOnline": "IsOnLine",
+            "getOn": {
+                "topic": "zigbee2mqtt/<id>",
+                "apply": "return JSON.parse(message).state"
+            },
+            "setOn": "zigbee2mqtt/<id>/set",
+            "getBrightness": {
+                "topic": "zigbee2mqtt/<id>",
+                "apply": "return Math.round(JSON.parse(message).brightness / 2.55)"
+            },
+            "setBrightness": {
+                "topic": "zigbee2mqtt/<id>/set",
+                "apply": "return JSON.stringify({brightness: Math.round(message * 2.55)})"
+            },
+            "getColorTemperature": {
+                "topic": "zigbee2mqtt/<id>",
+                "apply": "return Math.round(JSON.parse(message).color_temp)"
+            },
+            "setColorTemperature": {
+                "topic": "zigbee2mqtt/<id>/set",
+                "apply": "return JSON.stringify({color_temp: message})"
+            }
+        },
+        "onlineValue": "ON",
+        "offlineValue": "ON",
+        "onValue": "ON",
+        "offValue": "OFF",
+        "accessory": "mqttthing"
+    }
+```
+
+Thanks to VirtualPubwash (#296)
 
 ## Mirabella Genio LED Bulb Dimmable Colour Changing Temp
 
