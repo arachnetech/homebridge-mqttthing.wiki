@@ -9,6 +9,8 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Garage Door Openers](#Garage-Door-Openers)**
 
+**[Window Coverings](#Window-Coverings)**
+
 **[Outlets and Plugs](#Outlets-and-Plugs)**
 
 **[Sensors: Air Quality and Carbon Dioxide](#Sensors-Air-Quality-and-Carbon-Dioxide)**
@@ -1067,6 +1069,11 @@ When everything is working backup the tasmota configuration!
 
 Posted by ceraz68, special thanks to jdtsmith
 
+<!-- Section -->
+# WINDOW COVERINGS
+<!-- Section -->
+
+Ikea Blinds via Zigbee2MQTT can be controlled reliably with [this codec](git@github.com:jdtsmith/mqttthing-ikeaBlindZ2M.git).   
 
 <!-- Section -->
 # OUTLETS AND PLUGS
