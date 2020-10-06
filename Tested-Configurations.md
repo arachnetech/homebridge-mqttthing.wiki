@@ -1073,7 +1073,7 @@ Posted by ceraz68, special thanks to jdtsmith
 # WINDOW COVERINGS
 <!-- Section -->
 
-Ikea Blinds via Zigbee2MQTT can be controlled reliably with [this codec](git@github.com:jdtsmith/mqttthing-ikeaBlindZ2M.git).   
+Ikea Blinds via Zigbee2MQTT can be controlled reliably with [this codec](http://github.com/jdtsmith/mqttthing-ikeaBlindZ2M).   
 
 <!-- Section -->
 # OUTLETS AND PLUGS
