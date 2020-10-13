@@ -27,6 +27,7 @@
 
 **Outlets & Plugs**
 * [Innr SmartPlug SP 120](./Tested-Configurations#Innr-SmartPlug-SP-120)
+* [TopGreener tgwf115apm](./Tested-Configurations#tgwf115apm-topgreener-energy-monitoring-plug)
 
 **Sensors: Air Quality & Carbon Dioxide**
 * [Sonoff Tasmota CCS881](./Tested-Configurations#Sonoff-Tasmota-CCS881)
