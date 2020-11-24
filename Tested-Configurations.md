@@ -376,6 +376,37 @@ For Tasmota devices, ensure to use [the template from here](https://templates.bl
             "serialNumber": "XXXXXXX1"
         },
 ```
+## Deta Grid Connect Smart 10W LED Downlight
+For Tasmota flashed Deta Grid Connect Smart 10W RGB LED Downlights.  Template used is [here](https://templates.blakadder.com/deta_DET902HA.html).  These are now found at bunnings and useful for any home DIY Smart home installations.
+
+Please note that this uses RGBWW and the WW are reversed.  Therefore in home.app when selecting a warm white color, the globe will produce a cool white, and vice versa.  I have put in a request for a tickbox to be enabled in the plugin to allow the swapping of order of WW.
+
+```json
+{
+            "type": "lightbulb",
+            "name": "<whatever you want the globe called>",
+            "mqttPubOptions": {
+                "retain": true
+            },
+            "topics": {
+                "getRGBWW": "stat/<topic>/Color",
+                "setRGBWW": "cmnd/<topic>/Color",
+                "getOn": "stat/<topic>/POWER",
+                "setOn": "cmnd/<topic>/POWER",
+                "getBrightness": "stat/<topic>/Dimmer",
+                "setBrightness": "cmnd/<topic>/Dimmer",
+                "getColorTemperature": "stat/<topic>/CT",
+                "setColorTemperature": "cmnd/<topic>/CT"
+            },
+            "onValue": "ON",
+            "offValue": "OFF",
+            "hex": true,
+            "whiteMix": true,
+            "accessory": "mqttthing"
+        }
+```
+Config supplied by Dave Reid (DRPAU)
+
 <!-- Section -->
 # DIMMERS AND SWITCHES
 <!-- Section -->
