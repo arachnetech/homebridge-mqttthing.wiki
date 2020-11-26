@@ -642,7 +642,7 @@ Insert the name of your device in place "shellybutton1-A4CF12F45331"
     "accessory": "mqttthing",
     "type": "statelessProgrammableSwitch",
     "name": "Przycisk wentylator łazienka",
-    "url": "mqtt://xxx.xxx.xxx.xxx",
+    "url": "http://xxx.xxx.xxx.xxx",
     "username": "xxxxxxx",
     "password": "xxxxxxx",
     "topics":
@@ -650,12 +650,15 @@ Insert the name of your device in place "shellybutton1-A4CF12F45331"
 
     "getSwitch": {
     "topic": "shellies/shellybutton1-A4CF12F45331/input_event/0",
-            "apply": "if (JSON.parse(message).event == 'S') return 1; if (JSON.parse(message).event == 'SS') return 2; 
-                      if (JSON.parse(message).event == 'L') return 3;
+            "apply": "return JSON.parse(message).event"
 
     }
     },
-     "switchValues": "1,2,3",
+     "switchValues": [
+                "S",
+                "SS",
+                "L"
+            ],
      "logMqtt": true
     },
 ```
