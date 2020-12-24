@@ -485,7 +485,7 @@ Once the switch is configured, add the following MQTTthing config to your HomeBr
 {
     "type": "switch",
     "name": "Main Light Switch",
-    "url": "http://<homebridge IP or FQDN>:1883",
+    "url": "mqtt://<homebridge IP or FQDN>:1883",
     "username": "<username>",
     "password": "<password>",
     "topics": {
@@ -668,7 +668,7 @@ Insert the name of your device in place "shellybutton1-A4CF12F45331"
     "accessory": "mqttthing",
     "type": "statelessProgrammableSwitch",
     "name": "Przycisk wentylator łazienka",
-    "url": "http://xxx.xxx.xxx.xxx",
+    "url": "mqtt://xxx.xxx.xxx.xxx",
     "username": "xxxxxxx",
     "password": "xxxxxxx",
     "topics":
@@ -964,7 +964,7 @@ configuration at Homebridge
         {
             "type": "switch",
             "name": "Gate opener",
-            "url": "http://192.168.10.20:1883",
+            "url": "mqtt://192.168.10.20:1883",
             "username": "user",
             "password": "123456",
             "logMqtt": true,
@@ -1521,7 +1521,7 @@ mqttthing configuration:
             "accessory": "mqttthing",
             "type": "motionSensor",
             "name": "lsc pir sensor",
-            "url": "http://IP_ADDRESS",
+            "url": "mqtt://IP_ADDRESS",
             "username": "USER_NAME",
             "password": "PASSWORD",
             "caption": "lsc pir sensor",
@@ -1968,7 +1968,7 @@ We're not certain the power will be available for a long-time so we're going to 
 ```        {
             "type": "smokeSensor",
             "name": "Smoke Alarm",
-            "url": "http://your_broker_ip_address:1883",`
+            "url": "mqtt://your_broker_ip_address:1883",`
             "username": "your_username",
             "password": "your_password",
             "topics": {
@@ -2001,7 +2001,7 @@ Insert the name and the ID of your device in place of `YOUR_THERMOSTAT_NAME` and
   "accessory": "mqttthing",
   "type": "thermostat",
   "name": "YOUR_THERMOSTAT_NAME",
-  "url": "http://localhost:1883",
+  "url": "mqtt://localhost:1883",
   "topics": {
       "getCurrentTemperature": {
         "topic": "zigbee2mqtt/YOUR_THERMOSTAT_ID",
