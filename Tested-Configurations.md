@@ -323,7 +323,6 @@ The bulbs were connected to an USB Zigbee sniffer (CC2531) and communicate with 
 ```
 Thanks to dylexrocks
 
-
 ## Philips Hue GO Bulb HSV Color Representation
 
 The tested configuration uses a javascript conversion to transform the HSV output structure [hue, saturation, brightness] of the homebridge-mqttthing plugin into the appropriate zigbee2mqtt message structure.
@@ -354,6 +353,45 @@ The bulb is connected to an USB Zigbee sniffer (CC2531) and communicate with the
 Replace `<deviceID>` with your paired device ID.
 
 thanks to alexair777
+
+
+## Philisp Hue Filament Bulb (Brightness only bulub)
+
+This configuration is based on the Hue GO bulb config to parse data however I changed alexair777's js code a bit
+(http://www.zigbee2mqtt.io/information/mqtt_topics_and_message_structure.html).
+
+The bulb is connected to Homebridge via CC2531 and [zigbee2mqtt](https://www.zigbee2mqtt.io/).
+
+```json
+            {
+            "accessory": "mqttthing",
+            "type": "lightbulb",
+            "name": "Hue Filament",
+            "onValue": "ON",
+            "offValue": "OFF",
+            "topics": {
+                "getOn": {
+                    "topic": "zigbee2mqtt/<deviceID>",
+                    "apply": "return JSON.parse(message).state"
+                },
+                "setOn": {
+                    "topic": "zigbee2mqtt/<deviceID>/set",
+                    "apply": "return JSON.stringify({transition: String(0.5), state: String(message)})"
+                },
+                "getBrightness": {
+                    "topic": "zigbee2mqtt/<deviceID>",
+                    "apply": "return Math.round(JSON.parse(message).brightness / 2.54)"
+                },
+                "setBrightness": {
+                    "topic": "zigbee2mqtt/<deviceID>/set",
+                    "apply": "return JSON.stringify({transition: String(0.5), brightness: String(Math.round(message * 2.54))})"
+                }
+            }
+        },
+```
+
+Replace `<deviceID>` with your paired device ID.
+
 
 ## Globe 34207 800lm RGBCCT Bulb
 
