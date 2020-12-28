@@ -755,7 +755,7 @@ Insert the name of your device in place "shellydimmer-XXXXXX"
         },
         "setBrightness": {
             "topic": "shellies/shellydimmer-XXXXXX/light/0/set",
-            "apply": "return JSON.stringify({ turn:"on", brightness: parseInt(message)})"
+            "apply": "return JSON.stringify({ turn:\"on\", brightness: parseInt(message)})"
         }
     },
     "onValue": "on",
