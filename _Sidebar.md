@@ -10,6 +10,7 @@
 
 **Dimmers & Switches**
 
+* [IKEA TRADFRI Switch (wireless dimmer)](./Tested-Configurations#ikea-tradfri-switch-wireless-dimmer)
 * [CE Smart Wifi Smart Dimmer](./Tested-Configurations#CE-Smart-Wifi-Smart-Dimmer)
 * [Deta 1-Gang Wifi Switch](./Tested-Configurations#Deta-1-Gang-Wifi-Switch)
 * [Feit Smart Wi-Fi Dimmer](./Tested-Configurations#Feit-Smart-WiFi-Dimmer)
