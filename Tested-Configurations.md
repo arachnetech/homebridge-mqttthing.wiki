@@ -477,6 +477,33 @@ Config supplied by Dave Reid (DRPAU)
 
 
 
+## IKEA TRADFRI Switch (wireless dimmer)
+
+The switch is connected to a Zigbee CC2538 and communicates with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io).
+
+```json
+{
+    "accessory": "mqttthing",
+    "type": "switch",
+    "name": "IKEA Switch",
+    "onValue": "on",
+    "offValue": "off",
+    "topics": {
+        "getOn": {
+            "topic": "zigbee2mqtt/0xec1bbdfffe9a3948",
+            "apply": "return JSON.parse(message).action;"
+        },
+        "setOn": "zigbee2mqtt/0xec1bbdfffe9a3948/set",
+        "getBatteryLevel": {
+            "topic": "zigbee2mqtt/0xec1bbdfffe9a3948",
+            "apply": "return JSON.parse(message).battery;"
+        }
+    },
+    "integerValue": false,
+    "logMqtt": true
+}
+```
+
 ## CE Smart Wifi Smart Dimmer
 
 This are the settings using my CE Smart Wifi Dimmer model WF-500D. I replaced the stock Tuya firmware with Sonoff-Tasmota following the instructions here.  https://github.com/SynAckFin/TuyOTA/wiki/Walkthrough
