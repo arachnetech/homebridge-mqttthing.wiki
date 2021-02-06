@@ -19,6 +19,8 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Sensors: Humidity and Temperature ](#Sensors-Humidity-and-Temperature)**
 
+**[Sensors: Leak ](#Sensors-Leak)**
+
 **[Sensors: Smoke](#Sensors-Smoke)**
 
 **[Thermostats ](#Thermostats)**
@@ -1055,6 +1057,33 @@ configuration at Homebridge
 ```
 posted by tymotim
 
+## Xiaomi MiJia Mini Button Switch
+
+```json
+
+
+{
+    "accessory": "mqttthing",
+    "type": "statelessProgrammableSwitch",
+    "name": "Mini Switch",
+    "topics": {
+        "getSwitch": {
+            "topic": "zigbee2mqtt/<ID>",
+            "apply": "return JSON.parse(message).click"
+        },
+        "getBatteryLevel": {
+            "topic": "zigbee2mqtt/<ID>",
+            "apply": "return JSON.parse(message).battery"
+        }
+    },
+    "switchValues": [
+        "single",
+        "double",
+        "long"
+    ]
+}
+```
+
 <!-- Section -->
 # GARAGE DOOR OPENERS
 <!-- Section -->
@@ -2010,6 +2039,37 @@ This is for the Mijia sensor (the round one), but I suspect it'll work for the A
             "apply": "if (JSON.parse(message).battery < 20) return 1; else return 0;"
         }
     }
+}
+```
+
+<!-- Section -->
+# SENSORS: LEAK
+<!-- Section -->
+
+## Xiaomi Aqara Water Leak Sensor
+
+```json
+
+{
+    "accessory": "mqttthing",
+    "type": "leakSensor",
+    "history": true,
+    "name": "Leak sensor",
+    "topics": {
+        "getLeakDetected": {
+            "topic": "zigbee2mqtt/<ID>",
+            "apply": "return (JSON.parse(message).water_leak);"
+        },
+        "getStatusLowBattery": {
+            "topic": "zigbee2mqtt/<ID>",
+            "apply": "if (JSON.parse(message).battery < 20) return 1; else return 0;"
+        },
+        "getBatteryLevel": {
+            "topic": "zigbee2mqtt/<ID>",
+            "apply": "return JSON.parse(message).battery;"
+        }
+    },
+    "integerValue": false
 }
 ```
 
