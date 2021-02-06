@@ -481,7 +481,7 @@ Config supplied by Dave Reid (DRPAU)
 
 ## IKEA TRADFRI Switch (wireless dimmer)
 
-The switch is connected to a Zigbee CC2538 and communicates with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io). It’s recommended to use the `action` event (`click` is deprecated). You should set `legacy: false` in the `configuration.yaml` (see (zigbee2mqtt.io/devices/E1743.html)[https://www.zigbee2mqtt.io/devices/E1743.html]
+The switch is connected to a Zigbee CC2538 and communicates with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io). It’s recommended to set `legacy: false` in the `configuration.yaml` to use the `action` event (instead of deprecated `click` event) (see [zigbee2mqtt.io/devices/E1743.html](https://www.zigbee2mqtt.io/devices/E1743.html))
 
 ```json
 {
