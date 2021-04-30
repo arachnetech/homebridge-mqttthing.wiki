@@ -23,6 +23,8 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Sensors: Smoke](#Sensors-Smoke)**
 
+**[Switches](#Switches)**
+
 **[Thermostats ](#Thermostats)**
 
  
@@ -2112,6 +2114,41 @@ We're not certain the power will be available for a long-time so we're going to 
 
 
 Posted by ceraz68
+
+
+<!-- Section -->
+# Switches
+<!-- Section -->
+
+## Xiaomi/Aqara QBKG24LM/QBKG25LM/QBKG23LM
+
+```json
+{
+            "accessory": "mqttthing",
+            "type": "switch",
+            "name": "Switch Name",
+            "url": "mqtt://:1883",
+            "username": "username",
+            "password": "password",
+            "logMqtt": true,
+            "mqttPubOptions": {
+                "retain": true
+            },
+            "topics": {
+                "getOn": {
+                    "topic": "zigbee2mqtt/ID",
+                    "apply": "return JSON.parse(message).state_right === 'ON' ? true : false;"
+                },
+                "setOn": {
+                    "topic": "zigbee2mqtt/ID/set",
+                    "apply": "return JSON.stringify({state_right: (message ? \"ON\" : \"OFF\")});"
+                }
+            }
+        }
+```
+
+Posted by zuhair68
+
 
 <!-- Bridges Section -->
 # THERMOSTATS
