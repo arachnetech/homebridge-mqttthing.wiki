@@ -338,8 +338,6 @@ The bulb is connected to an USB Zigbee sniffer (CC2531) and communicate with the
         "accessory": "mqttthing",
         "type": "lightbulb",
         "name": "HUE Go",
-        "onValue": "ON",
-        "offValue": "OFF",
         "topics": {
         "getOn": {
                 "topic": "zigbee2mqtt/<deviceID>",
@@ -350,7 +348,9 @@ The bulb is connected to an USB Zigbee sniffer (CC2531) and communicate with the
                 "topic": "zigbee2mqtt/<deviceID>/set",
                 "apply": "return JSON.stringify({transition: 2, brightness: Math.round(message.substr(message.lastIndexOf(',')+1,message.length)* 2.55), color: {hue: message.substr(0,message.indexOf(',')), saturation: message.substr(message.indexOf(',')+1,(message.lastIndexOf(',')-message.indexOf(','))-1)}})"
         }
-      }
+      },
+       "onValue": "ON",
+       "offValue": "OFF",
       },
 ```
 
