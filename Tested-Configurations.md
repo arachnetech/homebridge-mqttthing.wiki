@@ -2201,4 +2201,47 @@ Insert the name and the ID of your device in place of `YOUR_THERMOSTAT_NAME` and
 }
 ```
 
+## Homematic IP Thermostats (CCU-Jack plugin)
+Integration of Homematic IP thermostats (e.g. HmIP-eTRV-2) using the [mdzio/ccu-jack](https://github.com/mdzio/ccu-jack) Homematic MQTT plugin.
+
+Insert the name and the ID of your device in place of `YOUR_THERMOSTAT_NAME` and `YOUR_THERMOSTAT_ID`
+
+Setting the clientId in mqttOptions is a workaround and required unless issue [#440](https://github.com/arachnetech/homebridge-mqttthing/issues/440) is fixed.
+
+```json
+{
+    "accessory": "mqttthing",
+    "type": "thermostat",
+    "name": "YOUR_THERMOSTAT_NAME",
+    "mqttOptions": {
+        "clientId": "mqttthingYOUR_THERMOSTAT_NAME"
+    },
+    "topics": {
+        "getCurrentTemperature": {
+            "topic": "device/status/YOUR_THERMOSTAT_ID/1/ACTUAL_TEMPERATURE",
+            "apply": "return JSON.parse(message).v"
+        },
+        "getTargetTemperature": {
+            "topic": "device/status/YOUR_THERMOSTAT_ID/1/SET_POINT_TEMPERATURE",
+            "apply": "return JSON.parse(message).v"
+        },
+        "setTargetTemperature": {
+            "topic": "device/set/YOUR_THERMOSTAT_ID/1/SET_POINT_TEMPERATURE"
+        },
+        "getCurrentRelativeHumidity": {
+            "topic": "device/status/YOUR_THERMOSTAT_ID/1/HUMIDITY",
+            "apply": "return JSON.parse(message).v"
+        },
+        "getCurrentHeatingCoolingState": {
+            "topic": "device/status/YOUR_THERMOSTAT_ID/1/LEVEL",
+            "apply": "return JSON.parse(message).v == 0 ? 'OFF' : 'HEAT'"
+        }
+    },
+    "heatingCoolingStateValues": [ "OFF", "HEAT" ],
+    "restrictHeatingCoolingState": [ 1 ],
+    "temperatureDisplayUnitsValues": "CELSIUS"
+ }
+```
+Posted by Dada40
+
 <!-- Please add your device configurations above here -->
