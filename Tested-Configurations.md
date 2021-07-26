@@ -1086,6 +1086,47 @@ posted by tymotim
 }
 ```
 
+## Philips Hue Switch (4 Buttons Remote without the "hue" logo)
+
+Connected to zigbee2mqtt.
+
+```json
+    "accessories": [
+        {
+            "accessory": "mqttthing",
+            "type": "statelessProgrammableSwitch",
+            "url": "http://192.168.86.190:1883",
+            "topics": {
+                "getSwitch": [
+                    {
+                        "topic": "zigbee2mqtt/0x00178801020d430f",
+                        "apply": "var action = JSON.parse(message).action; var counter = JSON.parse(message).counter; if (action == \"on-press\") {if (counter == 1) {return \"1\"} else {return \"2\"}} else if (action == \"on-hold\") {return \"L\"};"
+                    },
+                    {
+                        "topic": "zigbee2mqtt/0x00178801020d430f",
+                        "apply": "var action = JSON.parse(message).action; var counter = JSON.parse(message).counter; if (action == \"up-press\") {if (counter == 1) {return \"1\"} else {return \"2\"}} else if (action == \"up-hold\") {return \"L\"};"
+                    },
+                    {
+                        "topic": "zigbee2mqtt/0x00178801020d430f",
+                        "apply": "var action = JSON.parse(message).action; var counter = JSON.parse(message).counter; if (action == \"down-press\") {if (counter == 1) {return \"1\"} else {return \"2\"}} else if (action == \"down-hold\") {return \"L\"};"
+                    },
+                    {
+                        "topic": "zigbee2mqtt/0x00178801020d430f",
+                        "apply": "var action = JSON.parse(message).action; var counter = JSON.parse(message).counter; if (action == \"off-press\") {if (counter == 1) {return \"1\"} else {return \"2\"}} else if (action == \"off-hold\") {return \"L\"};"
+                    }
+                ],
+                "getBatteryLevel": {
+                    "topic": "zigbee2mqtt/0x00178801020d430f",
+                    "apply": "return JSON.parse(message).battery"
+                }
+            },
+            "name": "Hue RZ Taster Bett",
+            "confirmationPeriodms": 1000
+        }
+    ]
+```
+posted by Ron Polenthon
+
 <!-- Section -->
 # GARAGE DOOR OPENERS
 <!-- Section -->
