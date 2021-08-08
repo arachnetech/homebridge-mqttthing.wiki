@@ -26,6 +26,9 @@
 * [Sonoff SV (2 topics)](./Tested-Configurations#SONOFF-SV-running-tasmota-with-2-reed-switches-2-topics)
 * [Sonoff SV (1 topic)](./Tested-Configurations#SONOFF-SV-running-tasmota-with-2-reed-switches-1-topic)
 
+**Heaters and Coolers**
+* [Tasmota based IR Blaster](./Tested-Configurations#Heaters-and-Coolers)
+
 **Outlets & Plugs**
 * [Innr SmartPlug SP 120](./Tested-Configurations#Innr-SmartPlug-SP-120)
 * [TopGreener tgwf115apm](./Tested-Configurations#tgwf115apm-topgreener-energy-monitoring-plug)
