@@ -1271,6 +1271,8 @@ Posted by ceraz68, special thanks to jdtsmith
 # Heaters-and-Coolers
 <!-- Section -->
 
+## Tasmota based IR Blaster
+
 Air Conditioners and Heat Pumps can be controlled with a Tasmota based MQTT IR Blaster. In this case, it is configured for a Mitsubishi HVAC, but could be almost any supported device. This code does not update fan speed, but should be easy to add. This code uses apply functionality without needing to use a CODEC. 
 
 ```json
