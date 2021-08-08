@@ -9,6 +9,8 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Garage Door Openers](#Garage-Door-Openers)**
 
+**[Heaters and Coolers](#Heaters-and-Coolers)** 
+
 **[Window Coverings](#Window-Coverings)**
 
 **[Outlets and Plugs](#Outlets-and-Plugs)**
@@ -27,7 +29,6 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Thermostats ](#Thermostats)**
 
- 
 
 <!-- Before adding your device configuration below, add it to the list in the sidebar first -->
 <!-- Please add your device configurations below here -->
@@ -1265,6 +1266,68 @@ An apply function needs to be configured to convert values [o, c, S] for `getTar
 When everything is working backup the tasmota configuration!
 
 Posted by ceraz68, special thanks to jdtsmith
+
+<!-- Section -->
+# Heaters-and-Coolers
+<!-- Section -->
+
+Air Conditioners and Heat Pumps can be controlled with a Tasmota based MQTT IR Blaster. In this case, it is configured for a Mitsubishi HVAC, but could be almost any supported device. This code does not update fan speed, but should be easy to add. This code uses apply functionality without needing to use a CODEC. 
+
+```json
+        {
+            "type": "heaterCooler",
+            "name": "HVAC",
+            "url": "mqtt://localhost:1883",
+            "username": "user",
+            "password": "pass",
+            "logMqtt": true,
+            "topics": {
+                "setActive": {
+                    "topic": "cmnd/tasmota_98D849/IRhvac",
+                    "apply": "state.global.HVAC = state.global.HVAC || {}; state.global.HVAC.Power = message; state.global.HVAC.Protocol = 'MITSUBISHI112'; state.global.HVAC.FanSpeed = 3; return (JSON.stringify(state.global.HVAC));"
+                },
+                "getActive": "<topic used to report 'active' state>",
+                "getCurrentHeaterCoolerState": "<topic used to report 'current heater/cooler state'>",
+                "setTargetHeaterCoolerState": {
+                    "topic": "cmnd/tasmota_98D849/IRhvac",
+                    "apply": "state.global.HVAC = state.global.HVAC || {}; state.global.HVAC.Mode = message; return (JSON.stringify(state.global.HVAC));"
+                },
+                "getTargetHeaterCoolerState": "<topic used to report 'target heater/cooler state'>",
+                "getCurrentTemperature": "<topic used to report 'current temperature'>",
+                "setCoolingThresholdTemperature": {
+                    "topic": "cmnd/tasmota_98D849/IRhvac",
+                    "apply": "state.global.HVAC = state.global.HVAC || {}; state.global.HVAC.Temp = message; return (JSON.stringify(state.global.HVAC));"
+                },
+                "getCoolingThresholdTemperature": "<topic used to report 'cooling threshold temperature'>",
+                "setHeatingThresholdTemperature": {
+                    "topic": "cmnd/tasmota_98D849/IRhvac",
+                    "apply": "state.global.HVAC = state.global.HVAC || {}; state.global.HVAC.Temp = message; return (JSON.stringify(state.global.HVAC));"
+                },
+                "getHeatingThresholdTemperature": "<topic used to report 'heating threshold temperature'>",
+                "setTemperatureDisplayUnits": "<topic used to control 'temperature display units'>",
+                "getTemperatureDisplayUnits": "<topic used to report 'temperature display units'>",
+                "setRotationMode": "<topic used to control 'rotation mode' (optional)>",
+                "getRotationMode": "<topic used to report 'rotation mode' (optional)>",
+                "setSwingMode": "<topic used to control 'swing mode' (optional)>",
+                "getSwingMode": "<topic used to report 'swing mode' (optional)>",
+                "setRotationSpeed": {
+                    "topic": "cmnd/tasmota_98D849/IRhvac",
+                    "apply": "state.global.HVAC = state.global.HVAC || {}; state.global.HVAC.FanSpeed = 3; return (JSON.stringify(state.global.HVAC));"
+                },
+                "getRotationSpeed": "<topic used to report 'rotation speed' (optional)>"
+            },
+            "accessory": "mqttthing",
+            "minTemperature": 16,
+            "maxTemperature": 30,
+            "restrictHeaterCoolerState": [
+                1,
+                2
+            ]
+
+
+```
+Posted by vk2tds
+
 
 <!-- Section -->
 # WINDOW COVERINGS
