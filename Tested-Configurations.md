@@ -287,6 +287,42 @@ Flashed with Tasmota and loaded with the following template:
 ```
 Thanks Jamie Collins
 
+## Mirabella Genio WiFi LED Strip Light
+
+Configuration for Mirabella Genio WiFi LED Strip Light.
+Flashed with Tasmota and loaded with the following template:
+```json
+{"NAME":"MirabellaStrip","GPIO":[32,0,0,0,416,419,0,0,417,0,418,0,0,0],"FLAG":0,"BASE":18}
+```
+```json
+{
+            "accessory": "mqttthing",
+            "type": "lightbulb",
+            "name": "Lightstrip 1",
+            "url": "mqtt://mqttbroker",
+            "username": "user",
+            "password": "pass",
+            "topics": {
+                "setOn": "cmnd/lightstrip1/power",
+                "getOn": "stat/lightstrip1/POWER",
+                "getOnline": {
+                    "topic": "tele/lightstrip1/LWT",
+                    "apply": "return message == 'Online' ? 'ON' : 'OFF';"
+                },
+                "getRGBW": "stat/lightstrip1/Color",
+                "setRGBW": "cmnd/lightstrip1/Color"
+            },
+            "integerValue": false,
+            "hex": "true",
+            "onValue": "ON",
+            "offValue": "OFF",
+            "startPub": {
+                "cmnd/lightstrip1/power": "",
+                "stat/lightstrip1/POWER": ""
+            },
+            "logMqtt": true
+        }
+```
 
 ## OSRAM LIGHTIFY LED Classic B40 Tunable White
 
