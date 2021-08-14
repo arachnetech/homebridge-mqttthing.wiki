@@ -323,6 +323,7 @@ Flashed with Tasmota and loaded with the following template:
             "logMqtt": true
         }
 ```
+Note: in console Set fade 1 and speed 4 for nice smooth transitions between colours and on/off state
 
 ## OSRAM LIGHTIFY LED Classic B40 Tunable White
 
