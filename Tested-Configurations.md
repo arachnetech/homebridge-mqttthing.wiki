@@ -1165,6 +1165,40 @@ Connected to zigbee2mqtt.
 ```
 posted by Ron Polenthon
 
+## Tuya Zigbee Smart Dimmer
+There are a few models, this configuration is tested with the touch version switch
+[https://www.zigbee2mqtt.io/devices/TS0601_dimmer.html](https://www.zigbee2mqtt.io/devices/TS0601_dimmer.html)
+
+```json
+{
+	"type": "lightbulb-White",
+	"name": "Tuya Zigbee Smart Dimmer",
+	"topics": {
+		"getOnline": "IsOnLine",
+		"getOn": {
+			"topic": "zigbee2mqtt/<DeviceID>",
+			"apply": "return JSON.parse(message).state"
+		},
+		"setOn": "zigbee2mqtt/<DeviceID>/set",
+		"getBrightness": {
+			"topic": "zigbee2mqtt/<DeviceID>",
+			"apply": "return Math.round(JSON.parse(message).brightness / 2.55)"
+		},
+		"setBrightness": {
+			"topic": "zigbee2mqtt/<DeviceID>/set",
+			"apply": "return JSON.stringify({brightness: Math.round(message * 2.55)})"
+		}
+	},
+	"onlineValue": "ON",
+	"offlineValue": "ON",
+	"onValue": "ON",
+	"offValue": "OFF",
+	"accessory": "mqttthing"
+}
+```
+
+posted by Gal Zilberman
+
 <!-- Section -->
 # GARAGE DOOR OPENERS
 <!-- Section -->
