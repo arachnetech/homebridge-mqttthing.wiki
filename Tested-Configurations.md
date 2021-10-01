@@ -1199,6 +1199,49 @@ There are a few models, this configuration is tested with the touch version swit
 
 posted by Gal Zilberman
 
+## Tuya Smart Light Switch - 2 gang
+This configuration is for the [TuYa TS0012 switch](https://www.zigbee2mqtt.io/devices/TS0012.html),
+You need to configure each button seperately
+
+```json
+{
+	"type": "switch",
+	"name": "Right Button",
+	"mqttOptions": {
+		"keepalive": 30
+	},
+	"topics": {
+		"getOn": {
+			"topic": "zigbee2mqtt/<DeviceID>",
+			"apply": "return JSON.parse(message).state_right"
+		},
+		"setOn": "zigbee2mqtt/<DeviceID>/right/set"
+	},
+	"onValue": "ON",
+	"offValue": "OFF",
+	"accessory": "mqttthing"
+},
+{
+	"accessory": "mqttthing",
+	"type": "switch",
+	"name": "Left Button",
+	"onValue": "ON",
+	"offValue": "OFF",
+	"mqttOptions": {
+		"keepalive": 30
+	},
+	"topics": {
+		"getOn": {
+			"topic": "zigbee2mqtt/<DeviceID>",
+			"apply": "return JSON.parse(message).state_left"
+		},
+		"setOn": "zigbee2mqtt/<DeviceID>/left/set"
+	}
+}
+```
+
+posted by Gal Zilberman
+
 <!-- Section -->
 # GARAGE DOOR OPENERS
 <!-- Section -->
