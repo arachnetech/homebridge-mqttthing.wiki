@@ -762,7 +762,33 @@ Insert the name of your device in place "shelly1-259DD6"
 
 Thanks to lulek2007
 
+## Shelly Plus 1
 
+https://shelly-api-docs.shelly.cloud/gen2/
+
+Insert the name of your device in place "shellyplus1-a8032abdf060"
+
+```json
+
+{
+  "type": "lightbulb-OnOff",
+  "name": "YOUR-ACCESSORIE-NAME",
+  "url": "ADDRESS OR HOSTNAME TO MQTT SERVER",
+  "logMqtt": true,
+  "topics": {
+      "getOn": {
+                    "topic": "shellyplus1-a8032abdf060/status/switch:0",
+                    "apply": "return JSON.parse(message).output;"
+                },
+       "setOn": {
+                    "topic": "shellyplus1-a8032abdf060/rpc",
+                    "apply": "return JSON.stringify({id: 123, src: 'user_1', method: 'Switch.Set', params: {id: 0, on: message}});"
+                }
+            },
+            "accessory": "mqttthing"
+}
+
+```
 
 ## ShellyButton1
 
