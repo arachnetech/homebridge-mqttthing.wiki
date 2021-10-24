@@ -764,7 +764,7 @@ Thanks to lulek2007
 
 ## Shelly Plus 1
 
-https://shelly-api-docs.shelly.cloud/gen2/
+This is an example configuration of the Shelly Plus 1 stateless switch https://shelly-api-docs.shelly.cloud/gen2/
 
 Insert the name of your device in place "shellyplus1-a8032abdf060"
 
@@ -772,7 +772,7 @@ Insert the name of your device in place "shellyplus1-a8032abdf060"
 
 {
   "type": "lightbulb-OnOff",
-  "name": "YOUR-ACCESSORIE-NAME",
+  "name": "YOUR-ACCESSORY-NAME",
   "url": "ADDRESS OR HOSTNAME TO MQTT SERVER",
   "logMqtt": true,
   "topics": {
@@ -785,7 +785,7 @@ Insert the name of your device in place "shellyplus1-a8032abdf060"
                     "apply": "return JSON.stringify({id: 123, src: 'user_1', method: 'Switch.Set', params: {id: 0, on: message}});"
                 }
             },
-            "accessory": "mqttthing"
+       "accessory": "mqttthing"
 }
 
 ```
