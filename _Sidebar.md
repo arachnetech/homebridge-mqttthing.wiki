@@ -17,6 +17,7 @@
 * [Feit Smart Wi-Fi Dimmer](./Tested-Configurations#Feit-Smart-WiFi-Dimmer)
 * [Fibaro Walli Dimmer](./Tested-Configurations#Fibaro-Walli-Dimmer)
 * [Shelly1 Switch](./Tested-Configurations#Shelly1-Switch)
+* [Shelly Plus 1](./Tested-Configurations#Shelly-Plus-1)
 * [Sonoff Basic Switch](./Tested-Configurations#Sonoff-basic-switch)
 * [Sonoff Dual Switch](./Tested-Configurations#Sonoff-dual-switch)
 * [Sonoff POW Switch](./Tested-Configurations#Sonoff-pow-switch)
