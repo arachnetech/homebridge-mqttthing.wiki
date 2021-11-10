@@ -9,7 +9,9 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Garage Door Openers](#Garage-Door-Openers)**
 
-**[Heaters and Coolers](#Heaters-and-Coolers)** 
+**[Heaters and Coolers](#Heaters-and-Coolers)**
+
+**[Lock Mechanism](#Lock-Mechanism)**
 
 **[Window Coverings](#Window-Coverings)**
 
@@ -1516,6 +1518,51 @@ Air Conditioners and Heat Pumps can be controlled with a Tasmota based MQTT IR B
 ```
 Posted by vk2tds
 
+<!-- Section -->
+# LOCK MECHANISM
+<!-- Section -->
+
+## ShellyPro4PM as a Lock Mechanism with a Fence Energizer
+
+The fence energizer report nothing, however the Shelly*PM are able to sense the power consumption. This helps to discover in with state is the energizer: Running, Standby, Fault. In this case the apower value and aenergy.by_minute array are used to check if the Energizer use enough power to secure the fence.
+
+Lock Mechanism states in my case (the Energizer consumes 22W/s more due to the add of a fan, minimum is 26,4W/s, max is above 200W/s):
+
+Unsecured: output == off
+Jammed: less than 420W/min but more than 26,5W/s : this occurs when the fence is in standby (user remote control)
+Secured: more than 420W/min and more than 26,5W/s
+Unknown: Less than 420W/min and less than 26,5W/s
+
+You could also add:
+-a leak sensor to probe when the Energizer consumes less than 420W/min to report an issue
+-a contact sensor to probe when you fence is in FullPowerMode (Speedrite 63000RS)
+-a light sensor to report the total consumption or the instant/by minute consumption
+
+```json
+        {
+            "type": "lockMechanism",
+            "name": "Electric Fence",
+            "url": "url",
+            "username": "username",
+            "password": "password",
+            "logMqtt": false,
+            "topics": {
+                "getLockTargetState": {
+                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
+                    "apply": "function o_m(Wm, W, is_on) { if (is_on === false) { return 'U';} else if ((W >= 26.5)&&(Wm <= 420)&&(is_on === true)) {return 'J';} else if (W <= 26.5) {return '?';} else {return 'S';}}; let WmArray = JSON.parse(message).aenergy.by_minute; return o_m(WmArray[1], JSON.parse(message).apower, JSON.parse(message).output);"
+                },
+                "getLockCurrentState": {
+                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
+                    "apply": "function o_m(Wm, W, is_on) { if (is_on === false) { return 'U';} else if ((W >= 26.5)&&(Wm <= 420)&&(is_on === true)) {return 'J';} else if (W <= 26.5) {return '?';} else {return 'S';}}; let WmArray = JSON.parse(message).aenergy.by_minute; return o_m(WmArray[1], JSON.parse(message).apower, JSON.parse(message).output);"
+                },
+                "setLockTargetState": {
+                    "topic": "shellypro4pm-84cca87fXXXX/rpc",
+                    "apply": "function m_m(value) { if (value === 'S') {return true;} else if ( value === 'U') { return false;} else if ( value === 'J') { return false;} else if ( value === '?') { return false;} else {return value;}}; let message_m = m_m(message); return JSON.stringify({id: 123, src: 'user_1', method: 'Switch.Set', params: {id: 0, on: message_m}});"
+                }
+            }
+        },
+
+```
 
 <!-- Section -->
 # WINDOW COVERINGS
