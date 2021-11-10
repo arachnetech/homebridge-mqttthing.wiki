@@ -1419,9 +1419,9 @@ Connect SW to E3 to get the Open Door State, and detach the input from the relay
             "accessory": "mqttthing",
             "name": "ZA3 Door",
             "type": "garageDoorOpener",
-            "url": "homebridge",
-            "username": "homebridge",
-            "password": "homebridge",
+            "url": "url",
+            "username": "username",
+            "password": "password",
             "topics": {
                 "getTargetDoorState": {
                     "topic": "shellies/shelly1-C45BBE56XXXX/input/0",
