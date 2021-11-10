@@ -1573,7 +1573,7 @@ _Note: These values ​​are for a 63000RS Speedrite equipped with an additiona
 You could also add:
 * a leak sensor to be probe when the Energizer consumes less than 420W.min to report an issue in Homekit
 * a contact sensor to be probe when you fence is in FullPowerMode (Speedrite 63000RS)
-* a light sensor to report the total consumption or the instantaneous/by_minute consumption
+* a light sensor to report an approximative idea of the electric chock sent by the energizer
 
 ```json
         {
@@ -1605,7 +1605,8 @@ You could also add:
             "topics": {
                 "getCurrentAmbientLightLevel": {
                     "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if (WmArray[1] < 0.0001) WmArray[1] = 0.0001; return WmArray[1];"
+// the value returned by .aenergy.by_minutes[1 or 2] must be multiplied by 60 to be in Joules. Then I assume the energizer send 1 pulse every 2.6s, witch means 23 pulses per minute. The cooling system consumes 1200J in a minute. The formula is then (aenergy.by_minutes[1]*60-1200)/60/23 witch must be less than 63J (maximum output power)
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if (WmArray[1] < 0.0001) WmArray[1] = 0.0001; return (WmArray[1]*60-1200)/23;"
 
                 }
             }
