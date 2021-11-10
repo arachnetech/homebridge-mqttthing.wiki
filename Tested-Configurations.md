@@ -1617,7 +1617,7 @@ You could also add:
             "topics": {
                 "getContactSensorState": {
                     "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
-// same as the upper, however the output power must exceed the half of the maximum output power (63J)
+// same as upper, however the output power must exceed the half of the maximum output power (63J)
                     "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if ((WmArray[1]*60-(420+782))/60/23 >= 63/2) { return true;} else {return false;}"
                 }
             }
