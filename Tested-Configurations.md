@@ -1597,8 +1597,10 @@ You could also add:
 
 //The value returned by .aenergy.by_minutes[1 or 2] must be multiplied by 60 to be in Joules.
 //Then I assume the energizer send 1 pulse every 2.6s, witch means 23 pulses per minute.
-//The energizer lost a minimum of 420J per minutes in standby mode, and it lost again 782J in full-service 
+//The energizer lost a minimum of 420J per minutes in standby mode, and it lost again 782J in full-service
+//The lost in full-service is calculated as it: (97J stocked - 63J max output)*23 = 782J per minutes
 //The formula is then (aenergy.by_minutes[1]*60-(420+782)/60/23
+//A funny thing about this rough calculation is that the values found are not far removed from the measurements made with a joule-meter.
 
                     "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; let Pulse_power = Math.ceil(((WmArray[1]*60-(420+782))/60/23)); if (Pulse_power < 0.0001) Pulse_power = 0.0001; return Pulse_power;"
 
