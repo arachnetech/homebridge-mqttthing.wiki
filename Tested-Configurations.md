@@ -1530,10 +1530,16 @@ The fence energizer report nothing, however the Shelly*PM are able to sense the 
 
 ### Lock Mechanism states:
 
-* Unsecured: output == off
-* Jammed: less than 420W/min but more than 26,5W/s : this occurs when the fence is in standby (user remote control)
-* Secured: more than 420W/min
-* Unknown: Less than 420W/min and less than 26,5W/s
+_LockTargetState could be:_
+* Unsecured: 'U': false
+* Secured: 'S': true
+
+_LockCurrentState could be:_
+* Unsecured: 'U': output == off
+* Jammed: 'J': less than 420W/min but more than 26W/s : this occurs when the energizer is in standby mode (user remote control)
+* Secured: 'S': more than 420W/min
+* Unknown: '?': Less than 420W/min and less than 26W/s
+
 
 ### Configuration:
 
