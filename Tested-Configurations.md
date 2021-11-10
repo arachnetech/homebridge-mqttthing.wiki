@@ -1547,18 +1547,17 @@ The fence energizer report nothing, however the Shelly*PM are able to sense the 
             "logMqtt": false,
             "topics": {
                 "getLockTargetState": {
-                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
-                    "apply": "function o_m(Wm, W, is_on) { if (is_on === false) { return 'U';} else if ((W >= 26.5)&&(Wm <= 420)&&(is_on === true)) {return 'J';} else if (W <= 26.5) {return '?';} else {return 'S';}}; let WmArray = JSON.parse(message).aenergy.by_minute; return o_m(WmArray[1], JSON.parse(message).apower, JSON.parse(message).output);"
+                    "topic": "shellypro4pm-84cca87f8c7c/status/switch:0",
+                    "apply": "function Target_State(is_on) { if (is_on === true) { return 'S';} else {return 'U';}}; return Target_State(JSON.parse(message).output);"
                 },
                 "getLockCurrentState": {
-                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
-                    "apply": "function o_m(Wm, W, is_on) { if (is_on === false) { return 'U';} else if ((W >= 26.5)&&(Wm <= 420)&&(is_on === true)) {return 'J';} else if (W <= 26.5) {return '?';} else {return 'S';}}; let WmArray = JSON.parse(message).aenergy.by_minute; return o_m(WmArray[1], JSON.parse(message).apower, JSON.parse(message).output);"
+                    "topic": "shellypro4pm-84cca87f8c7c/status/switch:0",
+                    "apply": "function Current_State(Wm, W, is_on) { if (is_on === false) { return 'U';} else if ((W >= 26.5)&&(Wm <= 420)&&(is_on === true)) {return 'J';} else if (W <= 26.5) {return '?';} else {return 'S';}}; let WmArray = JSON.parse(message).aenergy.by_minute; return Current_State(WmArray[1], JSON.parse(message).apower, JSON.parse(message).output);"
                 },
                 "setLockTargetState": {
-                    "topic": "shellypro4pm-84cca87fXXXX/rpc",
+                    "topic": "shellypro4pm-84cca87f8c7c/rpc",
                     "apply": "function m_m(value) { if (value === 'S') {return true;} else if ( value === 'U') { return false;} else if ( value === 'J') { return false;} else if ( value === '?') { return false;} else {return value;}}; let message_m = m_m(message); return JSON.stringify({id: 123, src: 'user_1', method: 'Switch.Set', params: {id: 0, on: message_m}});"
                 }
-            }
         },
 
 ```
