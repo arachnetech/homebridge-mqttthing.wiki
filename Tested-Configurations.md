@@ -1407,6 +1407,49 @@ When everything is working backup the tasmota configuration!
 
 Posted by ceraz68, special thanks to jdtsmith
 
+
+## Shelly1 Came ZA3 Door Opener
+
+A Simple Door Opener wired on a Came ZA3 board.
+
+Connect SW to E3 to get the Open Door State, and detach the input from the relay
+
+```json
+     {
+            "accessory": "mqttthing",
+            "name": "ZA3 Door",
+            "type": "garageDoorOpener",
+            "url": "homebridge",
+            "username": "homebridge",
+            "password": "homebridge",
+            "topics": {
+                "getTargetDoorState": {
+                    "topic": "shellies/shelly1-C45BBE56XXXX/input/0",
+                    "apply": "if (message == 1) { return 'o';} return 'C';"
+                },
+                "getCurrentDoorState": {
+                    "topic": "shellies/shelly1-C45BBE56XXXX/input/0",
+                    "apply": "if (message == 1) { return 'O';} return 'C';"
+                },
+                "setTargetDoorState": {
+                    "topic": "shellies/shelly1-C45BBE56XXXX/relay/0/command",
+                    "apply": "if (message = 'O') {return 'on'} ; return 'off';"
+                }
+            },
+            "doorCurrentValues": [
+                "O",
+                "C",
+                "o",
+                "c",
+                "S"
+            ],
+            "doorTargetValues": [
+                "O",
+                "C"
+            ],
+            "logMqtt": true,
+        }
+```
 <!-- Section -->
 # Heaters-and-Coolers
 <!-- Section -->
