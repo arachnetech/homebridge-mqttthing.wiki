@@ -1526,7 +1526,7 @@ Posted by vk2tds
 
 ## ShellyPro4PM as a Lock Mechanism with a Fence Energizer
 
-The fence energizer report nothing, however the Shelly*PM are able to sense the power consumption. This helps to discover in with state is the energizer: Running, Standby, Fault. In this case the apower value and aenergy.by_minute array are used to check if the Energizer use enough power to secure the fence.
+The fence energizer report nothing, however the Shelly*PM are able to sense the power consumption. This helps to discover in with state is the energizer: Running, Standby, Fault. In this case the _apower_ value and _aenergy.by_minute_ array are used to check if the Energizer use enough power to secure the fence.
 
 ### Lock Mechanism states:
 
@@ -1540,6 +1540,7 @@ _LockCurrentState could be:_
 * Secured: 'S': more than 420W/min
 * Unknown: '?': Less than 420W/min and less than 26W/s
 
+_Note: these values are for a Speedrite 63000RS with an additional 22W fan cooling system, if HomeKit report too much Jammed/Secured State, decrease the minimum apower value._
 
 ### Configuration:
 
