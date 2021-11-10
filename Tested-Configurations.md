@@ -1606,7 +1606,8 @@ You could also add:
                 "getCurrentAmbientLightLevel": {
                     "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
 // the value returned by .aenergy.by_minutes[1 or 2] must be multiplied by 60 to be in Joules. Then I assume the energizer send 1 pulse every 2.6s, witch means 23 pulses per minute. The cooling system consumes 1200J in a minute. The formula is then (aenergy.by_minutes[1]*60-1200)/60/23 witch must be less than 63J (maximum output power)
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if (WmArray[1] < 0.0001) WmArray[1] = 0.0001; return (WmArray[1]*60-1200)/60/23;"
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; let Pulse_power = Math.ceil((WmArray[1]*60-1200)/60/23); if (Pulse_power < 0.0001) Pulse_power = 0.0001; return Pulse_power;"
+
 
                 }
             }
