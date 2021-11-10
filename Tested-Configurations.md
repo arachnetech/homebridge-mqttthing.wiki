@@ -1572,8 +1572,8 @@ _Note: These values ​​are for a 63000RS Speedrite equipped with an additiona
 
 You could also add:
 * a leak sensor to be probe when the energizer consumes less than 420W.min to report an issue in Homekit
-* a contact sensor to be probe when the energizer is in FullPowerMode (Speedrite 63000RS)
 * a light sensor to report an approximative idea of the electric chock sent by the energizer
+* a contact sensor to be probe when the energizer is in FullPowerMode (Speedrite 63000RS)
 
 ```json
         {
@@ -1589,17 +1589,6 @@ You could also add:
         },
         {
             "accessory": "mqttthing",
-            "type": "contactSensor",
-            "name": "Speedrite 63000 RS FullPOWER",
-            "topics": {
-                "getContactSensorState": {
-                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if (WmArray[1] >= 1200) { return true;} else {return false;}"
-                }
-            }
-        },
-        {
-            "accessory": "mqttthing",
             "type": "lightSensor",
             "name": "Speedrite 63000 RS",
             "topics": {
@@ -1608,12 +1597,25 @@ You could also add:
 
 //The value returned by .aenergy.by_minutes[1 or 2] must be multiplied by 60 to be in Joules.
 //Then I assume the energizer send 1 pulse every 2.6s, witch means 23 pulses per minute.
-//The cooling system consumes 1200J in a minute. The energizer lost 342J per minutes in standby mode
-//The formula is then (aenergy.by_minutes[1]*60-(1200+342)/60/23
+//The cooling system consumes 1320J in a minute. The energizer lost 342J per minutes in standby mode
+//The formula is then (aenergy.by_minutes[1]*60-(1320+342)/60/23
 
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; let Pulse_power = Math.ceil((WmArray[1]*60-(1200+342))/60/23); if (Pulse_power < 0.0001) Pulse_power = 0.0001; return Pulse_power;"
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; let Pulse_power = Math.ceil(((WmArray[1]*60-(1320+342))/60/23)); if (Pulse_power < 0.0001) Pulse_power = 0.0001; return Pulse_power;"
 
 
+
+                }
+            }
+        },
+        {
+            "accessory": "mqttthing",
+            "type": "contactSensor",
+            "name": "Speedrite 63000 RS FullPOWER",
+            "topics": {
+                "getContactSensorState": {
+                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
+// same as the upper, however the output power must exceed the half of the maximum output power (63J)
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if ((WmArray[1]*60-(1320+342))/60/23 >= 63/2) { return true;} else {return false;}"
                 }
             }
         }
