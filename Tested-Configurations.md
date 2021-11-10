@@ -1600,7 +1600,8 @@ You could also add:
 //The energizer lost a minimum of 420J per minutes in standby mode, and it lost again 782J in full-service
 //The lost in full-service is calculated as it: (97J stocked - 63J max output)*23 = 782J per minutes
 //The formula is then (aenergy.by_minutes[1]*60-(420+782)/60/23
-//A funny thing about this rough calculation is that the values found are not far from the measurements made with a joule-mete
+//A funny thing about this rough calculation is that the values found are not far from the measurements made with a joule-meter,
+//and the results in heavy load is around 60J which is less than the maximum output power of this energizer (63J).
 
                     "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; let Pulse_power = Math.ceil(((WmArray[1]*60-(420+782))/60/23)); if (Pulse_power < 0.0001) Pulse_power = 0.0001; return Pulse_power;"
 
