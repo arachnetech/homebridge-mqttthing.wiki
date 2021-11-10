@@ -1598,7 +1598,8 @@ You could also add:
             "topics": {
                 "getCurrentAmbientLightLevel": {
                     "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; return WmArray[1];"
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if (WmArray[1] < 0.0001) WmArray[1] = 0.0001; return WmArray[1];"
+
                 }
             }
         }
