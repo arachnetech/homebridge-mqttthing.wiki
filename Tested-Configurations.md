@@ -1597,10 +1597,10 @@ You could also add:
 
 //The value returned by .aenergy.by_minutes[1 or 2] must be multiplied by 60 to be in Joules.
 //Then I assume the energizer send 1 pulse every 2.6s, witch means 23 pulses per minute.
-//The cooling system consumes 1320J in a minute. The energizer lost 342J per minutes in standby mode
-//The formula is then (aenergy.by_minutes[1]*60-(1320+342)/60/23
+//The energizer lost a minimum of 420J per minutes in standby mode, and it lost again 782J in full-service 
+//The formula is then (aenergy.by_minutes[1]*60-(420+782)/60/23
 
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; let Pulse_power = Math.ceil(((WmArray[1]*60-(1320+342))/60/23)); if (Pulse_power < 0.0001) Pulse_power = 0.0001; return Pulse_power;"
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; let Pulse_power = Math.ceil(((WmArray[1]*60-(420+782))/60/23)); if (Pulse_power < 0.0001) Pulse_power = 0.0001; return Pulse_power;"
 
 
 
@@ -1615,7 +1615,7 @@ You could also add:
                 "getContactSensorState": {
                     "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
 // same as the upper, however the output power must exceed the half of the maximum output power (63J)
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if ((WmArray[1]*60-(1320+342))/60/23 >= 63/2) { return true;} else {return false;}"
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if ((WmArray[1]*60-(420+782))/60/23 >= 63/2) { return true;} else {return false;}"
                 }
             }
         }
