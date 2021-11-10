@@ -1455,6 +1455,8 @@ If you have a ShellySwitch2.5 you could use the E pin as SW2 to notice the Openi
             "logMqtt": true,
         }
 ```
+_Ferme-de-Pommerieux_
+
 <!-- Section -->
 # Heaters-and-Coolers
 <!-- Section -->
@@ -1526,17 +1528,14 @@ Posted by vk2tds
 
 The fence energizer report nothing, however the Shelly*PM are able to sense the power consumption. This helps to discover in with state is the energizer: Running, Standby, Fault. In this case the apower value and aenergy.by_minute array are used to check if the Energizer use enough power to secure the fence.
 
-Lock Mechanism states in my case (the Energizer consumes 22W/s more due to the add of a fan, minimum is 26,4W/s, max is above 200W/s):
+### Lock Mechanism states:
 
-Unsecured: output == off
-Jammed: less than 420W/min but more than 26,5W/s : this occurs when the fence is in standby (user remote control)
-Secured: more than 420W/min and more than 26,5W/s
-Unknown: Less than 420W/min and less than 26,5W/s
+* Unsecured: output == off
+* Jammed: less than 420W/min but more than 26,5W/s : this occurs when the fence is in standby (user remote control)
+* Secured: more than 420W/min
+* Unknown: Less than 420W/min and less than 26,5W/s
 
-You could also add:
--a leak sensor to probe when the Energizer consumes less than 420W/min to report an issue
--a contact sensor to probe when you fence is in FullPowerMode (Speedrite 63000RS)
--a light sensor to report the total consumption or the instant/by minute consumption
+### Configuration:
 
 ```json
         {
@@ -1563,6 +1562,50 @@ You could also add:
         },
 
 ```
+
+You could also add:
+* a leak sensor to probe when the Energizer consumes less than 420W/min to report an issue
+* a contact sensor to probe when you fence is in FullPowerMode (Speedrite 63000RS)
+* a light sensor to report the total consumption or the instant/by minute consumption
+
+```json
+        {
+            "accessory": "mqttthing",
+            "type": "lightSensor",
+            "name": "Speedrite 63000 RS",
+            "topics": {
+                "getCurrentAmbientLightLevel": {
+                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; return WmArray[1];"
+                }
+            }
+        },
+        {
+            "accessory": "mqttthing",
+            "type": "contactSensor",
+            "name": "Speedrite 63000 RS FullPOWER",
+            "topics": {
+                "getContactSensorState": {
+                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if (WmArray[1] >= 1200) { return true;} else {return false;}"
+                }
+            }
+        },
+        {
+            "accessory": "mqttthing",
+            "type": "leakSensor",
+            "name": "Speedrite 63000 RS Error",
+            "topics": {
+                "getLeakDetected": {
+                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if (WmArray[1] <= 420) { return true;} else {return false;}"
+                }
+            }
+        },
+
+```
+
+_Ferme-de-Pommerieux_
 
 <!-- Section -->
 # WINDOW COVERINGS
