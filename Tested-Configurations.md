@@ -1571,9 +1571,9 @@ _Note: These values ​​are for a 63000RS Speedrite equipped with an additiona
 ```
 
 You could also add:
-* a leak sensor to be probe when the Energizer consumes less than 420W.min to report an issue in Homekit
-* a contact sensor to be probe when you fence is in FullPowerMode (Speedrite 63000RS)
-* a light sensor to report an approximative idea of the electric chock sent by the energizer
+* a leak sensor to be probe when the energizer consumes less than 420W.min to report an issue in Homekit
+* a contact sensor to be probe when the energizer is in FullPowerMode (Speedrite 63000RS)
+* a light sensor to report an approximative idea of the electric chock sent by the energizer (yeah it's a big boy)
 
 ```json
         {
