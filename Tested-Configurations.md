@@ -1571,12 +1571,12 @@ You could also add:
 ```json
         {
             "accessory": "mqttthing",
-            "type": "lightSensor",
-            "name": "Speedrite 63000 RS",
+            "type": "leakSensor",
+            "name": "Speedrite 63000 RS Error",
             "topics": {
-                "getCurrentAmbientLightLevel": {
+                "getLeakDetected": {
                     "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; return WmArray[1];"
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if (WmArray[1] <= 420) { return true;} else {return false;}"
                 }
             }
         },
@@ -1593,15 +1593,15 @@ You could also add:
         },
         {
             "accessory": "mqttthing",
-            "type": "leakSensor",
-            "name": "Speedrite 63000 RS Error",
+            "type": "lightSensor",
+            "name": "Speedrite 63000 RS",
             "topics": {
-                "getLeakDetected": {
+                "getCurrentAmbientLightLevel": {
                     "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if (WmArray[1] <= 420) { return true;} else {return false;}"
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; return WmArray[1];"
                 }
             }
-        },
+        }
 
 ```
 
