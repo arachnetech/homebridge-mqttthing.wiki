@@ -33,7 +33,7 @@
 * [Tasmota based IR Blaster](./Tested-Configurations#Heaters-and-Coolers)
 
 **Lock Mechanism**
-* [ShellyPro4PM as a Lock Mechanism with a Fence Energizer](./Tested-Configurations#Shelly1-Came-ZA3-Door-Opener)
+* [ShellyPro4PM as a Lock Mechanism with a Fence Energizer](./Tested-Configurations#ShellyPro4PM-as-a-Lock-Mechanism-with-a-Fence-Energizer)
 
 **Outlets & Plugs**
 * [Innr SmartPlug SP 120](./Tested-Configurations#Innr-SmartPlug-SP-120)
