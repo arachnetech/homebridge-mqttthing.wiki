@@ -1526,7 +1526,8 @@ Posted by vk2tds
 
 ## ShellyPro4PM as a Lock Mechanism with a Fence Energizer
 
-The fence energizer report nothing, however the Shelly*PM are able to sense the power consumption. This helps to discover in with state is the energizer: Running, Standby, Fault. In this case the _apower_ value and _aenergy.by_minute_ array are used to check if the Energizer use enough power to secure the fence.
+Analyzing the consumption of a fence energizer helps to find out what state the energizer is in: Running, Standby, Fault.
+The _apower_ and _aenergy.by_minute_ data of a ShellyXXPM is used to verify if the energizer is using enough power to secure the fence.
 
 ### Lock Mechanism states:
 
@@ -1540,7 +1541,7 @@ _LockCurrentState could be:_
 * Secured: 'S': more than 420W/min
 * Unknown: '?': Less than 420W/min and less than 26W/s
 
-_Note: these values are for a Speedrite 63000RS with an additional 22W fan cooling system, if HomeKit report too much Jammed/Secured State, decrease the minimum apower value._
+_Note: These values ​​are for a 63000RS Speedrite equipped with a 22W cooling system. If HomeKit reports too many blocked / secure state change, decrease the minimum power value._
 
 ### Configuration:
 
@@ -1570,9 +1571,9 @@ _Note: these values are for a Speedrite 63000RS with an additional 22W fan cooli
 ```
 
 You could also add:
-* a leak sensor to probe when the Energizer consumes less than 420W/min to report an issue
-* a contact sensor to probe when you fence is in FullPowerMode (Speedrite 63000RS)
-* a light sensor to report the total consumption or the instant/by minute consumption
+* a leak sensor to be probe when the Energizer consumes less than 420W/min to report an issue in Homekit
+* a contact sensor to be probe when you fence is in FullPowerMode (Speedrite 63000RS)
+* a light sensor to report the total consumption or the instantaneous/by_minute consumption
 
 ```json
         {
