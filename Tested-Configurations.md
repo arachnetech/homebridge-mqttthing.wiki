@@ -1275,7 +1275,7 @@ posted by Gal Zilberman
 <!-- Section -->
 
 ## SONOFF SV running tasmota with 2 reed switches 2 topics
-
+ 
 * Overview
 
 This is a configuration example for the Sonoff SV running tasmota with 2 reed switches on its GPIOs. It is based on the use of two topics one reporting the current state (required by mqttthing getCurrentDoorState) and the target state (required by mqttthing getTargetDoorState).
