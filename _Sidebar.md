@@ -27,6 +27,7 @@
 **Garage Door Openers**
 * [Sonoff SV (2 topics)](./Tested-Configurations#SONOFF-SV-running-tasmota-with-2-reed-switches-2-topics)
 * [Sonoff SV (1 topic)](./Tested-Configurations#SONOFF-SV-running-tasmota-with-2-reed-switches-1-topic)
+* [Shelly1 Came ZA3 Door Opener](./Tested-Configurations#Shelly1-Came-ZA3-Door-Opener)
 
 **Heaters and Coolers**
 * [Tasmota based IR Blaster](./Tested-Configurations#Heaters-and-Coolers)
