@@ -1537,11 +1537,11 @@ _LockTargetState could be:_
 
 _LockCurrentState could be:_
 * Unsecured: 'U': output == off
-* Jammed: 'J': less than 420W/min but more than 26W/s : this occurs when the energizer is in standby mode (user remote control)
-* Secured: 'S': more than 420W/min
-* Unknown: '?': Less than 420W/min and less than 26W/s
+* Jammed: 'J': output == true and aenergy.by_minute[1] < 420 and apower > 26 : this occurs when the energizer is in standby mode (user remote control)
+* Secured: 'S': output == true and aenergy.by_minute[1] > 420
+* Unknown: '?': output == true and aenergy.by_minute[1] < 420 and apower < 26 : this occurs when the energizer is in fault
 
-_Note: These values ​​are for a 63000RS Speedrite equipped with a 22W cooling system. If HomeKit reports too many blocked / secure state change, decrease the minimum power value._
+_Note: These values ​​are for a 63000RS Speedrite equipped with an additional cooling system. If HomeKit reports too many blocked / secure state change, decrease the minimum apower value._
 
 ### Configuration:
 
