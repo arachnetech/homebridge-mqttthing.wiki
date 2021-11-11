@@ -1414,8 +1414,8 @@ Posted by ceraz68, special thanks to jdtsmith
 
 A Simple Door Opener wired on a Came ZA3 board.
 
-Connect SW to E3 pin to get the Open Door State, and detach the input from the relay.
-In this case the ZA3 is configured in auto-close we don't need to send a close request
+Connect SW to the E3 pin to get the door status and detach the entrance from the relay.
+In this case, the ZA3 is configured with an automatic closing timer, so we do not need to send a closure request
 
 If you have a ShellySwitch2.5 you could use the E pin as SW2 to notice the Opening/Closing status
 
@@ -1527,6 +1527,8 @@ Posted by vk2tds
 ## ShellyPro4PM as a Lock Mechanism with a Fence Energizer
 
 Analyzing the consumption of a fence energizer helps to find out what state the energizer is in: Running, Standby, Fault. The apower and aenergy.by_minute data of a ShellyXXPM are used to verify if the energizer is using enough power to secure the fence.
+
+_Note : You need to enable Generic status update over MQTT on the ShellyPro4PM_
 
 ### Lock Mechanism states:
 
