@@ -1527,7 +1527,7 @@ Posted by vk2tds
 ## ShellyPro4PM as a Lock Mechanism with a Fence Energizer
 
 Analyzing the consumption of a fence energizer helps to find out what state the energizer is in: Running, Standby, Fault.
-The _apower_ and _aenergy.by_minute_ data of a ShellyXXPM is used to verify if the energizer is using enough power to secure the fence.
+The _apower_ and _aenergy.by_minute_ data of a ShellyXXPM are used to verify if the energizer is using enough power to secure the fence.
 
 ### Lock Mechanism states:
 
