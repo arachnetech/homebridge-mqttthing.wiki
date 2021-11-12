@@ -1413,7 +1413,7 @@ Posted by ceraz68, special thanks to jdtsmith
 
 A Simple Door Opener wired on a Came ZA3 board.
 
-Connect SW to the E3 pin to get the door status and detach the entrance from the relay.
+Connect SW to the E3 pin to get the door status and detach the SW input from the relay.
 In this case, the ZA3 is configured with an automatic closing timer, so we do not need to send a closure request
 
 If you have a ShellySwitch2.5 you could use the E pin as SW2 to notice the Opening/Closing status
