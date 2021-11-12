@@ -28,6 +28,7 @@
 * [Sonoff SV (2 topics)](./Tested-Configurations#SONOFF-SV-running-tasmota-with-2-reed-switches-2-topics)
 * [Sonoff SV (1 topic)](./Tested-Configurations#SONOFF-SV-running-tasmota-with-2-reed-switches-1-topic)
 * [Shelly1 Came ZA3 Door Opener](./Tested-Configurations#Shelly1-Came-ZA3-Door-Opener)
+* [ShellySwitch2.5 Roller Shutter](./Tested-Configurations#ShellySwitch2.5-Roller-Shutter)
 
 **Heaters and Coolers**
 * [Tasmota based IR Blaster](./Tested-Configurations#Heaters-and-Coolers)
