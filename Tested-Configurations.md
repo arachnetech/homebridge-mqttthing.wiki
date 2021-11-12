@@ -1438,7 +1438,7 @@ If you have a ShellySwitch2.5 you could use the E pin as SW2 to notice the Openi
                 },
                 "setTargetDoorState": {
                     "topic": "shellies/shelly1-C45BBE56XXXX/relay/0/command",
-                    "apply": "if (message = 'O') {return 'on'} ; return 'off';"
+                    "apply": "if (message == 'O') {return 'on'} ; return 'off';"
                 }
             },
             "doorCurrentValues": [
