@@ -1456,7 +1456,7 @@ If you have a ShellySwitch2.5 you could use the E pin as SW2 to notice the Openi
 ```
 _Ferme-de-Pommerieux_
 
-## ShellySwitch2.5 Roller Shutter
+## ShellySwitch25 Roller Shutter
 
 * Connect SW1 to the close wire and SW2 to the open wire of your shutter roller.
 * Set ShellySwitch25 device type in Roller Shutter Mode and the open/close working time to a reasonable value.
