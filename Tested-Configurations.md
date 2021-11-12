@@ -1452,8 +1452,54 @@ If you have a ShellySwitch2.5 you could use the E pin as SW2 to notice the Openi
                 "O",
                 "C"
             ],
-            "logMqtt": true,
+            "logMqtt": true
         }
+```
+_Ferme-de-Pommerieux_
+
+## ShellySwitch2.5 Roller Shutter
+
+
+* Connect SW1 to the close wire and SW2 to the open wire of your shutter roller.
+* Set ShellySwitch25 device type in Roller Shutter Mode and the open/close working time to a reasonable value.
+
+```json
+
+        {
+            "accessory": "mqttthing",
+            "name": "Roller shutter",
+            "type": "garageDoorOpener",
+            "url": "url",
+            "username": "username",
+            "password": "password",
+            "topics": {
+                "getTargetDoorState": {
+                    "topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0/pos",
+                    "apply": "if (message == 0) { return 'C';} return 'O';"
+                },
+                "getCurrentDoorState": {
+                    "topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0/pos",
+                    "apply": "if (message == 0) { return 'C';} return 'O';"
+                },
+                "setTargetDoorState": {
+                    "topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0/command",
+                    "apply": "if (message == 'O') {return 'open'} ; return 'close';"
+                }
+            },
+            "doorCurrentValues": [
+                "O",
+                "C",
+                "o",
+                "c",
+                "S"
+            ],
+            "doorTargetValues": [
+                "O",
+                "C"
+            ],
+            "logMqtt": true
+        }
+
 ```
 _Ferme-de-Pommerieux_
 
