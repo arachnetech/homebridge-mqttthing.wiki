@@ -1409,7 +1409,6 @@ When everything is working backup the tasmota configuration!
 
 Posted by ceraz68, special thanks to jdtsmith
 
-
 ## Shelly1 Came ZA3 Door Opener
 
 A Simple Door Opener wired on a Came ZA3 board.
@@ -1458,7 +1457,6 @@ If you have a ShellySwitch2.5 you could use the E pin as SW2 to notice the Openi
 _Ferme-de-Pommerieux_
 
 ## ShellySwitch2.5 Roller Shutter
-
 
 * Connect SW1 to the close wire and SW2 to the open wire of your shutter roller.
 * Set ShellySwitch25 device type in Roller Shutter Mode and the open/close working time to a reasonable value.
