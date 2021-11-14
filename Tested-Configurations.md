@@ -1648,9 +1648,11 @@ You could also add:
                     //The energizer lost a minimum of 420J per minutes in standby mode, and it lost again 782J in full-service
                     //The lost in full-service is calculated as it: (97J stocked - 63J max output)*23 = 782J per minutes
                     //The formula is then (aenergy.by_minutes[1]*60-(420+782)/60/23
+                    //But, this also include the power the energizer needs to charge it's capacitor, I need to calibrate it:
+                    // Minimum is 31 (no load), maximum in short circuit is 62, the formula becomes ((aenergy.by_minutes[1]*60-(420+782)/60/23-31)/31*63
                     //A funny thing about this rough calculation is that the values found are not far from the measurements made with a joule-meter,
                     //and the results in heavy load is around 60J which is less than the maximum output power of this energizer (63J).
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; let Pulse_power = Math.ceil(((WmArray[1]*60-(420+782))/60/23)); if (Pulse_power < 0.0001) Pulse_power = 0.0001; return Pulse_power;"
+                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; state.global.Fence_Pulse_power = Math.ceil(((((WmArray[1]*60-(420+782))/60/23)-31)/31)*63); if (Pulse_power < 0.0001) Pulse_power = 0.0001; return Pulse_power;"
                 }
             }
         },
@@ -1661,8 +1663,9 @@ You could also add:
             "topics": {
                 "getContactSensorState": {
                     "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
-                    // same as upper, however the output power must exceed the half of the maximum output power (63J)
-                    "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if ((WmArray[1]*60-(420+782))/60/23 >= 63/2) { return true;} else {return false;}"
+                    // same as upper, however the output power must exceed the 80% of the maximum output power
+                            "apply": "let WmArray = JSON.parse(message).aenergy.by_minute; if (((((WmArray[1]*60-(420+782))/60/23)-31)/31) >= 0.8) { return true;} else {return false;}"
+
                 }
             }
         }
