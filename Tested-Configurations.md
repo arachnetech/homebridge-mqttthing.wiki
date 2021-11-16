@@ -13,9 +13,9 @@ Please click one of the following links to quickly jump to the top of any device
 
 **[Lock Mechanism](#Lock-Mechanism)**
 
-**[Window Coverings](#Window-Coverings)**
-
 **[Outlets and Plugs](#Outlets-and-Plugs)**
+
+**[Security System](#Security-System)**
 
 **[Sensors: Air Quality and Carbon Dioxide](#Sensors-Air-Quality-and-Carbon-Dioxide)**
 
@@ -30,6 +30,8 @@ Please click one of the following links to quickly jump to the top of any device
 **[Switches](#Switches)**
 
 **[Thermostats ](#Thermostats)**
+
+**[Window Coverings](#Window-Coverings)**
 
 
 <!-- Before adding your device configuration below, add it to the list in the sidebar first -->
@@ -1735,12 +1737,7 @@ Connect your Shelly to the AMAX as it :
             "logMqtt": true,
         }
 
-
-<!-- Section -->
-# WINDOW COVERINGS
-<!-- Section -->
-
-Ikea Blinds via Zigbee2MQTT can be controlled reliably with [this codec](http://github.com/jdtsmith/mqttthing-ikeaBlindZ2M).   
+``` 
 
 <!-- Section -->
 # OUTLETS AND PLUGS
@@ -2754,5 +2751,11 @@ Setting the clientId in mqttOptions is a workaround and required unless issue [#
  }
 ```
 Posted by Dada40
+
+<!-- Section -->
+# WINDOW COVERINGS
+<!-- Section -->
+
+Ikea Blinds via Zigbee2MQTT can be controlled reliably with [this codec](http://github.com/jdtsmith/mqttthing-ikeaBlindZ2M).  
 
 <!-- Please add your device configurations above here -->
