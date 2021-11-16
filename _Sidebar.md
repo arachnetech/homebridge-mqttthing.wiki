@@ -40,6 +40,9 @@
 * [Innr SmartPlug SP 120](./Tested-Configurations#Innr-SmartPlug-SP-120)
 * [TopGreener tgwf115apm](./Tested-Configurations#tgwf115apm-topgreener-energy-monitoring-plug)
 
+**Security System**
+* [Shelly1 Plus as a Security System with a Bosch AMAX 4000](./Tested-Configurations#Shelly1-Plus-as-a-Security-System-with-a-Bosch-AMAX-4000)
+
 **Sensors: Air Quality & Carbon Dioxide**
 * [Sonoff Tasmota CCS881](./Tested-Configurations#Sonoff-Tasmota-CCS881)
 
