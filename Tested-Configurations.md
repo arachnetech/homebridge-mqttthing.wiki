@@ -1681,7 +1681,7 @@ _Ferme-de-Pommerieux_
 # SECURITY SYSTEM
 <!-- Section -->
 
-##Shelly1 Plus as a Security System with a Bosch AMAX 4000
+## Shelly1 Plus as a Security System with a Bosch AMAX 4000
 
 The control of a BOSH AMAX security system requires to be able to control the arming and to know when the system is armed and possibly when an intrusion is detected (not possible with just a Shelly1). This requires adding a new zone in the AMAX  to allow a safety key switch and configuring an output relay which will be activated when the system will be armed. In order not to block the security system, we must add a pulse switch which will change the state of the system at each pulse and allow control from the keypad.
 
