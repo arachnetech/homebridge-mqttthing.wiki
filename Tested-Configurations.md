@@ -1600,15 +1600,15 @@ _Note: These values ​​are for a 63000RS Speedrite equipped with an additiona
             "logMqtt": false,
             "topics": {
                 "getLockTargetState": {
-                    "topic": "shellypro4pm-84cca87f8c7c/status/switch:0",
+                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
                     "apply": "function Target_State(is_on) { if (is_on === true) { return 'S';} else {return 'U';}}; return Target_State(JSON.parse(message).output);"
                 },
                 "getLockCurrentState": {
-                    "topic": "shellypro4pm-84cca87f8c7c/status/switch:0",
+                    "topic": "shellypro4pm-84cca87fXXXX/status/switch:0",
                     "apply": "function Current_State(Wm, W, is_on) { if (is_on === false) { return 'U';} else if ((W >= 26.5)&&(Wm <= 420)&&(is_on === true)) {return 'J';} else if (W <= 26.5) {return '?';} else {return 'S';}}; let WmArray = JSON.parse(message).aenergy.by_minute; return Current_State(WmArray[1], JSON.parse(message).apower, JSON.parse(message).output);"
                 },
                 "setLockTargetState": {
-                    "topic": "shellypro4pm-84cca87f8c7c/rpc",
+                    "topic": "shellypro4pm-84cca87fXXXX/rpc",
                     "apply": "function m_m(value) { if (value === 'S') {return true;} else if ( value === 'U') { return false;} else if ( value === 'J') { return false;} else if ( value === '?') { return false;} else {return value;}}; let message_m = m_m(message); return JSON.stringify({id: 123, src: 'user_1', method: 'Switch.Set', params: {id: 0, on: message_m}});"
                 }
         },
@@ -1673,8 +1673,68 @@ You could also add:
 }
 
 ```
-
 _Ferme-de-Pommerieux_
+
+<!-- Section -->
+# SECURITY SYSTEM
+<!-- Section -->
+
+##Shelly1 Plus as a Security System with a Bosch AMAX 4000
+
+The control of a BOSH AMAX security system requires to be able to control the arming and to know when the system is armed and possibly when an intrusion is detected (not possible with just a Shelly1). This requires adding a new zone in the AMAX  to allow a safety key switch and configuring an output relay which will be activated when the system will be armed. In order not to block the security system, we must add a pulse switch which will change the state of the system at each pulse and allow control from the keypad.
+
+Connect your Shelly to the AMAX as it :
+* SW to probe the ARMED/DISAMED relay (detach the input from the relay)
+* I/O to the Zone of the safety key switch (take care to set Auto-OFF to 1s)
+
+```json
+        {
+            "accessory": "mqttthing",
+            "name": "Secure Building",
+            "type": "custom",
+            "url": "url",
+            "username": "username",
+            "password": "password",
+            "services": [
+                {
+                    "type": "securitySystem",
+                    "name": "Alarm",
+                    "topics": {
+                        "getCurrentState": {
+                            "topic": "shellyplus1-a8032abcXXXX/status/input:0",
+                            "apply": "function Alarm_State(state) { if ( state === true) { return 'AA';} else  {return 'D';}}; state.global.AlarmCurrentState = Alarm_State(JSON.parse(message).state); return state.global.AlarmCurrentState;"
+                        },
+                        "getTargetState": {
+                            "topic": "shellyplus1-a8032abcXXXX/status/input:0",
+                            "apply": "function Alarm_State(state) { if ( state === true) { return 'AA';} else  {return 'D';}}; state.global.AlarmCurrentState = Alarm_State(JSON.parse(message).state); return state.global.AlarmCurrentState;"
+                        },
+                        "setTargetState": {
+                            "topic": "shellyplus1-a8032abcXXXX/rpc",
+                            "apply": "function m_m(value) { if ((value === 'AA')&&(state.global.AlarmCurrentState == 'AA')||(value === 'D')&&(state.global.AlarmCurrentState == 'D')) {return undefined ;} else if ((value === 'AA')||( value === 'D')) { return true;} else {return value;}}; let message_m = m_m(message); return JSON.stringify({id: 123, src: 'user_1', method: 'Switch.Set', params: {id: 0, on: message_m}});"
+                        }
+                    },
+                    "targetStateValues": [
+                        "SA",
+                        "AA",
+                        "NA",
+                        "D"
+                    ],
+                    "currentStateValues": [
+                        "SA",
+                        "AA",
+                        "NA",
+                        "D",
+                        "T"
+                    ],
+                    "restrictTargetState": [
+                        1,
+                        3
+                    ]
+                }
+            ],
+            "logMqtt": true,
+        }
+
 
 <!-- Section -->
 # WINDOW COVERINGS
