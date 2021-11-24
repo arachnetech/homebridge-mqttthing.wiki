@@ -1739,6 +1739,13 @@ Connect your Shelly to the AMAX as it :
 
 ``` 
 
+
+## Shelly Uni as a Security System with a Bosch AMAX 4000
+
+use this codec to control the AMAX
+
+[ShellyAMAX codec](https://github.com/FermedePommerieux/homebridge-mqttthing/blob/AltSensorState/codecs/shellyAMAX.js)
+
 <!-- Section -->
 # OUTLETS AND PLUGS
 <!-- Section -->
