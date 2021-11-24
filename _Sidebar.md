@@ -42,6 +42,7 @@
 
 **Security System**
 * [Shelly1 Plus as a Security System with a Bosch AMAX 4000](./Tested-Configurations#Shelly1-Plus-as-a-Security-System-with-a-Bosch-AMAX-4000)
+* [Shelly Uni as a Security System with a Bosch AMAX 4000](./Tested-Configurations#Shelly-Uni-as-a-Security-System-with-a-Bosch-AMAX-4000)
 
 **Sensors: Air Quality & Carbon Dioxide**
 * [Sonoff Tasmota CCS881](./Tested-Configurations#Sonoff-Tasmota-CCS881)
