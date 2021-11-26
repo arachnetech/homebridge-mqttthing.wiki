@@ -1681,70 +1681,86 @@ _Ferme-de-Pommerieux_
 # SECURITY SYSTEM
 <!-- Section -->
 
-## Shelly1 Plus as a Security System with a Bosch AMAX 4000
+## ShellyUni as a Security System with a Bosch AMAX 4000
 
-The control of a BOSH AMAX security system requires to be able to control the arming and to know when the system is armed and possibly when an intrusion is detected (not possible with just a Shelly1). This requires adding a new zone in the AMAX  to allow a safety key switch and configuring an output relay which will be activated when the system will be armed. In order not to block the security system, we must add a pulse switch which will change the state of the system at each pulse and allow control from the keypad.
+The control of a BOSH AMAX security system requires to be able to control the arming and to know when the system is armed and possibly when an intrusion is detected. This requires adding a new zone in the AMAX  to allow a safety key switch and configuring an output relay which will be activated when the system will be armed. In order not to block the security system, we must add a pulse switch which will change the state of the system at each pulse and allow control from the keypad.
 
 Connect your Shelly to the AMAX as it :
-* SW to probe the ARMED/DISAMED relay (detach the input from the relay)
-* I/O to the Zone of the safety key switch (take care to set Auto-OFF to 1s)
+* input0 to probe the ARMED/DISAMED relay
+* input1 to probe the triggered relay
+* one I/O to the Zone of the safety key switch (take care to set Auto-OFF to 1s)
+
+you need to add this [ShellyAMAX codec](https://github.com/FermedePommerieux/homebridge-mqttthing/blob/AltSensorState/codecs/shellyAMAX.js) to /var/lib/homebridge
 
 ```json
-        {
+   
+{
+            "name": "AMAX",
             "accessory": "mqttthing",
-            "name": "Secure Building",
-            "type": "custom",
             "url": "url",
-            "username": "username",
-            "password": "password",
-            "services": [
-                {
-                    "type": "securitySystem",
-                    "name": "Alarm",
-                    "topics": {
-                        "getCurrentState": {
-                            "topic": "shellyplus1-a8032abcXXXX/status/input:0",
-                            "apply": "function Alarm_State(state) { if ( state === true) { return 'AA';} else  {return 'D';}}; state.global.AlarmCurrentState = Alarm_State(JSON.parse(message).state); return state.global.AlarmCurrentState;"
-                        },
-                        "getTargetState": {
-                            "topic": "shellyplus1-a8032abcXXXX/status/input:0",
-                            "apply": "function Alarm_State(state) { if ( state === true) { return 'AA';} else  {return 'D';}}; state.global.AlarmCurrentState = Alarm_State(JSON.parse(message).state); return state.global.AlarmCurrentState;"
-                        },
-                        "setTargetState": {
-                            "topic": "shellyplus1-a8032abcXXXX/rpc",
-                            "apply": "function m_m(value) { if ((value === 'AA')&&(state.global.AlarmCurrentState == 'AA')||(value === 'D')&&(state.global.AlarmCurrentState == 'D')) {return undefined ;} else if ((value === 'AA')||( value === 'D')) { return true;} else {return value;}}; let message_m = m_m(message); return JSON.stringify({id: 123, src: 'user_1', method: 'Switch.Set', params: {id: 0, on: message_m}});"
-                        }
+            "username": "user",
+            "password": "passed",
+            "type": "securitySystem",
+            "codec": "ShellyAMAX.js",
+            "ShellyGen": 1,
+            "AMAX": {
+                "ArmingDelay": 90,
+                "setState": {
+                    "Armed": {
+                        "name": "shellies/shellyuni-XX",
+                        "id": 0,
+                        "ACTIVE": "on"
                     },
-                    "targetStateValues": [
-                        "SA",
-                        "AA",
-                        "NA",
-                        "D"
-                    ],
-                    "currentStateValues": [
-                        "SA",
-                        "AA",
-                        "NA",
-                        "D",
-                        "T"
-                    ],
-                    "restrictTargetState": [
-                        1,
-                        3
-                    ]
+                    "Disarmed": {
+                        "name": "shellies/shellyuni-XX",
+                        "id": 0,
+                        "ACTIVE": "on"
+                    }
+                },
+                "getState": {
+                    "Armed": {
+                        "name": "shellies/shellyuni-XX",
+                        "id": 0,
+                        "ACTIVE": 0
+                    },
+                    "Triggered": {
+                        "name": "shellies/shellyuni-XX",
+                        "id": 1,
+                        "ACTIVE": 0
+                    },
+                    "AltTriggered": {
+                        "name": "shellies/shellyuni-XX", // set to null if you don't use an alternate sensor
+                        "id": 1,
+                        "ACTIVE": 0
+                    }
                 }
+            },
+            "targetStateValues": [
+                "SA",
+                "AA",
+                "NA",
+                "D"
+            ],
+            "currentStateValues": [
+                "SA",
+                "AA",
+                "NA",
+                "D",
+                "T"
+            ],
+            "restrictTargetState": [
+                1,
+                3
             ],
             "logMqtt": true,
-        }
+            "_bridge": {
+                "username": "0E:37:C8:13:2D:18",
+                "port": 50615
+            }
+        }   
 
 ``` 
 
-
-## Shelly Uni as a Security System with a Bosch AMAX 4000
-
-use this codec to control the AMAX
-
-[ShellyAMAX codec](https://github.com/FermedePommerieux/homebridge-mqttthing/blob/AltSensorState/codecs/shellyAMAX.js)
 
 <!-- Section -->
 # OUTLETS AND PLUGS
