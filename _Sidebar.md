@@ -41,7 +41,7 @@
 * [TopGreener tgwf115apm](./Tested-Configurations#tgwf115apm-topgreener-energy-monitoring-plug)
 
 **Security System**
-* [Shelly Uni as a Security System with a Bosch AMAX 4000](./Tested-Configurations#Shelly-Uni-as-a-Security-System-with-a-Bosch-AMAX-4000)
+* [ShellyUni as a Security System with a Bosch AMAX 4000](./Tested-Configurations#ShellyUni-as-a-Security-System-with-a-Bosch-AMAX-4000)
 
 **Sensors: Air Quality & Carbon Dioxide**
 * [Sonoff Tasmota CCS881](./Tested-Configurations#Sonoff-Tasmota-CCS881)
