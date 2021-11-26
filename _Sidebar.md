@@ -41,7 +41,6 @@
 * [TopGreener tgwf115apm](./Tested-Configurations#tgwf115apm-topgreener-energy-monitoring-plug)
 
 **Security System**
-* [Shelly1 Plus as a Security System with a Bosch AMAX 4000](./Tested-Configurations#Shelly1-Plus-as-a-Security-System-with-a-Bosch-AMAX-4000)
 * [Shelly Uni as a Security System with a Bosch AMAX 4000](./Tested-Configurations#Shelly-Uni-as-a-Security-System-with-a-Bosch-AMAX-4000)
 
 **Sensors: Air Quality & Carbon Dioxide**
