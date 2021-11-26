@@ -1752,11 +1752,7 @@ you need to add this [ShellyAMAX codec](https://github.com/FermedePommerieux/hom
                 1,
                 3
             ],
-            "logMqtt": true,
-            "_bridge": {
-                "username": "0E:37:C8:13:2D:18",
-                "port": 50615
-            }
+            "logMqtt": true
         }   
 
 ``` 
