@@ -1472,19 +1472,19 @@ _Ferme-de-Pommerieux_
             "url": "url",
             "username": "username",
             "password": "password",
-            "topics": {
-                "getTargetDoorState": {
-                    "topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0/pos",
-                    "apply": "if (message == 0) { return 'C';} return 'O';"
-                },
-                "getCurrentDoorState": {
-                    "topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0/pos",
-                    "apply": "if (message == 0) { return 'C';} return 'O';"
-                },
-                "setTargetDoorState": {
-                    "topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0/command",
-                    "apply": "if (message == 'O') {return 'open'} ; return 'close';"
-                }
+                    "topics": {
+                        "getTargetDoorState": {
+                            "topic": "shellies/shellyswitch25-XX/roller/0/command",
+                            "apply": "state.global.command = message; if (message == 'close') { return 'C';} else if (message == 'open') {return 'O';}"
+                        },
+                        "getCurrentDoorState": {
+                            "topic": "shellies/shellyswitch25-XX/roller/0/pos",
+                            "apply": "if (message != 0 && state.global.command != 'close') { return 'O';} return 'C';"
+                        },
+                        "setTargetDoorState": {
+                            "topic": "shellies/shellyswitch25-XX/roller/0/command",
+                            "apply": "if (message == 'O') {return 'open'} ; return 'close';"
+                        }
             },
             "doorCurrentValues": [
                 "O",
