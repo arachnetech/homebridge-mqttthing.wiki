@@ -1462,44 +1462,52 @@ _Ferme-de-Pommerieux_
 
 * Connect SW1 to the close wire and SW2 to the open wire of your shutter roller.
 * Set ShellySwitch25 device type in Roller Shutter Mode and the open/close working time to a reasonable value.
+* Calibrate your roller Shutter with the Shelly
+
+download this [Shelly25roller](https://github.com/FermedePommerieux/mqtthings-codecs/blob/main/Shelly25Roller.js) and install it in your home bridge config directory
 
 ```json
-
-        {
+       {
+             
+            "name": "Shelly25Roller",
             "accessory": "mqttthing",
-            "name": "Roller shutter",
-            "type": "garageDoorOpener",
             "url": "url",
-            "username": "username",
-            "password": "password",
-                    "topics": {
-                        "getTargetDoorState": {
-                            "topic": "shellies/shellyswitch25-XX/roller/0/command",
-                            "apply": "state.global.command = message; if (message == 'close') { return 'C';} else if (message == 'open') {return 'O';}"
-                        },
-                        "getCurrentDoorState": {
-                            "topic": "shellies/shellyswitch25-XX/roller/0/pos",
-                            "apply": "if (message != 0 && state.global.command != 'close') { return 'O';} return 'C';"
-                        },
-                        "setTargetDoorState": {
-                            "topic": "shellies/shellyswitch25-XX/roller/0/command",
-                            "apply": "if (message == 'O') {return 'open'} ; return 'close';"
-                        }
+            "username": "user",
+            "password": "passwd",
+            "type": "garageDoorOpener",
+            "codec": "Shelly25Roller.js",
+            "Shelly25Roller": {
+            	"setState": {
+            		"Target": {
+            			"topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0/command",
+            			"open": "open",
+            			"close": "close",
+            			"stop": "stop"
+            			}
+            	},
+            	"getState": {
+            		"Target": {
+            		   "topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0/command",
+            			"open": "open",
+            			"close": "close"
+            			},
+            		"Current": {
+            			"topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0",
+            			"INACTIVE": "stop"
+            			},
+            		"Obstruction": {
+            			"topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0/stop_reason",
+            			"INACTIVE": "normal"
+            			},
+            		"Lock": {
+            			"topic": "shellies/shellyswitch25-84CCA89FXXXX/roller/0/pos",
+            			"ACTIVE": 0, // requires calibration
+            			"INACTIVE": 100 // requires calibration
+            			}
+            	}
             },
-            "doorCurrentValues": [
-                "O",
-                "C",
-                "o",
-                "c",
-                "S"
-            ],
-            "doorTargetValues": [
-                "O",
-                "C"
-            ],
             "logMqtt": true
-        }
-
+    }
 ```
 _Ferme-de-Pommerieux_
 
