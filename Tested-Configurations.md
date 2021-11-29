@@ -1464,7 +1464,7 @@ _Ferme-de-Pommerieux_
 * Set ShellySwitch25 device type in Roller Shutter Mode and the open/close working time to a reasonable value.
 * Calibrate your roller Shutter with the Shelly
 
-download this [Shelly25roller](https://github.com/FermedePommerieux/mqtthings-codecs/blob/main/Shelly25Roller.js) and install it in your home bridge config directory
+download this [Shelly25roller.js codec](https://github.com/FermedePommerieux/mqtthings-codecs/blob/main/Shelly25Roller.js) and install it in your home bridge config directory
 
 ```json
        {
