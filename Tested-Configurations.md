@@ -794,6 +794,34 @@ Insert the name of your device in place "shellyplus1-a8032abdf060"
 
 ```
 
+Working example with homebridge 1.3.8 running on synology with oznu/homebridge docker image. Listening topic is set to <shelly-id>/events/rpc according to Shelly Gen 2 Device API. Mqttthing version 1.1.38. Replace items tagged by < > with your values.
+
+```json
+        {
+            "type": "switch",
+            "name": "Doorbell",
+            "url": "<ipaddress:1883>",
+            "username": "<user>",
+            "password": "<password>",
+            "topics": {
+                "getOn": {
+                    "topic": "<shelly-id>/events/rpc",
+                    "apply": "return JSON.parse(message).params[\"switch:0\"].output;"
+                },
+                "setOn": {
+                    "topic": "<shelly-id>/rpc",
+                    "apply": "return JSON.stringify({id: 123, src: 'user_1', method: 'Switch.Set', params: {id: 0, on: message}});"
+                }
+            },
+            "manufacturer": "Shelly",
+            "model": "Shelly 1 Plus",
+            "serialNumber": "<I usually insert device mac address>",
+            "firmwareRevision": "shellyOS",
+            "accessory": "mqttthing"
+        }
+
+```
+
 ## ShellyButton1
 
 This is an example configuration of the ShellyButton1 stateless switch https://shelly-api-docs.shelly.cloud/#shelly-button1
