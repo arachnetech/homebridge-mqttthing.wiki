@@ -2020,7 +2020,47 @@ Sonoff-Tasmota CO2 & Air Quality Sensor with CCS881. Edit your in Tasmota config
 
 Thanks to @nicoh88
 
+#### Air Quality Sensor mp2.5 Ikea mod esp8266
 
+```json
+            "type": "airQualitySensor",
+            "name": "pm 2.5",
+            "url": "0.0.0.0:1883",
+            "username": "....",
+            "password": "....",
+            "mqttOptions": {
+                "keepalive": 30
+            },
+            "mqttPubOptions": {
+                "retain": false
+            },
+            "logMqtt": false,
+            "optimizePublishing": true,
+            "topics": {
+                "getAirQuality": {
+                    "topic": "tele/tasmota/SENSOR",
+                    "apply": "return (JSON.parse(message).VINDRIKTNING['PM2.5'] > 86 ? 'POOR' : JSON.parse(message).VINDRIKTNING['PM2.5']                  > 55? 'INFERIOR' : JSON.parse(message).VINDRIKTNING['PM2.5'] > 12 ? 'FAIR' : JSON.parse(message).VINDRIKTNING['PM2.5'] > 4 ? 'GOOD' : JSON.parse(message).VINDRIKTNING['PM2.5'] <= 3 ? 'EXCELLENT' : 'UNKNOWN');"
+                },
+                "getOnline": "tele/tasmota/LWT",
+                "getPM2_5Density": "tele/tasmota/SENSOR$.VINDRIKTNING..*"
+            },
+            "confirmationPeriodms": 500,
+            "integerValue": true,
+            "airQualityValues": [
+                "UNKNOWN",
+                "EXCELLENT",
+                "GOOD",
+                "FAIR",
+                "INFERIOR",
+                "POOR"
+            ],
+            "accessory": "mqttthing"
+        }
+    ],
+
+```
+
+thanks to @ItzAPranko
 
 <!-- Section -->
 # SENSORS: CONTACT AND MOTION
