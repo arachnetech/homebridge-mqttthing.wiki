@@ -2023,6 +2023,7 @@ Thanks to @nicoh88
 #### Air Quality Sensor mp2.5 Ikea mod esp8266
 
 ```json
+{
             "type": "airQualitySensor",
             "name": "pm 2.5",
             "url": "0.0.0.0:1883",
