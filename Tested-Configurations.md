@@ -2056,7 +2056,7 @@ Thanks to @nicoh88
             ],
             "accessory": "mqttthing"
         }
-    ],
+
 
 ```
 
