@@ -45,7 +45,7 @@
 
 **Sensors: Air Quality & Carbon Dioxide**
 * [Sonoff Tasmota CCS881](./Tested-Configurations#Sonoff-Tasmota-CCS881)
-* [Ikea vindriktning](./Tested-configurations#Ikea Vindriktning)
+* [Ikea vindriktning](./Tested-configurations#Ikea-Vindriktning)
 
 **Sensors: Contact & Motion**
 * [IKEA TRADFRI Motion Sensor](./Tested-Configurations#IKEA-TRADFRI-Motion-Sensor)
