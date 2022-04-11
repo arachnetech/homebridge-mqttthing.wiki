@@ -2039,7 +2039,7 @@ Thanks to @nicoh88
             "topics": {
                 "getAirQuality": {
                     "topic": "tele/tasmota/SENSOR",
-                    "apply": "return (JSON.parse(message).VINDRIKTNING['PM2.5'] > 86 ? 'POOR' : JSON.parse(message).VINDRIKTNING['PM2.5']                  > 55? 'INFERIOR' : JSON.parse(message).VINDRIKTNING['PM2.5'] > 12 ? 'FAIR' : JSON.parse(message).VINDRIKTNING['PM2.5'] > 4 ? 'GOOD' : JSON.parse(message).VINDRIKTNING['PM2.5'] <= 3 ? 'EXCELLENT' : 'UNKNOWN');"
+                    "apply": "return (JSON.parse(message).VINDRIKTNING['PM2.5'] > 86 ? 'POOR' : JSON.parse(message).VINDRIKTNING['PM2.5']          > 55? 'INFERIOR' : JSON.parse(message).VINDRIKTNING['PM2.5'] > 12 ? 'FAIR' : JSON.parse(message).VINDRIKTNING['PM2.5'] > 4 ? 'GOOD' : JSON.parse(message).VINDRIKTNING['PM2.5'] <= 3 ? 'EXCELLENT' : 'UNKNOWN');"
                 },
                 "getOnline": "tele/tasmota/LWT",
                 "getPM2_5Density": "tele/tasmota/SENSOR$.VINDRIKTNING..*"
