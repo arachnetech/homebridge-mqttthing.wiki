@@ -2020,7 +2020,12 @@ Sonoff-Tasmota CO2 & Air Quality Sensor with CCS881. Edit your in Tasmota config
 
 Thanks to @nicoh88
 
-#### Air Quality Sensor mp2.5 Ikea mod esp8266
+## Ikea Vindriktning
+
+mp2.5 sensor mod with esp8266 board running Tasmota 
+find your specific topic in the console behind the correct readings 
+
+### Air Quality Sensor mp2.5 Ikea mod esp8266
 
 ```json
 {
