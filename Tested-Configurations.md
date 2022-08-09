@@ -528,14 +528,14 @@ This switch is connected to a Deconz usb devices and communicates with the mqtt 
 ```json
 {
     "type": "statelessProgrammableSwitch",
-    "name": "Ikea Shortcut Button - Bedroom",
+    "name": "NAME",
     "topics": {
         "getSwitch": {
-            "topic": "zigbee2mqtt/Ikea Shortcut Button - Bedroom",
+            "topic": "zigbee2mqtt/ID",
             "apply": "return JSON.parse(message).action;"
         },
         "getBatteryLevel": {
-            "topic": "zigbee2mqtt/Ikea Shortcut Button - Bedroom",
+            "topic": "zigbee2mqtt/ID",
             "apply": "return JSON.parse(message).battery;"
         }
     },
