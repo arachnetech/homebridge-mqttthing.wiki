@@ -521,7 +521,36 @@ Config supplied by Dave Reid (DRPAU)
 # DIMMERS AND SWITCHES
 <!-- Section -->
 
+## IKEA TRADFRI Shortcut button (StatelessProgrammableSwitch)
 
+This switch is connected to a Deconz usb devices and communicates with the mqtt server via [zigbee2mqtt](https://www.zigbee2mqtt.io). The switch has 4 action values: on (= single press), off, brightness_move_up (= long press start), brightness_move_down (= long press stop). This config will expose single press and double press to homekit.
+
+```json
+{
+    "type": "statelessProgrammableSwitch",
+    "name": "Ikea Shortcut Button - Bedroom",
+    "topics": {
+        "getSwitch": {
+            "topic": "zigbee2mqtt/Ikea Shortcut Button - Bedroom",
+            "apply": "return JSON.parse(message).action;"
+        },
+        "getBatteryLevel": {
+            "topic": "zigbee2mqtt/Ikea Shortcut Button - Bedroom",
+            "apply": "return JSON.parse(message).battery;"
+        }
+    },
+    "switchValues": [
+        "on",
+        "off",
+        "brightness_move_up"
+    ],
+    "restrictSwitchValues": [
+        0,
+        2
+    ],
+    "accessory": "mqttthing"
+}
+```
 
 ## IKEA TRADFRI Switch (wireless dimmer)
 
