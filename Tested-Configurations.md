@@ -178,7 +178,7 @@ Example configuration for Sonoff Basic ZBR3 (ZigBee) with Sonoff ZigBee Bridge T
 
 Thanks to bartoszwas
 
-## Sonoff Tasmota ZigBee (Zigbee2Tasmota)
+## Tuya Switch (Zigbee2Tasmota)
 
 Example configuration for Tuya ZigBee Switch (ZigBee) with Sonoff ZigBee Bridge Tasmota (ZigBee2Tasmota)
 
