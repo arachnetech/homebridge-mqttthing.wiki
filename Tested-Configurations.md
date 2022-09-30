@@ -178,6 +178,34 @@ Example configuration for Sonoff Basic ZBR3 (ZigBee) with Sonoff ZigBee Bridge T
 
 Thanks to bartoszwas
 
+## Sonoff Tasmota ZigBee (Zigbee2Tasmota)
+
+Example configuration for Tuya ZigBee Switch (ZigBee) with Sonoff ZigBee Bridge Tasmota (ZigBee2Tasmota)
+
+```json
+        {
+            "accessory": "mqttthing",
+            "type": "lightbulb",
+            "name": "testzigbee",
+            "url": "mqtt://ipaddres",
+            "integerValue": "true",
+            "topics": {
+                "getOn": {
+                    "topic": "tele/sonoffBridgeTopic/SENSOR",
+                    "apply": "return JSON.parse(message).ZbReceived['0xAB2F'].Power;"
+                },
+                "setOn": {
+                    "topic": "cmnd/sonoffBridgeTopic/ZbSend",
+                    "apply": "return '{\"device\":\"0xAB2F\", \"send\":{\"Write\":' + message + '}}'"
+                }
+            }
+        }
+```
+**0xAB2F** is ZigBee device id taken from your ZigBee Bridge
+
+
+Thanks to bartoszwas
+
 ## IKEA TRADFRI LED Bulb Dimmable
 
 Configuration for IKEA TRADFRI LED bulbs, tested with:
