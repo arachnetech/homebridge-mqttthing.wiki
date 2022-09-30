@@ -196,7 +196,7 @@ Example configuration for Tuya ZigBee Switch (ZigBee) with Sonoff ZigBee Bridge 
                 },
                 "setOn": {
                     "topic": "cmnd/sonoffBridgeTopic/ZbSend",
-                    "apply": "return '{\"device\":\"0xAB2F\", \"send\":{\"Write\":' + message + '}}'"
+                    "apply": "return '{\"device\":\"0xF422\", \"Write\":{\"Power\":' + message + '}}'"
                 }
             }
         }
