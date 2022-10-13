@@ -18,6 +18,8 @@
 * [Fibaro Walli Dimmer](./Tested-Configurations#Fibaro-Walli-Dimmer)
 * [Shelly1 Switch](./Tested-Configurations#Shelly1-Switch)
 * [Shelly Plus 1](./Tested-Configurations#Shelly-Plus-1)
+* [Shelly Dimmer 2] (./Tested-Configurations#shelly-dimmer-2)
+* [Shelly RGBW 2 Color] (./Tested-Configurations#shelly-rgbw2-color)
 * [Sonoff Basic Switch](./Tested-Configurations#Sonoff-basic-switch)
 * [Sonoff Dual Switch](./Tested-Configurations#Sonoff-dual-switch)
 * [Sonoff POW Switch](./Tested-Configurations#Sonoff-pow-switch)
