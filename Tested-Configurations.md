@@ -947,6 +947,63 @@ Insert the name of your device in place "shellydimmer-XXXXXX"
 }
 ```
 
+## Shelly Dimmer 2
+This is an example configuration of the Shelly Dimmer 2, supporting dimming with nice fade transition: https://shelly-api-docs.shelly.cloud/gen1/#shelly-dimmer-1-2-mqtt
+
+Set transition up to 5000ms. Insert the name of your device in place "shelly-xxx".
+
+```
+{
+    "accessory": "mqttthing",
+    "type": "lightbulb-Dimmable",
+    "name": "Shelly Dimmer 2",
+    "url": "mqtt://192.168.0.200:1883",
+    "logMqtt": false,
+    "topics": {
+        "getBrightness": {
+            "topic": "shellies/shelly-xxx/light/0/status",
+            "apply": "const response = JSON.parse(message); return (response.ison == true) ? response.brightness : 0;"
+        },
+        "setBrightness": {
+            "topic": "shellies/shelly-xxx/light/0/set",
+            "apply": "const response = (message == 0) ? { 'turn': 'off', 'transition': 4000 } : { 'turn': 'on', 'brightness': message, 'transition': 4000 }; return JSON.stringify(response)"
+        }
+    }
+}
+```
+
+## Shelly RGBW2 Color
+This is an example configuration of the Shelly RGBW2 Color, supporting dimming with nice fade transition: https://shelly-api-docs.shelly.cloud/gen1/#shelly-rgbw2-color-mqtt
+
+Set transition up to 5000ms. Insert the name of your device in place "shelly-xxx".
+
+```
+
+    "accessory": "mqttthing",
+    "type": "lightbulb",
+    "name": "Shelly RGBW2",
+    "url": "mqtt://192.168.0.200:1883",
+    "logMqtt": false,
+    "topics": {
+        "getOn": "shellies/shelly-xxx/color/0",
+        "setOn": "shellies/shelly-xxx/color/0/command",
+        "getRGBW": {
+            "topic": "shellies/shelly-xxx/color/0/status",
+            "apply": "const response = JSON.parse(message); return response.red.toString() + ',' + response.green.toString() + ',' + response.blue.toString() + ',' + response.white.toString();"
+        },
+        "setRGBW": {
+            "topic": "shellies/shelly-xxx/color/0/set",
+            "apply": "if (message == '0,0,0,0') { return JSON.stringify({ 'turn': 'off', 'transition': 3000 }); } else { const splitMessage = message.split(','); return JSON.stringify({ 'turn': 'on', 'red': splitMessage[0], 'green': splitMessage[1], 'blue': splitMessage[2], 'white': splitMessage[3], 'gain': 100, 'transition': 4000 }) }"
+        }
+    },
+    "onValue": "on",
+    "offValue": "off",
+    "adaptiveLighting": false,
+    "optimizePublishing": true,
+    "debounceRecvms": 250
+}
+```
+
 ## Sonoff Basic Switch
 
 Example configuration for Sonoff Basic switch, Tasmota firmware and configured topic is "DVES_DFDFE5"  
