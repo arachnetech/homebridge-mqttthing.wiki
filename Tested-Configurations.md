@@ -2967,6 +2967,75 @@ Setting the clientId in mqttOptions is a workaround and required unless issue [#
 ```
 Posted by Dada40
 
+
+## ShellyPlus1 + temperature add-on with Shelly Script Thermostat
+
+We consider that the Shelly's component switch:0 is acting as thermostat relay to control a heater. Configure your ShellyPlus1 device, and enable MQTT. Then install the ShellyPlus1Thermostat script from https://github.com/FermedePommerieux/Shelly-script/blob/main/ShellyPlus1Thermostat.js, configure and enable it. This script allow you to use an external sensor if you don't have a shelly add-on.
+
+```json
+        {
+            "name": "ShellyPlus1 Thermostat",
+            "accessory": "mqttthing",
+            "type": "thermostat",
+            "url": "homebridge",
+            "username": "homebridge",
+            "password": "homebridge",
+            "topics": {
+                "getCurrentHeatingCoolingState": {
+                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/currentHeatingCoolingState",
+                    "apply": "return JSON.parse(message);"
+                },
+                "setTargetHeatingCoolingState": {
+                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/targetHeatingCoolingState",
+                    "apply": "return JSON.stringify(message);"
+                },
+                "getTargetHeatingCoolingState": {
+                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/targetHeatingCoolingState",
+                    "apply": "return JSON.parse(message);"
+                },
+                "getCurrentTemperature": {
+                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/currentTemperature",
+                    "apply": "return JSON.parse(message);"
+                },
+                "setTargetTemperature": {
+                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/targetTemperature",
+                    "apply": "return JSON.stringify(message);"
+                },
+                "getTargetTemperature": {
+                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/targetTemperature",
+                    "apply": "return JSON.parse(message);"
+                },
+                "setCoolingThresholdTemperature": {
+                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/coolingThresholdTemperature",
+                    "apply": "return JSON.stringify(message);"
+                },
+                "getCoolingThresholdTemperature": {
+                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/coolingThresholdTemperature",
+                    "apply": "return JSON.parse(message);"
+                },
+                "setHeatingThresholdTemperature": {
+                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/heatingThresholdTemperature",
+                    "apply": "return JSON.stringify(message);"
+                },
+                "getHeatingThresholdTemperature": {
+                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/heatingThresholdTemperature",
+                    "apply": "return JSON.parse(message);"
+                }
+            },
+            "minTemperature": 16,
+            "maxTemperature": 24,
+            "restrictHeatingCoolingState": [
+                0,
+                1
+            ],
+            "logMqtt": false,
+            "_bridge": {
+                "username": "XX:XX:XX:XX:XX:XX"
+            }
+        }
+```
+
+
 <!-- Section -->
 # WINDOW COVERINGS
 <!-- Section -->
