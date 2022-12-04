@@ -68,5 +68,5 @@
 * [Wemos ESP-01S](./Tested-Configurations#Wemos-ESP-01S-smoke-alarm)
 
 **Thermostat**
-* [Homematic IP Thermostats (CCU-Jack plugin)]()
+* [Homematic IP Thermostats (CCU-Jack plugin)](./Tested-Configurations#homematic-ip-thermostats-ccu-jack-plugin)
 * [shellyplus1 with temperature-add-on](./Tested-Configurations#shellyplus1--temperature-add-on-with-shelly-script-thermostat)
