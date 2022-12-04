@@ -67,5 +67,5 @@
 **Sensors: Smoke**
 * [Wemos ESP-01S](./Tested-Configurations#Wemos-ESP-01S-smoke-alarm)
 
-**Thermostat
+**Thermostat**
 * [shellyplus1 with temperature-add-on](./Tested-Configurations#shellyplus1--temperature-add-on-with-shelly-script-thermostat)
