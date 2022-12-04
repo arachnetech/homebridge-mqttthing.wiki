@@ -2970,7 +2970,7 @@ Posted by Dada40
 
 ## ShellyPlus1 + temperature add-on with Shelly Script Thermostat
 
-We consider that the Shelly's component switch:0 is acting as thermostat relay to control a heater. Configure your ShellyPlus1 device, and enable MQTT. Then install the ShellyPlus1Thermostat script from https://github.com/FermedePommerieux/Shelly-script/blob/main/ShellyPlus1Thermostat.js, configure and enable it. This script allow you to use an external sensor if you don't have a shelly add-on.
+We consider that the Shelly's component switch:0 is acting as thermostat relay to control a heater. Configure your ShellyPlus1 device, and enable MQTT. Then install the ShellyPlus1Thermostat script from https://github.com/FermedePommerieux/Shelly-script/blob/main/ShellyPlus1Thermostat.js, configure and enable it. This script allows you to use an external sensor if you don't have a shelly add-on.
 
 ```json
         {
