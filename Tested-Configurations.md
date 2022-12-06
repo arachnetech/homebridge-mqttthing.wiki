@@ -2981,46 +2981,16 @@ We consider that the Shelly's component switch:0 is acting as thermostat relay t
             "username": "homebridge",
             "password": "homebridge",
             "topics": {
-                "getCurrentHeatingCoolingState": {
-                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/currentHeatingCoolingState",
-                    "apply": "return JSON.parse(message);"
-                },
-                "setTargetHeatingCoolingState": {
-                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/targetHeatingCoolingState",
-                    "apply": "return JSON.stringify(message);"
-                },
-                "getTargetHeatingCoolingState": {
-                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/targetHeatingCoolingState",
-                    "apply": "return JSON.parse(message);"
-                },
-                "getCurrentTemperature": {
-                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/currentTemperature",
-                    "apply": "return JSON.parse(message);"
-                },
-                "setTargetTemperature": {
-                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/targetTemperature",
-                    "apply": "return JSON.stringify(message);"
-                },
-                "getTargetTemperature": {
-                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/targetTemperature",
-                    "apply": "return JSON.parse(message);"
-                },
-                "setCoolingThresholdTemperature": {
-                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/coolingThresholdTemperature",
-                    "apply": "return JSON.stringify(message);"
-                },
-                "getCoolingThresholdTemperature": {
-                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/coolingThresholdTemperature",
-                    "apply": "return JSON.parse(message);"
-                },
-                "setHeatingThresholdTemperature": {
-                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/heatingThresholdTemperature",
-                    "apply": "return JSON.stringify(message);"
-                },
-                "getHeatingThresholdTemperature": {
-                    "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/heatingThresholdTemperature",
-                    "apply": "return JSON.parse(message);"
-                }
+                "getCurrentHeatingCoolingState": "shellyplus1-XXXXXXXXXXXX/thermostat/currentHeatingCoolingState",
+                "setTargetHeatingCoolingState": "topic": "shellyplus1-XXXXXXXXXXXX/thermostat/targetHeatingCoolingState",
+                "getTargetHeatingCoolingState": "shellyplus1-XXXXXXXXXXXX/thermostat/targetHeatingCoolingState",
+                "getCurrentTemperature": "shellyplus1-XXXXXXXXXXXX/thermostat/currentTemperature",
+                "setTargetTemperature": "shellyplus1-XXXXXXXXXXXX/thermostat/targetTemperature",
+                "getTargetTemperature": "shellyplus1-XXXXXXXXXXXX/thermostat/targetTemperature",
+                "setCoolingThresholdTemperature": "shellyplus1-XXXXXXXXXXXX/thermostat/coolingThresholdTemperature"
+                "getCoolingThresholdTemperature": "shellyplus1-XXXXXXXXXXXX/thermostat/coolingThresholdTemperature",
+                "setHeatingThresholdTemperature": "shellyplus1-XXXXXXXXXXXX/thermostat/heatingThresholdTemperature"
+                "getHeatingThresholdTemperature": "shellyplus1-XXXXXXXXXXXX/thermostat/heatingThresholdTemperature"
             },
             "minTemperature": 16,
             "maxTemperature": 24,
