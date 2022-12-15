@@ -2184,6 +2184,7 @@ thanks to @ItzAPranko
 
 ## Sensirion SPS30
 ### Air Quality Sensor (PM2.5 and PM10) with Tasmota-based controller
+Below Tasmota MQTT topic is set to SPS30.
 ```
         {
             "accessory": "mqttthing",
