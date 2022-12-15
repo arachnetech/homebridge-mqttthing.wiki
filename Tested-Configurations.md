@@ -2182,6 +2182,51 @@ find your specific topic in the console behind the correct readings
 
 thanks to @ItzAPranko
 
+## Sensirion SPS30
+### Air Quality Sensor (PM2.5 and PM10)
+```
+        {
+            "accessory": "mqttthing",
+            "type": "airQualitySensor",
+            "name": "SPS30",
+            "url": "mqtt://127.0.0.1:1883",
+            "mqttOptions": {
+                "keepalive": 30
+            },
+            "mqttPubOptions": {
+                "retain": false
+            },
+            "logMqtt": false,
+            "optimizePublishing": true,
+            "topics": {
+                "getAirQuality": {
+                    "topic": "tele/SPS30/SENSOR",
+                    "apply": "pm25 = JSON.parse(message).SPS30.PM2_5; return (pm25 > 86 ? 'POOR' : pm25 > 55? 'INFERIOR' : pm25 > 12 ? 'FAIR' : pm25 > 4 ? 'GOOD' : pm25 <= 3 ? 'EXCELLENT' : 'UNKNOWN');"
+                },
+                "getOnline": "tele/SPS30/LWT",
+                "getPM10Density": "tele/SPS30/SENSOR$.SPS30.PM10",
+                "getPM2_5Density": "tele/SPS30/SENSOR$.SPS30.PM2_5"
+            },
+            "confirmationPeriodms": 500,
+            "integerValue": true,
+            "airQualityValues": [
+                "UNKNOWN",
+                "EXCELLENT",
+                "GOOD",
+                "FAIR",
+                "INFERIOR",
+                "POOR"
+            ],
+            "startPub": [
+                {
+                    "topic": "cmnd/SPS30/teleperiod",
+                    "message": ""
+                }
+            ]
+        }
+```
+
+
 <!-- Section -->
 # SENSORS: CONTACT AND MOTION
 <!-- Section -->
