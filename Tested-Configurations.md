@@ -2840,7 +2840,7 @@ Using the [Theengs Gateway](https://gateway.theengs.io/) to bridge BLE to MQTT.
             "type": "humiditySensor",
             "topics": {
                 "getCurrentRelativeHumidity": {
-                    "topic": "home/TheengsGateway/BTtoMQTT/(mac address wihtout colons)",
+                    "topic": "home/TheengsGateway/BTtoMQTT/(mac address without colons)",
                     "apply": "return JSON.parse(message).hum"
                 }
             }
