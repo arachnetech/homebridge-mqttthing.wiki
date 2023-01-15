@@ -2813,6 +2813,43 @@ This is for the Mijia sensor (the round one), but I suspect it'll work for the A
 }
 ```
 
+## Inkbird IBS-TH1 / Plus Temperature & Humidity sensor
+
+Using the [Theengs Gateway](https://gateway.theengs.io/) to bridge BLE to MQTT.
+
+```
+{
+    "name": "Inkbird IBS-TH1",
+    "accessory": "mqttthing",
+    "manufacturer": "Inkbird",
+    "model": "IBS-TH1 Plus",
+    "serialNumber": xxxx,
+    "url": "mqtt://localhost:1883",
+    "type": "custom",
+    "services": [
+        {
+            "type": "temperatureSensor",
+            "topics": {
+                "getCurrentTemperature": {
+                    "topic": "home/TheengsGateway/BTtoMQTT/(mac address without colons)",
+                    "apply": "return JSON.parse(message).tempc"
+                }
+            }
+        },
+        {
+            "type": "humiditySensor",
+            "topics": {
+                "getCurrentRelativeHumidity": {
+                    "topic": "home/TheengsGateway/BTtoMQTT/(mac address wihtout colons)",
+                    "apply": "return JSON.parse(message).hum"
+                }
+            }
+        }
+    ]
+}
+```
+Posted by [@christophersjchow](https://github.com/christophersjchow)
+
 <!-- Section -->
 # SENSORS: LEAK
 <!-- Section -->
