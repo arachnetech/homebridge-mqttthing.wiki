@@ -2817,7 +2817,7 @@ This is for the Mijia sensor (the round one), but I suspect it'll work for the A
 
 Using the [Theengs Gateway](https://gateway.theengs.io/) to bridge BLE to MQTT.
 
-```
+```json
 {
     "name": "Inkbird IBS-TH1",
     "accessory": "mqttthing",
