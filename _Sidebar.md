@@ -16,7 +16,6 @@
 * [Deta 1-Gang Wifi Switch](./Tested-Configurations#Deta-1-Gang-Wifi-Switch)
 * [Feit Smart Wi-Fi Dimmer](./Tested-Configurations#Feit-Smart-WiFi-Dimmer)
 * [Fibaro Walli Dimmer](./Tested-Configurations#Fibaro-Walli-Dimmer)
-* [Kincony KC-868 A32 Relay Switch board](/Tested-Configurations## Kincony-KC--868-A32-Relay-Switch-Board
 * [Shelly1 Switch](./Tested-Configurations#Shelly1-Switch)
 * [Shelly Plus 1](./Tested-Configurations#Shelly-Plus-1)
 * [Shelly Dimmer 2](./Tested-Configurations#shelly-dimmer-2)
@@ -68,6 +67,9 @@
 
 **Sensors: Smoke**
 * [Wemos ESP-01S](./Tested-Configurations#Wemos-ESP-01S-smoke-alarm)
+
+**Switches**
+* [Kincony KC-868 A32 Relay Switch board](/Tested-Configurations## Kincony-KC--868-A32-Relay-Switch-Board
 
 **Thermostat**
 * [Sinope TH1124ZB](./Tested-Configurations#sinope-th1124zb)
