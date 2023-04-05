@@ -798,7 +798,7 @@ Once device is flashed/configured, add the following MQTTthing config to your ho
 ```
 ## Kincony KC-868 A32 Relay Switch Board
 
-Example configuration for one switch out of 32 from Kincony Relay Board KC-868 A32
+* Example configuration for one switch out of 32 from Kincony Relay Board KC-868 A32
 
 ```json
 {
