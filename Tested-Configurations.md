@@ -823,6 +823,7 @@ Example configuration for one switch out of 32 from Kincony Relay Board KC-868 A
     },
     "accessory": "mqttthing"
 }
+...
 
 Thanks to krokodilik
 
