@@ -69,7 +69,7 @@
 * [Wemos ESP-01S](./Tested-Configurations#Wemos-ESP-01S-smoke-alarm)
 
 **Switches**
-* [Kincony KC-868 A32 Relay Switch board](/Tested-Configurations#Kincony-KC-868-A32-Relay-Switch-Board
+* [Kincony KC-868 A32 Relay Switch board](./Tested-Configurations#Kincony-KC-868-A32-Relay-Switch-Board)
 
 **Thermostat**
 * [Sinope TH1124ZB](./Tested-Configurations#sinope-th1124zb)
