@@ -2460,6 +2460,25 @@ Press and hold the reset button on the device for +- 5 seconds (until the blue l
             "integerValue": true
         }
 ```
+
+### Tuya TS0601 Smart Human presence sensor
+https://www.zigbee2mqtt.io/devices/TS0601_smart_human_presence_sensor.html
+
+```json
+{
+	"type": "occupancySensor",
+	"name": "TuYa TS0601 Smart Human Presence Sensor",
+	"topics": {
+		"getOccupancyDetected": {
+			"topic": "zigbee2mqtt/0x385b44fffe14a83a",
+			"apply": "return JSON.parse(message).presence;"
+		}
+	},
+	"accessory": "mqttthing"
+}
+```
+posted by Gal Zilberman
+
 <!-- Section -->
 # SENSORS: HUMIDITY AND TEMPERATURE
 <!-- Section -->
