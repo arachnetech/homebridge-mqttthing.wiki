@@ -2470,7 +2470,7 @@ https://www.zigbee2mqtt.io/devices/TS0601_smart_human_presence_sensor.html
 	"name": "TuYa TS0601 Smart Human Presence Sensor",
 	"topics": {
 		"getOccupancyDetected": {
-			"topic": "zigbee2mqtt/0x385b44fffe14a83a",
+			"topic": "zigbee2mqtt/<deviceID>",
 			"apply": "return JSON.parse(message).presence;"
 		}
 	},
