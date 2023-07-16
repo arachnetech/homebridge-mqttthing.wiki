@@ -2463,6 +2463,8 @@ Press and hold the reset button on the device for +- 5 seconds (until the blue l
 
 ## Tuya TS0601 Smart Human presence sensor
 Occupancy and Light Sensors
+I managed to get 2 occupany zones by setting it according to distance
+
 https://www.zigbee2mqtt.io/devices/TS0601_smart_human_presence_sensor.html
 
 ```json
@@ -2485,6 +2487,30 @@ https://www.zigbee2mqtt.io/devices/TS0601_smart_human_presence_sensor.html
                 "getCurrentAmbientLightLevel": {
                     "topic": "zigbee2mqtt/<deviceID>",
                     "apply": "return Math.round (JSON.parse(message).illuminance_lux);"
+                }
+            },
+            "accessory": "mqttthing"
+        },
+{
+            "type": "occupancySensor",
+            "name": "Kitchen Presence Sensor",
+            "logMqtt": false,
+            "topics": {
+                "getOccupancyDetected": {
+                    "topic": "zigbee2mqtt/<deviceID>",
+                    "apply": "if (JSON.parse(message).target_distance > 0) { return JSON.parse(message).target_distance < 2.5 ? 'true' : 'false'; } else { return 'false'; }"
+                }
+            },
+            "accessory": "mqttthing"
+        },
+        {
+            "type": "occupancySensor",
+            "name": "Living Room Presence Sensor",
+            "logMqtt": false,
+            "topics": {
+                "getOccupancyDetected": {
+                    "topic": "zigbee2mqtt/<deviceID>",
+                    "apply": "return JSON.parse(message).target_distance > 2.5 ? 'true' : 'false';"
                 }
             },
             "accessory": "mqttthing"
