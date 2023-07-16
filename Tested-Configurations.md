@@ -2462,6 +2462,7 @@ Press and hold the reset button on the device for +- 5 seconds (until the blue l
 ```
 
 ### Tuya TS0601 Smart Human presence sensor
+Occupancy and Light Sensors
 https://www.zigbee2mqtt.io/devices/TS0601_smart_human_presence_sensor.html
 
 ```json
@@ -2475,7 +2476,19 @@ https://www.zigbee2mqtt.io/devices/TS0601_smart_human_presence_sensor.html
 		}
 	},
 	"accessory": "mqttthing"
-}
+},
+        {
+            "type": "lightSensor",
+            "name": "TuYa TS0601 Smart Human Presence Sensor lux",
+            "logMqtt": false,
+            "topics": {
+                "getCurrentAmbientLightLevel": {
+                    "topic": "zigbee2mqtt/0x385b44fffe14a83a",
+                    "apply": "return Math.round (JSON.parse(message).illuminance_lux);"
+                }
+            },
+            "accessory": "mqttthing"
+        }
 ```
 posted by Gal Zilberman
 
