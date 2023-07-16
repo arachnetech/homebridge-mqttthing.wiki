@@ -2430,7 +2430,7 @@ The sensor is connected to the USB dongle Wyze includes in their sensor kit to a
 }
 ```
 
-### Xiaomi Aqara  (occupancy and illuminance) (Xiaomi RTCGQ11LM)
+## Xiaomi Aqara  (occupancy and illuminance) (Xiaomi RTCGQ11LM)
 
 Pairing #
 Press and hold the reset button on the device for +- 5 seconds (until the blue light starts blinking). After this the device will automatically join. If this doesn’t work, try with a single short button press.
@@ -2461,7 +2461,7 @@ Press and hold the reset button on the device for +- 5 seconds (until the blue l
         }
 ```
 
-### Tuya TS0601 Smart Human presence sensor
+## Tuya TS0601 Smart Human presence sensor
 Occupancy and Light Sensors
 https://www.zigbee2mqtt.io/devices/TS0601_smart_human_presence_sensor.html
 
@@ -2483,7 +2483,7 @@ https://www.zigbee2mqtt.io/devices/TS0601_smart_human_presence_sensor.html
             "logMqtt": false,
             "topics": {
                 "getCurrentAmbientLightLevel": {
-                    "topic": "zigbee2mqtt/0x385b44fffe14a83a",
+                    "topic": "zigbee2mqtt/<deviceID>",
                     "apply": "return Math.round (JSON.parse(message).illuminance_lux);"
                 }
             },
