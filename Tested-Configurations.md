@@ -429,7 +429,7 @@ Replace `<deviceID>` with your paired device ID.
 thanks to alexair777
 
 
-## Philisp Hue Filament Bulb (Brightness only bulub)
+## Philips Hue Filament Bulb (Brightness only bulb)
 
 This configuration is based on the Hue GO bulb config to parse data however I changed alexair777's js code a bit
 (http://www.zigbee2mqtt.io/information/mqtt_topics_and_message_structure.html).
@@ -517,7 +517,7 @@ For Tasmota devices, ensure to use [the template from here](https://templates.bl
 ## Deta Grid Connect Smart 10W LED Downlight
 For Tasmota flashed Deta Grid Connect Smart 10W RGB LED Downlights.  Template used is [here](https://templates.blakadder.com/deta_DET902HA.html).  These are now found at bunnings and useful for any home DIY Smart home installations.
 
-Please note that this uses RGBWW and the WW are reversed.  Therefore in home.app when selecting a warm white color, the globe will produce a cool white, and vice versa.  I have put in a request for a tickbox to be enabled in the plugin to allow the swapping of order of WW.
+Please note that this uses RGBWW and the WW are reversed.  Therefore in home.app when selecting a warm white color, the globe will produce a cool white, and vice versa. I have put in a request for a tickbox to be enabled in the plugin to allow the swapping of order of WW.
 
 ```json
 {
