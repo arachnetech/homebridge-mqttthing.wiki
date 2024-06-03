@@ -1553,6 +1553,62 @@ When everything is working backup the tasmota configuration!
 
 Posted by ceraz68, special thanks to jdtsmith
 
+## Shelly1 Plus with Reed Switch at Bottom of Door
+
+This setup with a Shelly1 Plus works well.  Configure the Shelly relay with a timer (0.5s works for me), and the input as "Detached".  With only one reed switch, you cannot see closing begin if initiated from the garage button/car remote.  We use a CODEC to simulate this:
+
+Place this as `garage.js` alongside your `config.json` (e.g. in `/var/lib/homebridge/`):
+```javascript
+module.exports = {
+  init: function(params) {
+    let {log, notify} = params;
+    return {
+      encode( message, info, output ) {
+	if (info.property.endsWith("targetDoorState")) {
+	  log(`encode topic [${info.topic}], property [${info.property}] with message [${message}]`);
+          return "on";
+	} else {
+	  return null;
+	}
+      },
+      
+      decode( message, info, output ) {
+	let closed = JSON.parse(message).state; // reed switch closed
+	if (info.property.endsWith("targetDoorState")) {
+	  return closed?'C':'O';
+	} else {
+	  if (closed) { // it actually already closed, we pretend it's very fast
+	    setTimeout(()=>{notify(output('C'))}, 5e2);
+	  } else {
+	    setTimeout(()=>{notify(output('O'))}, 13e3);
+	  }
+	  return closed?"c":"o";
+	}
+      }
+    }
+  }
+}
+```
+
+and configure as (substituting your topic base name for `shellies/shellyplus1-garage`):
+
+```json
+{
+            "accessory": "mqttthing",
+            "type": "garageDoorOpener",
+            "name": "ShellyGarage",
+            "logMqtt": true,
+            "topics": {
+                "setTargetDoorState": "shellies/shellyplus1-garage/command/switch:0",
+                "getTargetDoorState": "shellies/shellyplus1-garage/status/input:0",
+                "getCurrentDoorState": "shellies/shellyplus1-garage/status/input:0"
+            },
+            "codec": "garage.js"
+        },
+```
+
+Tested with Shelly firmware `20240522-112837/1.3.2-g34c651b`. 
+
 ## Shelly1 Came ZA3 Door Opener
 
 A Simple Door Opener wired on a Came ZA3 board.
