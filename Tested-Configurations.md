@@ -1561,29 +1561,36 @@ Place this as `garage.js` alongside your `config.json` (e.g. in `/var/lib/homebr
 ```javascript
 module.exports = {
   init: function(params) {
+    var state = "c"; // probably a good guess
     let {log, notify} = params;
     return {
       encode( message, info, output ) {
 	if (info.property.endsWith("targetDoorState")) {
+	  if (state.toUpperCase() == message) {
+	    log(`ignoring topic [${info.topic}], property [${info.property}] with message [${message}]: already set`);
+	    return undefined;
+	  }
 	  log(`encode topic [${info.topic}], property [${info.property}] with message [${message}]`);
           return "on";
 	} else {
-	  return null;
+	  return undefined;
 	}
       },
       
       decode( message, info, output ) {
 	let closed = JSON.parse(message).state; // reed switch closed
 	if (info.property.endsWith("targetDoorState")) {
-	  return closed?'C':'O';
+	  state = closed?"C":"O";
 	} else {
 	  if (closed) { // it actually already closed, we pretend it's very fast
 	    setTimeout(()=>{notify(output('C'))}, 5e2);
 	  } else {
 	    setTimeout(()=>{notify(output('O'))}, 13e3);
 	  }
-	  return closed?"c":"o";
+	  state = closed?"c":"o";
 	}
+	log(`set saved state to [${state}]`);
+	return state;
       }
     }
   }
