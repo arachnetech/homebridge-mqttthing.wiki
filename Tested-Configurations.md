@@ -972,6 +972,27 @@ Set transition up to 5000ms. Insert the name of your device in place "shelly-xxx
 }
 ```
 
+## Shelly Dimmer 3
+Shelly decided to change the MQTT interface with Gen3 Shellys - you have to enable MQTT and MQTT RPC in Shelly settings.
+
+```
+{
+    "accessory": "mqttthing",
+    "type": "lightbulb-Dimmable",
+    "name": "Shelly Dimmer",
+    "topics": {
+        "getBrightness": {
+            "topic": "shelly-esstisch/status/light:0",
+            "apply": "const response = JSON.parse(message); return (response.output == true) ? response.brightness : 0;"
+        },
+        "setBrightness": {
+            "topic": "shelly-esstisch/rpc",
+            "apply": "const response = (message == 0) ? { 'id': 0, 'src': 'homebridge', 'method': 'Light.Set', 'params': {'id': 0,  'on': false} } : { 'id': 0, 'src': 'homebridge', 'method': 'Light.Set', 'params': {'id': 0, 'on': true, 'brightness': message} }; return JSON.stringify(response)"
+        }
+    }
+}
+```
+
 ## Shelly RGBW2 Color
 This is an example configuration of the Shelly RGBW2 Color, supporting dimming with nice fade transition: https://shelly-api-docs.shelly.cloud/gen1/#shelly-rgbw2-color-mqtt
 
