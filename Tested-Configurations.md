@@ -3261,7 +3261,7 @@ We consider that the Shelly's component switch:0 is acting as thermostat relay t
         }
 ```
 
-Aqara Smart Radiator Thermostat E1 (SRTS-A01)
+## Aqara Smart Radiator Thermostat E1 (SRTS-A01)
 
 ```json
 {
