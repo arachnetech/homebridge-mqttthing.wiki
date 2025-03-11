@@ -3261,6 +3261,74 @@ We consider that the Shelly's component switch:0 is acting as thermostat relay t
         }
 ```
 
+Aqara Smart Radiator Thermostat E1 (SRTS-A01)
+
+```json
+{
+    "accessory": "mqttthing",
+    "type": "thermostat",
+    "name": "Kitchen TRV",
+    "manufacturer": "Aqara",
+    "model": "SRTS-A01",
+    "serialNumber": "A00135/SW1DSJ01000",
+    "firmwareRevision": "1030",
+    "url": "mqtt://192.168.10.10:1883",
+    "mqttOptions": {
+        "keepalive": 60
+    },
+    "logMqtt": false,
+    "topics": {
+        "getCurrentHeatingCoolingState": {
+            "topic": "zigbee2mqtt/Kitchen TRV",
+            "apply": "return JSON.parse(message).system_mode == 'off' ? 'OFF' : 'HEAT'"
+        },
+        "getTargetHeatingCoolingState": {
+            "topic": "zigbee2mqtt/Kitchen TRV",
+            "apply": "return JSON.parse(message).system_mode == 'off' ? 'OFF' : 'HEAT'"
+        },
+        "setTargetHeatingCoolingState": {
+            "topic": "zigbee2mqtt/Kitchen TRV/set",
+            "apply": "return JSON.stringify({'system_mode': message == 'OFF' ? 'off' : 'heat'})"
+        },
+        "getCurrentTemperature": {
+            "topic": "zigbee2mqtt/Kitchen TRV",
+            "apply": "return JSON.parse(message).local_temperature"
+        },
+        "getTargetTemperature": {
+            "topic": "zigbee2mqtt/Kitchen TRV",
+            "apply": "return JSON.parse(message).occupied_heating_setpoint"
+        },
+        "setTargetTemperature": {
+            "topic": "zigbee2mqtt/Kitchen TRV/set",
+            "apply": "return JSON.stringify({'occupied_heating_setpoint': message })"
+        },
+        "getBatteryLevel": {
+            "topic": "zigbee2mqtt/Kitchen TRV",
+            "apply": "return JSON.parse(message).battery"
+        },
+        "getStatusFault": {
+            "topic": "zigbee2mqtt/Kitchen TRV",
+            "apply": "return JSON.parse(message).valve_alarm"
+        }
+    },
+    "heatingCoolingStateValues": [
+        "OFF",
+        "HEAT"
+    ],
+    "restrictHeatingCoolingState": [
+        0,
+        1
+    ],
+    "temperatureDisplayUnitsValues": "CELSIUS",
+    "minTemperature": 5,
+    "maxTemperature": 30,
+    "_bridge": {
+        "username": "0E:F0:7E:BA:AC:DD",
+        "port": 44730,
+        "name": "Kitchen TRV Bridge"
+    }
+}
+```
 
 <!-- Section -->
 # WINDOW COVERINGS
