@@ -3305,10 +3305,6 @@ We consider that the Shelly's component switch:0 is acting as thermostat relay t
         "getBatteryLevel": {
             "topic": "zigbee2mqtt/Kitchen TRV",
             "apply": "return JSON.parse(message).battery"
-        },
-        "getStatusFault": {
-            "topic": "zigbee2mqtt/Kitchen TRV",
-            "apply": "return JSON.parse(message).valve_alarm"
         }
     },
     "heatingCoolingStateValues": [
