@@ -993,6 +993,29 @@ Shelly decided to change the MQTT interface with Gen3 Shellys - you have to enab
 }
 ```
 
+## Shelly 1PM Gen3
+Like the Dimmer3 configuration above, except you don't need to use the MQTT RPC.
+
+```
+{
+    "accessory": "mqttthing",
+    "type": "outlet",
+    "name": "Shelly 1PM Gen3",
+    "topics": {
+    "topics": {
+        "getOnline": "shellies/shelly1pmminig3-xxxxxxxxxxxx/online",
+        "getOn": {
+            "topic": "shellies/shelly1pmminig3-xxxxxxxxxxxx/status/switch:0",
+            "apply": "return JSON.parse(message).output;"
+        },
+        "setOn": {
+            "topic": "shellies/shelly1pmminig3-xxxxxxxxxxxx/command/switch:0",
+            "apply": "return message ? \"on\" : \"off\""
+        },
+    }
+}
+```
+
 ## Shelly RGBW2 Color
 This is an example configuration of the Shelly RGBW2 Color, supporting dimming with nice fade transition: https://shelly-api-docs.shelly.cloud/gen1/#shelly-rgbw2-color-mqtt
 
