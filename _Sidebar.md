@@ -19,6 +19,8 @@
 * [Shelly1 Switch](./Tested-Configurations#Shelly1-Switch)
 * [Shelly Plus 1](./Tested-Configurations#Shelly-Plus-1)
 * [Shelly Dimmer 2](./Tested-Configurations#shelly-dimmer-2)
+* [Shelly Dimmer 3](./Tested-Configurations#shelly-dimmer-3)
+* [Shelly 1PM Gen3](./Tested-Configurations#shelly-1pm-gen3)
 * [Shelly RGBW 2 Color](./Tested-Configurations#shelly-rgbw2-color)
 * [Sonoff Basic Switch](./Tested-Configurations#Sonoff-basic-switch)
 * [Sonoff Dual Switch](./Tested-Configurations#Sonoff-dual-switch)
