@@ -801,6 +801,7 @@ Once device is flashed/configured, add the following MQTTthing config to your ho
 ## Shelly1 Switch
 
 This is an example configuration of the Shelly1 switch https://shelly-api-docs.shelly.cloud/#shelly1
+Works also with Shelly Plug S Gen 1
 
 Insert the name of your device in place "shelly1-259DD6"
 
