@@ -545,6 +545,51 @@ Please note that this uses RGBWW and the WW are reversed.  Therefore in home.app
 ```
 Config supplied by Dave Reid (DRPAU)
 
+
+## Mirabella Genio WiFi LED Strip Light
+
+Configuration for MagicHome RGBW LED strips flashed with tasmota.Set RGBW should use json parse on RESULT topic to get Color array as tasmota doesnt send color code to separate topic.setting it to directly cmnd/device/Color will not update color of device updated through any other means except homebridge.
+
+
+```json
+ {
+            "accessory": "mqttthing",
+            "type": "lightbulb",
+            "name": "TV Table",
+            "url": "mqtt://192.168.1.1:1883",
+            "username": "username",
+            "password": "password",
+            "mqttPubOptions": {
+                "retain": true
+            },
+            "topics": {
+                "getOn": "stat/tv_table/POWER",
+                "setOn": "cmnd/tv_table/POWER",
+                "getRGBW": {
+                    "topic": "stat/tv_table/RESULT",
+                    "apply": "return JSON.parse(message).Color.split(',').map(Number);"
+                },
+                "setRGBW": "cmnd/tv_table/Color",
+                "getOnline": {
+                    "topic": "tele/tv_table/LWT",
+                    "apply": "return message == 'Online' ? 'ON' : 'OFF';"
+                }
+            },
+            "onValue": "ON",
+            "offValue": "OFF",
+            "startPub": {
+                "cmnd/tv_table/POWER": "",
+                "cmnd/tv_table/Color": ""
+            },
+            "getStatusActive": "tele/tv_table/LWT",
+            "adaptiveLighting": false,
+            "manufacturer": "MAgicHome",
+            "model": "RGBW LED Strip",
+            "serialNumber": "xx:xx:xx:xx:xx",
+            "firmwareRevision": "2.01"
+        },
+```
+by Soumaxetuirk
 <!-- Section -->
 # DIMMERS AND SWITCHES
 <!-- Section -->
