@@ -546,7 +546,7 @@ Please note that this uses RGBWW and the WW are reversed.  Therefore in home.app
 Config supplied by Dave Reid (DRPAU)
 
 
-## Mirabella Genio WiFi LED Strip Light
+## MagicHome RGBW strips with Tasmota
 
 Configuration for MagicHome RGBW LED strips flashed with tasmota.Set RGBW should use json parse on RESULT topic to get Color array as tasmota doesnt send color code to separate topic.setting it to directly cmnd/device/Color will not update color of device updated through any other means except homebridge.
 
